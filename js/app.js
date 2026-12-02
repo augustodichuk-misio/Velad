@@ -403,7 +403,7 @@ function veladMain(DATA) {
         var UPOS_KEY = "velad-posiciones";
         function userPos() { try { return JSON.parse(localStorage.getItem(UPOS_KEY)) || {}; } catch (e) { return {}; } }
         function saveUserPos(all) { try { localStorage.setItem(UPOS_KEY, JSON.stringify(all)); } catch (e) { /* sin almacenamiento */ } }
-        function mapKey() { return stack.map(function (n) { return n.id; }).join("/") || "_raiz"; }
+        function mapKey() { return stack.map(function (n) { return n.id; }).join("/") || (TREE.tanda > 1 ? "_raiz" + TREE.tanda : "_raiz"); }
 
         /* ---------- despliegue en el lugar (mapa de estudio, 25/11): tocar un bloque abre sus capítulos hacia su costado ----------
            Los hijos se arman en columnas hacia afuera del bloque, unidos con hilos rectos. El estado vive solo en sessionStorage. */
@@ -1615,6 +1615,30 @@ function veladMain(DATA) {
         sync(window.XNav ? window.XNav.set() : null);
       }
 
+/* ---------- tandas del tablero de entrada ----------
+   Cada visita muestra otra tanda. Se recorren todas en orden mezclado antes de repetir,
+   nunca la misma dos veces seguidas, y dentro de una misma sesión se mantiene la elegida.
+   ?tanda=N fuerza una (para revisar). */
+var TANDAS = ["nodos-raiz.json", "tandas/tanda-2.json", "tandas/tanda-3.json", "tandas/tanda-4.json", "tandas/tanda-5.json", "tandas/tanda-6.json"];
+function veladTanda() {
+  var n = TANDAS.length, pick = 0, m = /[?&]tanda=(\d+)/.exec(location.search);
+  if (m && +m[1] >= 1 && +m[1] <= n) return { n: +m[1], file: TANDAS[+m[1] - 1] };
+  try {
+    var ses = +sessionStorage.getItem("velad-tanda");
+    if (ses >= 1 && ses <= n) return { n: ses, file: TANDAS[ses - 1] };
+    var st = JSON.parse(localStorage.getItem("velad-tandas") || "{}"), cola = (st.cola || []).filter(function (k) { return k >= 1 && k <= n; });
+    if (!cola.length || st.total !== n) {
+      cola = []; for (var i = 1; i <= n; i++) cola.push(i);
+      for (var j = cola.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = cola[j]; cola[j] = cola[r]; cola[r] = t; }
+      if (cola[0] === st.ultima && n > 1) { cola.push(cola.shift()); }
+    }
+    pick = cola.shift();
+    localStorage.setItem("velad-tandas", JSON.stringify({ cola: cola, ultima: pick, total: n }));
+    sessionStorage.setItem("velad-tanda", String(pick));
+  } catch (e) { pick = 1 + Math.floor(Math.random() * n); }
+  return { n: pick, file: TANDAS[pick - 1] };
+}
+
 /* ---------- arranque: data.json es la única fuente de los mapas ---------- */
 (function () {
   function fail(msg) {
@@ -1624,13 +1648,15 @@ function veladMain(DATA) {
   fetch("data.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) {
-      /* nodos de entrada del mapa general: viven en nodos-raiz.json, nunca en data.json */
-      return fetch("nodos-raiz.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
+      /* nodos de entrada del mapa general: viven en nodos-raiz.json (tanda 1) y en tandas/tanda-N.json, nunca en data.json */
+      var TD = veladTanda();
+      function cargar(f) { return fetch(f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+      return cargar(TD.file).then(function (x) { if (x && x.nodes) { x._tanda = TD.n; return x; } return TD.n !== 1 ? cargar(TANDAS[0]).then(function (y) { if (y) y._tanda = 1; return y; }) : null; }).then(function (x) {
         if (x && x.nodes && d.tree && !/[?&]edit/.test(location.search)) {
           /* primera vista: tablero para curiosear; los 9 bloques quedan dentro del nodo portal "mapa" */
           var T = d.tree, est = { id: "m-estudio", title: "", subtitle: T.subtitle, kind: T.kind, w: T.w, nodes: T.nodes, links: T.links || [] };
           var nn = x.nodes.map(function (n) { if (n.tipo === "portal") { n.children = est; est.title = n.title; } return n; });
-          d.tree = { id: T.id, title: (x.root && x.root.title) || T.title, brand: T.brand, subtitle: x.root && x.root.subtitle != null ? x.root.subtitle : T.subtitle, kind: "Nota", w: x.w || T.w, nodes: nn, links: x.links || [], portal: "mapa" };
+          d.tree = { id: T.id, tanda: x._tanda || 1, title: (x.root && x.root.title) || T.title, brand: T.brand, subtitle: x.root && x.root.subtitle != null ? x.root.subtitle : T.subtitle, kind: "Nota", w: x.w || T.w, nodes: nn, links: x.links || [], portal: "mapa" };
         }
         return d;
       });
