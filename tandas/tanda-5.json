@@ -1,0 +1,766 @@
+{
+ "w": 2460,
+ "tema": "Isaías 24-27 y el Día del Señor",
+ "root": {
+  "title": "Mapa de los Últimos Tiempos",
+  "subtitle": ""
+ },
+ "nodes": [
+  {
+   "id": "t5-img-sion",
+   "tipo": "imagen",
+   "c": "c-celebracion",
+   "title": "El Señor reina en Sion",
+   "note": "Cuando Él reine, hasta el sol se va a avergonzar",
+   "photo": {
+    "src": "img/ob_jerusalem.jpg",
+    "alt": "Vista aérea de la Ciudad Vieja de Jerusalén y el monte del templo"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>El Señor reina en Sion</h2><p>Isaías 24 empieza con una tierra vaciada y termina con una coronación. Después de juzgar a los poderes del cielo y de la tierra, el Señor se sienta a reinar en Jerusalén, a la vista de todos.</p><blockquote class=\"x-dq\"><p>«La luna se avergonzará, y el sol se confundirá, cuando Jehová de los ejércitos reine en el monte de Sion y en Jerusalén, y delante de sus ancianos sea glorioso.»</p><cite>Is 24:23</cite></blockquote><p>No es una metáfora vaga: es la misma ciudad de la foto. El juicio no es el final del capítulo; el final es un Rey.</p>",
+   "xref": [
+    {
+     "label": "Isaías 24",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c23"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    60
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t5-t-tierra",
+   "tipo": "tema",
+   "c": "c-juicio",
+   "title": "Isaías 24: la tierra quebrantada",
+   "note": "Por qué tiembla la tierra entera",
+   "kicker": "Tema",
+   "body": "<h2>Isaías 24: la tierra quebrantada</h2><p>Isaías deja de hablar de una nación y mira el mundo entero. La causa del juicio no es un accidente de la naturaleza: es que la humanidad rompió con Dios.</p><blockquote class=\"x-dq\"><p>«Y la tierra se contaminó bajo sus moradores; porque traspasaron las leyes, falsearon el derecho, quebrantaron el pacto sempiterno. Por esta causa la maldición consumió la tierra, y sus moradores fueron asolados; por esta causa fueron consumidos los habitantes de la tierra, y disminuyeron los hombres.»</p><cite>Is 24:5-6</cite></blockquote><blockquote class=\"x-dq\"><p>«Será quebrantada del todo la tierra, enteramente desmenuzada será la tierra, en gran manera será la tierra conmovida. Temblará la tierra como un ebrio, y será removida como una choza; y se agravará sobre ella su pecado, y caerá, y nunca más se levantará.»</p><cite>Is 24:19-20</cite></blockquote><p>En medio del derrumbe, un remanente canta (24:14-16). El mismo capítulo que sacude todo deja oír alabanza desde los confines de la tierra.</p>",
+   "xref": [
+    {
+     "label": "Isaías 24",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c23"
+     ]
+    },
+    {
+     "label": "Intro al mini Apocalipsis",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c22"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    639
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t5-img-damasco",
+   "tipo": "imagen",
+   "c": "c-profecia",
+   "title": "Damasco",
+   "note": "«Dejará de ser ciudad»",
+   "photo": {
+    "src": "img/ob_damascus.jpg",
+    "alt": "Muros de piedra en la ciudad vieja de Damasco"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Damasco</h2><p>Una de las ciudades habitadas más antiguas del mundo. Isaías le dedicó una profecía breve y dura:</p><blockquote class=\"x-dq\"><p>«Profecía sobre Damasco. He aquí que Damasco dejará de ser ciudad, y será montón de ruinas.»</p><cite>Is 17:1</cite></blockquote><p>Se cumplió en parte en el 732 a.C., cuando Asiria tomó la ciudad. Pero Damasco volvió a poblarse y sigue en pie. Por eso muchos ven en este texto también una proyección futura. Velad lo deja abierto con cautela: la Escritura no pide atar esta profecía a las noticias de hoy, sino confiar en que Dios cumple su palabra entera.</p>",
+   "xref": [
+    {
+     "label": "Isaías",
+     "to": [
+      "mapa",
+      "b-isaias"
+     ]
+    },
+    {
+     "label": "Zacarías 9",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c83"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t5-dt-damasco",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Damasco cayó ante Asiria",
+   "note": "732 a.C. · 2 R 16:9",
+   "photo": {
+    "src": "img/t5_tiglat-pileser.jpg",
+    "alt": "Tiglat-Pileser III en un relieve de su palacio de Nimrud, Museo Británico"
+   },
+   "body": "<h2>Damasco cayó ante Asiria</h2><p>En el 732 a.C., Tiglat-Pileser III de Asiria tomó Damasco y puso fin al reino arameo de Rezín. Sus propios anales, grabados en el palacio de Nimrud, cuentan el asedio de la ciudad y la devastación de los pueblos de su territorio.</p><p>La Biblia registra el mismo hecho desde Jerusalén:</p><blockquote class=\"x-dq\"><p>«Y le atendió el rey de Asiria; pues subió el rey de Asiria contra Damasco, y la tomó, y llevó cautivos a los moradores a Kir, y mató a Rezín.»</p><cite>2 R 16:9</cite></blockquote><p>Isaías había anunciado la caída de Damasco cuando Rezín todavía amenazaba a Judá (Is 7:16; 17:1).</p>",
+   "xref": [
+    {
+     "label": "Isaías",
+     "to": [
+      "mapa",
+      "b-isaias"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    522
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t5-q-apoc",
+   "tipo": "pregunta",
+   "c": "c-juicio",
+   "title": "¿Qué es el «Apocalipsis de Isaías»?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué es el «Apocalipsis de Isaías»?</h2><p>Así se llama a Isaías 24 al 27. Después de profetizar contra naciones puntuales (caps. 13-23), Isaías levanta la mirada al mundo entero: un juicio global, la muerte vencida, la resurrección y la reunión de Israel.</p><blockquote class=\"x-dq\"><p>«He aquí que Jehová vacía la tierra y la desnuda, y trastorna su faz, y hace esparcir a sus moradores.»</p><cite>Is 24:1</cite></blockquote><blockquote class=\"x-dq\"><p>«Acontecerá en aquel día, que Jehová castigará al ejército de los cielos en lo alto, y a los reyes de la tierra sobre la tierra. Y serán amontonados como se amontona a los encarcelados en mazmorra, y en prisión quedarán encerrados, y serán castigados después de muchos días. La luna se avergonzará, y el sol se confundirá, cuando Jehová de los ejércitos reine en el monte de Sion y en Jerusalén, y delante de sus ancianos sea glorioso.»</p><cite>Is 24:21-23</cite></blockquote><p>Muchos siglos antes de Juan, Isaías ya mostraba la misma secuencia: juicio, prisión de los poderes rebeldes «por muchos días» y reino.</p>",
+   "xref": [
+    {
+     "label": "Intro al mini Apocalipsis",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c22"
+     ]
+    },
+    {
+     "label": "Isaías 24",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c23"
+     ]
+    },
+    {
+     "label": "Esperanza en el juicio venidero",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c27"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t5-img-olivos",
+   "tipo": "imagen",
+   "c": "c-venida",
+   "title": "El monte de los Olivos partido",
+   "note": "El día en que el Señor sea rey de toda la tierra",
+   "photo": {
+    "src": "img/ob_mount-of-olives.jpg",
+    "alt": "Ladera del monte de los Olivos, Jerusalén"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>El monte de los Olivos partido</h2><p>Zacarías anuncia un cambio en el paisaje de Jerusalén el día que el Señor vuelva: el monte se abre en dos y forma un valle.</p><blockquote class=\"x-dq\"><p>«…y el monte de los Olivos se partirá por en medio, hacia el oriente y hacia el occidente, haciendo un valle muy grande; y la mitad del monte se apartará hacia el norte, y la otra mitad hacia el sur.»</p><cite>Zac 14:4</cite></blockquote><blockquote class=\"x-dq\"><p>«Y Jehová será rey sobre toda la tierra. En aquel día Jehová será uno, y uno su nombre.»</p><cite>Zac 14:9</cite></blockquote><p>Es el mismo final que Isaías 24:23: el Señor reinando desde Jerusalén.</p>",
+   "xref": [
+    {
+     "label": "Zacarías 14",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c88"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    623
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-dt-ascalon",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Ascalón destruida por Nabucodonosor",
+   "note": "604 a.C. · Jer 47:5",
+   "photo": {
+    "src": "img/ob_ashkelon.jpg",
+    "alt": "Muralla antigua de Ascalón junto al Mediterráneo"
+   },
+   "body": "<h2>Ascalón destruida por Nabucodonosor</h2><p>La Crónica babilónica (la tablilla del Museo Británico que cubre los primeros años de Nabucodonosor) cuenta que en el 604 a.C. el rey marchó contra Ascalón, la tomó, la saqueó y la dejó convertida en un montón de ruinas. Las excavaciones en el sitio encontraron la capa quemada de esa destrucción.</p><blockquote class=\"x-dq\"><p>«Gaza fue rapada, Ascalón ha perecido, y el resto de su valle; ¿hasta cuándo te sajarás?»</p><cite>Jer 47:5</cite></blockquote><p>Jeremías anunció el juicio sobre las ciudades filisteas «antes que Faraón destruyese a Gaza» (Jer 47:1).</p>",
+   "xref": [
+    {
+     "label": "Zacarías 9",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c83"
+     ]
+    },
+    {
+     "label": "Jeremías",
+     "to": [
+      "mapa",
+      "b-jeremias"
+     ]
+    }
+   ],
+   "pos": [
+    404,
+    935
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-l-eufrates",
+   "tipo": "lugar",
+   "c": "c-lugar",
+   "title": "Del Éufrates al torrente de Egipto",
+   "note": "Los límites de la promesa, cosechados uno a uno",
+   "photo": {
+    "src": "img/t5_wadi-arish.jpg",
+    "alt": "El Arish y el cauce del wadi el-Arish junto al Mediterráneo, vistos desde la Estación Espacial Internacional"
+   },
+   "body": "<h2>Del Éufrates al torrente de Egipto</h2><p>El «torrente de Egipto» se identifica por lo general con el wadi el-Arish, en el norte del Sinaí: un cauce seco casi todo el año. Son los mismos dos extremos que Dios le prometió a Abram (Gn 15:18).</p><blockquote class=\"x-dq\"><p>«Acontecerá en aquel día, que trillará Jehová desde el río Éufrates hasta el torrente de Egipto, y vosotros, hijos de Israel, seréis reunidos uno a uno.»</p><cite>Is 27:12</cite></blockquote><p>La imagen es de cosecha: Dios separa el grano y junta a su pueblo uno por uno, sin que se pierda nadie.</p>",
+   "xref": [
+    {
+     "label": "Isaías 27",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c26"
+     ]
+    },
+    {
+     "label": "Deuteronomio 30",
+     "to": [
+      "mapa",
+      "b-ley",
+      "c125"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    60
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-l-moab",
+   "tipo": "lugar",
+   "c": "c-juicio",
+   "title": "Moab y el monte Nebo",
+   "note": "La soberbia que cae bajo la mano de Dios",
+   "photo": {
+    "src": "img/t5_nebo.jpg",
+    "alt": "Vista desde el monte Nebo, en Jordania, hacia el valle del Jordán"
+   },
+   "body": "<h2>Moab y el monte Nebo</h2><p>Moab estaba al este del mar Muerto, en la actual Jordania. Desde el monte Nebo, en su territorio, Moisés vio la tierra prometida antes de morir (Dt 34:1). En Isaías 25, Moab representa a las naciones orgullosas que se oponen al pueblo de Dios.</p><blockquote class=\"x-dq\"><p>«Porque la mano de Jehová reposará en este monte; pero Moab será hollado en su mismo sitio, como es hollada la paja en el muladar.»</p><cite>Is 25:10</cite></blockquote><p>Dos montes enfrentados: en Sion reposa la mano de Dios y se sirve el banquete; la soberbia cae.</p>",
+   "xref": [
+    {
+     "label": "Isaías 25",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c24"
+     ]
+    },
+    {
+     "label": "Números 24",
+     "to": [
+      "mapa",
+      "b-ley",
+      "c128"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    910
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-dt-leviatan",
+   "tipo": "dato",
+   "c": "c-profecia",
+   "title": "El leviatán y los textos de Ugarit",
+   "note": "Siglos XIV-XIII a.C. · Is 27:1",
+   "photo": {
+    "src": "img/t5_ugarit-ktu15.jpg",
+    "alt": "Tablilla de la muerte de Baal (KTU 1.5), hallada en Ugarit; Museo del Louvre"
+   },
+   "body": "<h2>El leviatán y los textos de Ugarit</h2><p>En 1929 se excavó Ugarit (Ras Shamra, Siria) y aparecieron tablillas del ciclo de Baal. En una (KTU 1.5 I 1-3), el dios Mot le recuerda a Baal que hirió a Lotán, «la serpiente huidiza», «la serpiente tortuosa» de siete cabezas. Isaías usa casi las mismas palabras:</p><blockquote class=\"x-dq\"><p>«En aquel día Jehová castigará con su espada dura, grande y fuerte al leviatán serpiente veloz, y al leviatán serpiente tortuosa; y matará al dragón que está en el mar.»</p><cite>Is 27:1</cite></blockquote><p>Isaías no adopta el mito: toma la imagen más temida de su época para anunciar que el Señor vence a todo poder del mal. Apocalipsis le pone nombre: el dragón, la serpiente antigua (Ap 12:9).</p>",
+   "xref": [
+    {
+     "label": "Isaías 27",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c26"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    972
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-d-1ts4",
+   "tipo": "desglose",
+   "c": "c-venida",
+   "title": "1 Tesalonicenses 4 en 4 pasos",
+   "pasos": [
+    "La esperanza que consuela",
+    "El Señor desciende con trompeta",
+    "Los muertos resucitan primero",
+    "Reunidos juntos con Él"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>1 Tesalonicenses 4 en 4 pasos</h2><ol class=\"x-dl\"><li><b>Esperanza.</b> No nos entristecemos como los que no la tienen (4:13).</li><li><b>Trompeta.</b> El Señor desciende con voz de mando y trompeta de Dios (4:16).</li><li><b>Resurrección.</b> Los muertos en Cristo se levantan primero (4:16).</li><li><b>Reunión.</b> Los vivos somos arrebatados con ellos a recibirlo (4:17).</li></ol><blockquote class=\"x-dq\"><p>«Porque el Señor mismo con voz de mando, con voz de arcángel, y con trompeta de Dios, descenderá del cielo; y los muertos en Cristo resucitarán primero. Luego nosotros los que vivimos, los que hayamos quedado, seremos arrebatados juntamente con ellos en las nubes para recibir al Señor en el aire, y así estaremos siempre con el Señor.»</p><cite>1 Ts 4:16-17</cite></blockquote><p>Trompeta, resurrección y reunión van juntas: es la «final trompeta» (1 Co 15:52) que Jesús ubica después de la tribulación (Mt 24:29-31).</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    },
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    770
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-t-banquete",
+   "tipo": "tema",
+   "c": "c-celebracion",
+   "title": "El banquete en el monte",
+   "note": "La mesa servida y la muerte tragada",
+   "kicker": "Tema",
+   "body": "<h2>El banquete en el monte</h2><p>En medio del Apocalipsis de Isaías aparece una mesa: el Señor invita a todos los pueblos a una fiesta en Sion, y en el mismo acto quita el velo y destruye la muerte.</p><blockquote class=\"x-dq\"><p>«Y Jehová de los ejércitos hará en este monte a todos los pueblos banquete de manjares suculentos, banquete de vinos refinados, de gruesos tuétanos y de vinos purificados. Y destruirá en este monte la cubierta con que están cubiertos todos los pueblos, y el velo que envuelve a todas las naciones. Destruirá a la muerte para siempre; y enjugará Jehová el Señor toda lágrima de todos los rostros; y quitará la afrenta de su pueblo de toda la tierra; porque Jehová lo ha dicho.»</p><cite>Is 25:6-8</cite></blockquote><blockquote class=\"x-dq\"><p>«Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor; porque las primeras cosas pasaron.»</p><cite>Ap 21:4</cite></blockquote><p>Pablo cita este pasaje para la resurrección: «Sorbida es la muerte en victoria» (1 Co 15:54).</p>",
+   "xref": [
+    {
+     "label": "Isaías 25",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c24"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    389
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-d-escenas",
+   "tipo": "desglose",
+   "c": "c-juicio",
+   "title": "Isaías 24-27 en cuatro escenas",
+   "pasos": [
+    "La tierra vaciada",
+    "La muerte destruida",
+    "Los muertos vivirán",
+    "La gran trompeta"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Isaías 24-27 en cuatro escenas</h2><ol class=\"x-dl\"><li><b>La tierra vaciada.</b> Juicio sobre el mundo entero (24:1).</li><li><b>La muerte destruida.</b> El banquete en Sion (25:8).</li><li><b>Los muertos vivirán.</b> La resurrección prometida (26:19).</li><li><b>La gran trompeta.</b> Israel reunido en Jerusalén (27:12-13).</li></ol><blockquote class=\"x-dq\"><p>«Acontecerá también en aquel día, que se tocará con gran trompeta, y vendrán los que habían sido esparcidos en la tierra de Asiria, y los que habían sido desterrados a Egipto, y adorarán a Jehová en el monte santo, en Jerusalén.»</p><cite>Is 27:13</cite></blockquote><p>La trompeta de Isaías suena igual que la de Jesús: «con gran voz de trompeta, y juntarán a sus escogidos» (Mt 24:31).</p>",
+   "xref": [
+    {
+     "label": "Intro al mini Apocalipsis",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c22"
+     ]
+    },
+    {
+     "label": "Esperanza en el juicio venidero",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c27"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    629
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t5-q-dia",
+   "tipo": "pregunta",
+   "c": "c-venida",
+   "title": "¿Qué es el Día del Señor?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué es el Día del Señor?</h2><p>Es el tiempo en que Dios interviene en la historia para juzgar a sus enemigos y librar a su pueblo. Los profetas lo anuncian con señales en el cielo:</p><blockquote class=\"x-dq\"><p>«El sol se convertirá en tinieblas, y la luna en sangre, antes que venga el día grande y espantoso de Jehová.»</p><cite>Jl 2:31</cite></blockquote><blockquote class=\"x-dq\"><p>«Porque vosotros sabéis perfectamente que el día del Señor vendrá así como ladrón en la noche;»</p><cite>1 Ts 5:2</cite></blockquote><p>Llega de repente para el mundo, pero no tiene que sorprender a los que velan. Pablo lo une a la venida de Jesús y a nuestra reunión con Él (2 Ts 2:1-3).</p>",
+   "xref": [
+    {
+     "label": "Joel 2",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c57"
+     ]
+    },
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    451
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-q-guerras",
+   "tipo": "pregunta",
+   "c": "c-historia",
+   "title": "¿Las guerras de hoy son el fin?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Las guerras de hoy son el fin?</h2><p>Jesús contestó esa pregunta antes de que la hiciéramos. Las guerras son reales y duelen, pero no marcan el final: son el comienzo de un proceso.</p><blockquote class=\"x-dq\"><p>«Y oiréis de guerras y rumores de guerras; mirad que no os turbéis, porque es necesario que todo esto acontezca; pero aún no es el fin. Porque se levantará nación contra nación, y reino contra reino; y habrá pestes, y hambres, y terremotos en diferentes lugares. Y todo esto será principio de dolores.»</p><cite>Mt 24:6-8</cite></blockquote><p>Los dolores de parto se hacen más fuertes y seguidos, pero el parto todavía no llegó. La orden es no turbarse y seguir velando.</p>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    2240,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-t-muertos",
+   "tipo": "tema",
+   "c": "c-evento",
+   "title": "«Tus muertos vivirán»",
+   "note": "La resurrección en el corazón de Isaías",
+   "kicker": "Tema",
+   "body": "<h2>«Tus muertos vivirán»</h2><p>Isaías 26 contiene una de las promesas más claras de resurrección del Antiguo Testamento. No es solo que el pueblo se recupere: los que están en el polvo se levantan cantando.</p><blockquote class=\"x-dq\"><p>«Tus muertos vivirán; sus cadáveres resucitarán. ¡Despertad y cantad, moradores del polvo! porque tu rocío es cual rocío de hortalizas, y la tierra dará sus muertos. Anda, pueblo mío, entra en tus aposentos, cierra tras ti tus puertas; escóndete un poquito, por un momento, en tanto que pasa la indignación. Porque he aquí que Jehová sale de su lugar para castigar al morador de la tierra por su maldad contra él; y la tierra descubrirá la sangre derramada sobre ella, y no encubrirá ya más a sus muertos.»</p><cite>Is 26:19-21</cite></blockquote><p>Resurrección y juicio llegan juntos: el Señor sale de su lugar. Daniel dirá lo mismo (Dn 12:2).</p>",
+   "xref": [
+    {
+     "label": "Isaías 26",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c25"
+     ]
+    },
+    {
+     "label": "Daniel",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-v-escondo",
+   "tipo": "vida",
+   "c": "c-lugar",
+   "title": "¿Dónde me escondo cuando tiembla todo?",
+   "note": "Is 26:20",
+   "body": "<h2>¿Dónde me escondo cuando tiembla todo?</h2><blockquote class=\"x-dq\"><p>«Anda, pueblo mío, entra en tus aposentos, cierra tras ti tus puertas; escóndete un poquito, por un momento, en tanto que pasa la indignación.»</p><cite>Is 26:20</cite></blockquote><p>Suena a la noche de la Pascua en Egipto: el pueblo adentro, la puerta cerrada, el juicio pasando afuera. Dios no promete que no va a temblar nada; promete un lugar seguro con Él, y que dura «un poquito».</p><p>Jesús usó la misma imagen para la oración: entrar en tu aposento y cerrar la puerta (Mt 6:6). El escondite empieza hoy.</p>",
+   "xref": [
+    {
+     "label": "Isaías 26",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c25"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    288
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-v-paz",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Cómo tengo paz completa?",
+   "note": "Is 26:3",
+   "body": "<h2>¿Cómo tengo paz completa?</h2><blockquote class=\"x-dq\"><p>«Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera; porque en ti ha confiado.»</p><cite>Is 26:3</cite></blockquote><p>Isaías lo dice en medio de un mundo que se sacude. La paz no viene de que todo esté tranquilo afuera, sino de dónde tengo puesta la mente y en quién confío.</p><p>«Persevera» habla de algo que se repite: volver una y otra vez el pensamiento a Dios. Y el versículo siguiente da la razón: en el Señor está la fortaleza de los siglos (26:4).</p>",
+   "xref": [
+    {
+     "label": "Isaías 26",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c25"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    607
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-v-tarda",
+   "tipo": "vida",
+   "c": "c-profecia",
+   "title": "¿Por qué tarda?",
+   "note": "2 P 3:9",
+   "body": "<h2>¿Por qué tarda?</h2><p>Pedro ya escuchaba esa pregunta en el siglo I. Su respuesta no es una fecha, sino el corazón de Dios:</p><blockquote class=\"x-dq\"><p>«El Señor no retarda su promesa, según algunos la tienen por tardanza, sino que es paciente para con nosotros, no queriendo que ninguno perezca, sino que todos procedan al arrepentimiento.»</p><cite>2 P 3:9</cite></blockquote><p>Lo que parece demora es paciencia. Cada día que pasa es un día más para que alguien vuelva a Dios. Esperar no es perder el tiempo: es aprovecharlo.</p>",
+   "xref": [
+    {
+     "label": "2 Pedro 3",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c10"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    969
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t5-v-consuelo",
+   "tipo": "vida",
+   "c": "c-venida",
+   "title": "¿Cómo consuelo a alguien que perdió a un ser querido?",
+   "note": "1 Ts 4:13, 18",
+   "body": "<h2>¿Cómo consuelo a alguien que perdió a un ser querido?</h2><p>Pablo no prohíbe llorar. Distingue dos tristezas:</p><blockquote class=\"x-dq\"><p>«Tampoco queremos, hermanos, que ignoréis acerca de los que duermen, para que no os entristezcáis como los otros que no tienen esperanza.»</p><cite>1 Ts 4:13</cite></blockquote><p>Después de explicar la resurrección y la reunión en la venida de Jesús, termina con una tarea concreta:</p><blockquote class=\"x-dq\"><p>«Por tanto, alentaos los unos a los otros con estas palabras.»</p><cite>1 Ts 4:18</cite></blockquote><p>Estar cerca, escuchar y, a su tiempo, recordar juntos que la despedida no es para siempre.</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    }
+   ],
+   "pos": [
+    748,
+    935
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "mapa",
+   "tipo": "portal",
+   "c": "c-venida",
+   "title": "El mapa de estudio",
+   "note": "9 bloques bíblicos · 150 capítulos desglosados, de la Ley al Apocalipsis",
+   "pos": [
+    1976,
+    368
+   ],
+   "sz": "l"
+  }
+ ],
+ "links": [
+  [
+   "t5-q-apoc",
+   "t5-t-tierra"
+  ],
+  [
+   "t5-q-apoc",
+   "t5-img-sion"
+  ],
+  [
+   "t5-t-tierra",
+   "t5-d-escenas"
+  ],
+  [
+   "t5-img-sion",
+   "t5-img-olivos"
+  ],
+  [
+   "t5-img-sion",
+   "t5-t-banquete"
+  ],
+  [
+   "t5-img-damasco",
+   "t5-dt-damasco"
+  ],
+  [
+   "t5-dt-damasco",
+   "t5-dt-ascalon"
+  ],
+  [
+   "t5-dt-ascalon",
+   "t5-l-moab"
+  ],
+  [
+   "t5-l-moab",
+   "t5-t-banquete"
+  ],
+  [
+   "t5-d-escenas",
+   "t5-l-eufrates"
+  ],
+  [
+   "t5-d-escenas",
+   "t5-t-muertos"
+  ],
+  [
+   "t5-t-muertos",
+   "t5-d-1ts4"
+  ],
+  [
+   "t5-d-1ts4",
+   "t5-v-consuelo"
+  ],
+  [
+   "t5-t-muertos",
+   "t5-v-escondo"
+  ],
+  [
+   "t5-v-escondo",
+   "t5-v-paz"
+  ],
+  [
+   "t5-q-dia",
+   "t5-q-guerras"
+  ],
+  [
+   "t5-q-dia",
+   "t5-d-1ts4"
+  ],
+  [
+   "t5-q-guerras",
+   "t5-v-tarda"
+  ],
+  [
+   "t5-dt-leviatan",
+   "t5-l-eufrates"
+  ],
+  [
+   "t5-dt-leviatan",
+   "t5-img-damasco"
+  ],
+  [
+   "mapa",
+   "t5-q-apoc"
+  ],
+  [
+   "mapa",
+   "t5-img-olivos"
+  ],
+  [
+   "mapa",
+   "t5-d-1ts4"
+  ],
+  [
+   "mapa",
+   "t5-t-banquete"
+  ]
+ ]
+}
