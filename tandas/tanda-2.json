@@ -1,0 +1,762 @@
+{
+ "w": 2460,
+ "tema": "Velad: Mateo 24 y 25",
+ "root": {
+  "title": "Mapa de los Últimos Tiempos",
+  "subtitle": ""
+ },
+ "nodes": [
+  {
+   "id": "t2-img-babilonia",
+   "tipo": "imagen",
+   "c": "c-juicio",
+   "title": "Babilonia: la ciudad y el símbolo",
+   "note": "Un nombre escrito en la frente y un llamado: «Salid de ella»",
+   "photo": {
+    "src": "img/t2_babilonia-ruinas.jpg",
+    "alt": "Ruinas de Babilonia, Irak"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Babilonia: la ciudad y el símbolo</h2><p>Junto al Éufrates, a unos 85 km de la actual Bagdad, quedan las ruinas de la ciudad que deportó a Judá y quemó el templo. Para los profetas, Babilonia es también un sistema: orgullo, riqueza y religión falsa que se emborrachan con la sangre de los santos.</p><blockquote class=\"x-dq\"><p>«y en su frente un nombre escrito, un misterio: BABILONIA LA GRANDE, LA MADRE DE LAS RAMERAS Y DE LAS ABOMINACIONES DE LA TIERRA.»</p><cite>Ap 17:5</cite></blockquote><p>El llamado de Dios no es a mirarla de lejos con curiosidad, sino a salir de ella:</p><blockquote class=\"x-dq\"><p>«Y oí otra voz del cielo, que decía: Salid de ella, pueblo mío, para que no seáis partícipes de sus pecados, ni recibáis parte de sus plagas;»</p><cite>Ap 18:4</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Jeremías 51",
+     "to": [
+      "mapa",
+      "b-jeremias",
+      "p-jr51"
+     ]
+    },
+    {
+     "label": "Isaías 13",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c18"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    60
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t2-t-virgenes",
+   "tipo": "tema",
+   "c": "c-celebracion",
+   "title": "Las diez vírgenes y el aceite",
+   "note": "Las diez se durmieron. Solo cinco tenían reserva.",
+   "kicker": "Tema",
+   "body": "<h2>Las diez vírgenes y el aceite</h2><p>Diez vírgenes esperan al esposo. Como tarda, las diez se duermen. La diferencia está en quién llevó reserva:</p><blockquote class=\"x-dq\"><p>«Las insensatas, tomando sus lámparas, no tomaron consigo aceite; mas las prudentes tomaron aceite en sus vasijas, juntamente con sus lámparas.»</p><cite>Mt 25:3-4</cite></blockquote><p>A medianoche se oye el grito. Las que no tienen aceite salen a comprar, y llegan tarde:</p><blockquote class=\"x-dq\"><p>«Pero mientras ellas iban a comprar, vino el esposo; y las que estaban preparadas entraron con él a las bodas; y se cerró la puerta.»</p><cite>Mt 25:10</cite></blockquote><p>El aceite no se presta ni se improvisa a último momento: es una vida con Dios cultivada en lo cotidiano. Jesús cierra la parábola con una sola orden: «Velad, pues, porque no sabéis el día ni la hora en que el Hijo del Hombre ha de venir» (Mt 25:13).</p>",
+   "xref": [
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    639
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t2-img-sion",
+   "tipo": "imagen",
+   "c": "c-lugar",
+   "title": "El monte de Sion",
+   "note": "Donde el Cordero está en pie con los suyos",
+   "photo": {
+    "src": "img/ob_mount-zion.jpg",
+    "alt": "Monte Sion, Jerusalén, con la Abadía de la Dormición"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>El monte de Sion</h2><p>Sion fue primero la fortaleza que David tomó en Jerusalén, y su nombre terminó designando a toda la ciudad de Dios. Hoy se llama monte Sion a la colina del suroeste de la Ciudad Vieja, la de la foto.</p><blockquote class=\"x-dq\"><p>«Después miré, y he aquí el Cordero estaba en pie sobre el monte de Sion, y con él ciento cuarenta y cuatro mil, que tenían el nombre de él y el de su Padre escrito en la frente.»</p><cite>Ap 14:1</cite></blockquote><p>La Escritura usa el nombre en dos planos que no se excluyen: la Jerusalén donde va a reinar el Rey, y la Jerusalén celestial a la que el creyente ya tiene acceso:</p><blockquote class=\"x-dq\"><p>«sino que os habéis acercado al monte de Sion, a la ciudad del Dios vivo, Jerusalén la celestial, a la compañía de muchos millares de ángeles,»</p><cite>Heb 12:22</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Salmo 48",
+     "to": [
+      "mapa",
+      "b-salmos",
+      "c107"
+     ]
+    },
+    {
+     "label": "Isaías 2",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c11"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t2-dt-babilonia",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Babilonia cayó en una sola noche",
+   "note": "539 a.C. · Dn 5:27-30",
+   "photo": {
+    "src": "img/t2_nabonido.jpg",
+    "alt": "Crónica de Nabonido, Museo Británico"
+   },
+   "body": "<h2>Babilonia cayó en una sola noche</h2><p>En octubre del 539 a.C. el ejército de Ciro entró en Babilonia. La Crónica de Nabonido (Museo Británico) registra que la ciudad fue tomada sin batalla. Heródoto (Historias 1.191) cuenta que los persas entraron por el cauce del Éufrates y que, en el centro de la ciudad, celebraban una fiesta sin enterarse.</p><p>Daniel había leído la escritura en la pared esa misma noche:</p><blockquote class=\"x-dq\"><p>«TEKEL: Pesado has sido en balanza, y fuiste hallado falto. PERES: Tu reino ha sido roto, y dado a los medos y a los persas. Entonces mandó Belsasar vestir a Daniel de púrpura, y poner en su cuello un collar de oro, y proclamar que él era el tercer señor del reino. La misma noche fue muerto Belsasar rey de los caldeos.»</p><cite>Dn 5:27-30</cite></blockquote><p>El imperio que parecía eterno cayó en horas, como el Apocalipsis anuncia de la Babilonia final.</p>",
+   "xref": [
+    {
+     "label": "Daniel: los tiempos finales",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    },
+    {
+     "label": "Jeremías 51",
+     "to": [
+      "mapa",
+      "b-jeremias",
+      "p-jr51"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    522
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t2-q-elias",
+   "tipo": "pregunta",
+   "c": "c-profecia",
+   "title": "¿Va a volver Elías?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Va a volver Elías?</h2><p>Malaquías cierra el Antiguo Testamento con esta promesa:</p><blockquote class=\"x-dq\"><p>«He aquí, yo os envío el profeta Elías, antes que venga el día de Jehová, grande y terrible.»</p><cite>Mal 4:5</cite></blockquote><p>Jesús dijo las dos cosas: que Elías ya vino, refiriéndose a Juan el Bautista, y que todavía viene.</p><blockquote class=\"x-dq\"><p>«Respondiendo Jesús, les dijo: A la verdad, Elías viene primero, y restaurará todas las cosas. Mas os digo que Elías ya vino, y no le conocieron, sino que hicieron con él todo lo que quisieron; así también el Hijo del Hombre padecerá de ellos.»</p><cite>Mt 17:11-12</cite></blockquote><p>Juan vino «con el espíritu y el poder de Elías» (Lc 1:17), pero cuando murió no todas las cosas habían sido restauradas. Por eso la promesa sigue abierta para antes del día grande y terrible: un ministerio en el espíritu de Elías que prepare un pueblo para el Señor.</p>",
+   "xref": [
+    {
+     "label": "Malaquías 4",
+     "to": [
+      "mapa",
+      "b-menores",
+      "p-mal4"
+     ]
+    },
+    {
+     "label": "Malaquías 3",
+     "to": [
+      "mapa",
+      "b-menores",
+      "p-mal3"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t2-img-voz",
+   "tipo": "imagen",
+   "c": "c-venida",
+   "title": "Voz que clama en el desierto",
+   "note": "Preparar el camino antes de que venga",
+   "photo": {
+    "src": "img/ob_judea-1.jpg",
+    "alt": "Montes de Judea"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Voz que clama en el desierto</h2><p>Isaías oyó un anuncio: hay que abrir camino porque Dios mismo viene. Los evangelios aplican estas palabras a Juan el Bautista, que predicó en el desierto de Judea antes de la primera venida.</p><blockquote class=\"x-dq\"><p>«Voz que clama en el desierto: Preparad camino a Jehová; enderezad calzada en la soledad a nuestro Dios.»</p><cite>Is 40:3</cite></blockquote><p>Pero la profecía mira más lejos que el Jordán. Termina en algo que todavía no vimos:</p><blockquote class=\"x-dq\"><p>«Y se manifestará la gloria de Jehová, y toda carne juntamente la verá; porque la boca de Jehová ha hablado.»</p><cite>Is 40:5</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Isaías 40 (parte I)",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c37"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    623
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-dt-qumran",
+   "tipo": "dato",
+   "c": "c-profecia",
+   "title": "Un Isaías de hace más de 2.000 años",
+   "note": "1947 · Is 40:8",
+   "photo": {
+    "src": "img/t2_qumran.jpg",
+    "alt": "Cuevas de Qumrán"
+   },
+   "body": "<h2>Un Isaías de hace más de 2.000 años</h2><p>En 1947, unos pastores beduinos encontraron vasijas con rollos en una cueva junto al mar Muerto, en Qumrán. Entre ellos estaba el Gran Rollo de Isaías (1QIsaª): el libro completo, copiado hacia el siglo II a.C. Hoy se conserva en el Santuario del Libro del Museo de Israel, en Jerusalén.</p><p>Es unos mil años más antiguo que los manuscritos hebreos completos que se conocían antes, y el texto coincide en lo esencial.</p><blockquote class=\"x-dq\"><p>«Sécase la hierba, marchítase la flor; mas la palabra del Dios nuestro permanece para siempre.»</p><cite>Is 40:8</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Isaías 40 (parte I)",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c37"
+     ]
+    }
+   ],
+   "pos": [
+    404,
+    935
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-l-getsemani",
+   "tipo": "lugar",
+   "c": "c-venida",
+   "title": "Getsemaní",
+   "note": "Donde Jesús dijo «velad conmigo»",
+   "photo": {
+    "src": "img/t2_getsemani.jpg",
+    "alt": "Olivos antiguos en el huerto de Getsemaní, Jerusalén"
+   },
+   "body": "<h2>Getsemaní</h2><p>Un huerto de olivos al pie del monte de los Olivos, frente al templo. Ahí fue Jesús la noche en que lo entregaron:</p><blockquote class=\"x-dq\"><p>«Entonces llegó Jesús con ellos a un lugar que se llama Getsemaní, y dijo a sus discípulos: Sentaos aquí, entre tanto que voy allí y oro.»</p><cite>Mt 26:36</cite></blockquote><p>Les pidió una sola cosa, y no pudieron:</p><blockquote class=\"x-dq\"><p>«Vino luego a sus discípulos, y los halló durmiendo, y dijo a Pedro: ¿Así que no habéis podido velar conmigo una hora? Velad y orad, para que no entréis en tentación; el espíritu a la verdad está dispuesto, pero la carne es débil.»</p><cite>Mt 26:40-41</cite></blockquote><p>El sermón sobre velar de Mateo 24 y 25 se puso a prueba esa misma semana, en este jardín.</p>",
+   "xref": [
+    {
+     "label": "Marcos 13",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mr13"
+     ]
+    },
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    60
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-l-josafat",
+   "tipo": "lugar",
+   "c": "c-juicio",
+   "title": "El valle de Josafat",
+   "note": "Donde las naciones van a ser juzgadas",
+   "photo": {
+    "src": "img/t2_cedron.jpg",
+    "alt": "Valle del Cedrón, al este de Jerusalén"
+   },
+   "body": "<h2>El valle de Josafat</h2><p>Josafat significa «Jehová juzga». Joel anuncia que Dios va a reunir ahí a las naciones para juzgarlas por cómo trataron a su pueblo:</p><blockquote class=\"x-dq\"><p>«reuniré a todas las naciones, y las haré descender al valle de Josafat, y allí entraré en juicio con ellas a causa de mi pueblo, y de Israel mi heredad, a quien ellas esparcieron entre las naciones, y repartieron mi tierra;»</p><cite>Jl 3:2</cite></blockquote><blockquote class=\"x-dq\"><p>«Despiértense las naciones, y suban al valle de Josafat; porque allí me sentaré para juzgar a todas las naciones de alrededor.»</p><cite>Jl 3:12</cite></blockquote><p>Según una tradición antigua, judía y cristiana, es el valle del Cedrón, entre Jerusalén y el monte de los Olivos, el de la foto. La Biblia no lo ubica con precisión, pero lo pone junto a Jerusalén.</p>",
+   "xref": [
+    {
+     "label": "Joel 3",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c58"
+     ]
+    },
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    910
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-dt-policarpo",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Policarpo: fiel hasta la muerte en Esmirna",
+   "note": "c. 155 d.C. · Ap 2:10",
+   "photo": {
+    "src": "img/t2_esmirna.jpg",
+    "alt": "Ágora antigua de Esmirna, Izmir"
+   },
+   "body": "<h2>Policarpo: fiel hasta la muerte en Esmirna</h2><p>Policarpo fue obispo de Esmirna, una de las siete iglesias del Apocalipsis. Ireneo cuenta que había conocido al apóstol Juan. Hacia el 155 d.C., ya anciano, fue llevado al estadio y le exigieron maldecir a Cristo. Según el Martirio de Policarpo (9.3), respondió: «Ochenta y seis años le he servido, y ningún mal me ha hecho; ¿cómo puedo blasfemar de mi Rey, que me salvó?». Lo quemaron. Eusebio lo recoge en su Historia eclesiástica (4.15).</p><blockquote class=\"x-dq\"><p>«Sé fiel hasta la muerte, y yo te daré la corona de la vida.»</p><cite>Ap 2:10</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Apocalipsis",
+     "to": [
+      "mapa",
+      "b-apocalipsis"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    972
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-d-testigos",
+   "tipo": "desglose",
+   "c": "c-evento",
+   "title": "Los dos testigos en cinco escenas",
+   "pasos": [
+    "Profetizan 1.260 días",
+    "Nadie puede dañarlos",
+    "La bestia los mata",
+    "Tres días y medio en la plaza",
+    "Resucitan y suben en una nube"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Los dos testigos en cinco escenas</h2><blockquote class=\"x-dq\"><p>«Y daré a mis dos testigos que profeticen por mil doscientos sesenta días, vestidos de cilicio.»</p><cite>Ap 11:3</cite></blockquote><ol class=\"x-dl\"><li><b>Profetizan.</b> Mil doscientos sesenta días, vestidos de cilicio (11:3).</li><li><b>Nadie puede dañarlos.</b> Fuego, sequía y plagas los protegen (11:5-6).</li><li><b>La bestia los mata.</b> Cuando terminan su testimonio, no antes (11:7).</li><li><b>Tres días y medio.</b> Sus cuerpos quedan en la plaza y el mundo festeja (11:8-10).</li><li><b>Resucitan y suben.</b> A la vista de sus enemigos (11:11-12).</li></ol><blockquote class=\"x-dq\"><p>«Y oyeron una gran voz del cielo, que les decía: Subid acá. Y subieron al cielo en una nube; y sus enemigos los vieron.»</p><cite>Ap 11:12</cite></blockquote><p>Juan no dice quiénes son. Enseguida suena la séptima trompeta (11:15).</p>",
+   "xref": [
+    {
+     "label": "Zacarías 4",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c78"
+     ]
+    },
+    {
+     "label": "Malaquías 4",
+     "to": [
+      "mapa",
+      "b-menores",
+      "p-mal4"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    770
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-t-higuera",
+   "tipo": "tema",
+   "c": "c-venida",
+   "title": "La higuera: aprender a leer el tiempo",
+   "note": "Saber la estación sin saber el día",
+   "kicker": "Tema",
+   "body": "<h2>La higuera: aprender a leer el tiempo</h2><p>Jesús no pidió calcular fechas, pidió aprender a leer señales, como quien mira un árbol y sabe que llega el verano:</p><blockquote class=\"x-dq\"><p>«De la higuera aprended la parábola: Cuando ya su rama está tierna, y brotan las hojas, sabéis que el verano está cerca. Así también vosotros, cuando veáis todas estas cosas, conoced que está cerca, a las puertas.»</p><cite>Mt 24:32-33</cite></blockquote><p>Y en el mismo discurso puso el límite:</p><blockquote class=\"x-dq\"><p>«Pero del día y la hora nadie sabe, ni aun los ángeles de los cielos, sino solo mi Padre.»</p><cite>Mt 24:36</cite></blockquote><p>Las dos cosas van juntas: reconocer la estación sin pretender saber el día.</p>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    },
+    {
+     "label": "Marcos 13",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mr13"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    389
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-d-noe",
+   "tipo": "desglose",
+   "c": "c-juicio",
+   "title": "Como en los días de Noé, en 4 pasos",
+   "pasos": [
+    "Vida normal",
+    "Un aviso que nadie escucha",
+    "Noé entra en el arca",
+    "Viene el diluvio"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Como en los días de Noé, en 4 pasos</h2><p>Jesús elige una comparación sorprendente: no habla de la maldad del mundo antiguo, sino de su rutina.</p><ol class=\"x-dl\"><li><b>Vida normal.</b> Comían, bebían, se casaban (24:38).</li><li><b>Un aviso que nadie toma en serio.</b> El arca se construía a la vista de todos.</li><li><b>Noé entra en el arca.</b> La puerta se cierra (24:38).</li><li><b>Viene el diluvio.</b> «No entendieron» hasta que llegó (24:39).</li></ol><blockquote class=\"x-dq\"><p>«Mas como en los días de Noé, así será la venida del Hijo del Hombre. Porque como en los días antes del diluvio estaban comiendo y bebiendo, casándose y dando en casamiento, hasta el día en que Noé entró en el arca, y no entendieron hasta que vino el diluvio y se los llevó a todos, así será también la venida del Hijo del Hombre.»</p><cite>Mt 24:37-39</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    },
+    {
+     "label": "Lucas 17",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-lc17"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    629
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t2-q-marca",
+   "tipo": "pregunta",
+   "c": "c-juicio",
+   "title": "¿Qué es la marca de la bestia?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué es la marca de la bestia?</h2><blockquote class=\"x-dq\"><p>«Y hacía que a todos, pequeños y grandes, ricos y pobres, libres y esclavos, se les pusiese una marca en la mano derecha, o en la frente; y que ninguno pudiese comprar ni vender, sino el que tuviese la marca o el nombre de la bestia, o el número de su nombre.»</p><cite>Ap 13:16-17</cite></blockquote><p>Juan no la presenta como un accidente técnico, sino como una cuestión de adoración y de lealtad: la reciben los que adoran a la bestia y a su imagen (14:9). Nadie la recibe sin darse cuenta. Y los santos están en la tierra en ese tiempo (13:7). El capítulo 14 muestra cómo se ven:</p><blockquote class=\"x-dq\"><p>«Aquí está la paciencia de los santos, los que guardan los mandamientos de Dios y la fe de Jesús.»</p><cite>Ap 14:12</cite></blockquote><p>La pregunta de fondo no es qué forma tendrá, sino a quién voy a adorar cuando cueste.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    451
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-q-profecia",
+   "tipo": "pregunta",
+   "c": "c-profecia",
+   "title": "¿Vale la pena estudiar profecía?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Vale la pena estudiar profecía?</h2><p>Pedro, que vio la gloria de Jesús en el monte, dice que hay algo todavía más firme que esa experiencia:</p><blockquote class=\"x-dq\"><p>«Tenemos también la palabra profética más segura, a la cual hacéis bien en estar atentos como a una antorcha que alumbra en lugar oscuro, hasta que el día esclarezca y el lucero de la mañana salga en vuestros corazones; entendiendo primero esto, que ninguna profecía de la Escritura es de interpretación privada, porque nunca la profecía fue traída por voluntad humana, sino que los santos hombres de Dios hablaron siendo inspirados por el Espíritu Santo.»</p><cite>2 P 1:19-21</cite></blockquote><p>La profecía no es para especular ni para asustarse: es una lámpara para caminar de noche hasta que amanezca.</p>",
+   "xref": [
+    {
+     "label": "2 Pedro 3",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c10"
+     ]
+    },
+    {
+     "label": "Daniel: los tiempos finales",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    }
+   ],
+   "pos": [
+    2240,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-t-siega",
+   "tipo": "tema",
+   "c": "c-evento",
+   "title": "La siega de la tierra",
+   "note": "La historia madura hacia una cosecha",
+   "kicker": "Tema",
+   "body": "<h2>La siega de la tierra</h2><p>Juan ve al que está sentado sobre una nube blanca, con una hoz en la mano:</p><blockquote class=\"x-dq\"><p>«Miré, y he aquí una nube blanca; y sobre la nube uno sentado semejante al Hijo del Hombre, que tenía en la cabeza una corona de oro, y en la mano una hoz aguda. Y del templo salió otro ángel, clamando a gran voz al que estaba sentado sobre la nube: Mete tu hoz, y siega; porque la hora de segar ha llegado, pues la mies de la tierra está madura.»</p><cite>Ap 14:14-15</cite></blockquote><p>Después viene la vendimia, echada en el lagar de la ira de Dios (14:17-20). Joel ya había unido las dos imágenes:</p><blockquote class=\"x-dq\"><p>«Echad la hoz, porque la mies está ya madura. Venid, descended, porque el lagar está lleno, rebosan las cubas; porque mucha es la maldad de ellos.»</p><cite>Jl 3:13</cite></blockquote><p>La historia no gira sin fin: madura hacia una cosecha.</p>",
+   "xref": [
+    {
+     "label": "Joel 3",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c58"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-v-ansiedad",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Cómo velo sin vivir con ansiedad?",
+   "note": "Fil 4:6-7",
+   "body": "<h2>¿Cómo velo sin vivir con ansiedad?</h2><p>Velar no es estar tenso esperando la próxima mala noticia. Es estar despierto con Dios. Pablo da el camino para que la preocupación no gobierne:</p><blockquote class=\"x-dq\"><p>«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.»</p><cite>Fil 4:6-7</cite></blockquote><p>La ansiedad se alimenta de lo que no controlo; la oración con gratitud lo pone en manos de quien sí lo controla. El que vela de verdad duerme tranquilo.</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    },
+    {
+     "label": "Lucas 21",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c02"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    288
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-v-tribulacion",
+   "tipo": "vida",
+   "c": "c-venida",
+   "title": "Si la Iglesia pasa por la tribulación, ¿cómo me preparo?",
+   "note": "Ap 12:11; Lc 21:19",
+   "body": "<h2>Si la Iglesia pasa por la tribulación, ¿cómo me preparo?</h2><p>Jesús ubica la reunión de los suyos después de la tribulación (Mt 24:29-31). La preparación no empieza con provisiones, sino con un corazón que ya decidió a quién pertenece. Así vencen los santos en Apocalipsis:</p><blockquote class=\"x-dq\"><p>«Y ellos le han vencido por medio de la sangre del Cordero y de la palabra del testimonio de ellos, y menospreciaron sus vidas hasta la muerte.»</p><cite>Ap 12:11</cite></blockquote><p>Y Jesús lo resumió en una frase:</p><blockquote class=\"x-dq\"><p>«Con vuestra paciencia ganaréis vuestras almas.»</p><cite>Lc 21:19</cite></blockquote><p>Fe probada hoy, en lo chico, es la que se sostiene mañana.</p>",
+   "xref": [
+    {
+     "label": "¿Por qué postribulacional?",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01",
+      "porque"
+     ]
+    },
+    {
+     "label": "Lucas 21",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c02"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    607
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-v-dormir",
+   "tipo": "vida",
+   "c": "c-evento",
+   "title": "¿Cómo hago para no dormirme espiritualmente?",
+   "note": "Ro 13:11-12",
+   "body": "<h2>¿Cómo hago para no dormirme espiritualmente?</h2><p>Nadie se duerme de golpe: primero se cansa, después se acomoda. Pablo despierta a la iglesia de Roma con una noticia: el día está más cerca que ayer.</p><blockquote class=\"x-dq\"><p>«Y esto, conociendo el tiempo, que es ya hora de levantarnos del sueño; porque ahora está más cerca de nosotros nuestra salvación que cuando creímos. La noche está avanzada, y se acerca el día. Desechemos, pues, las obras de las tinieblas, y vistámonos las armas de la luz.»</p><cite>Ro 13:11-12</cite></blockquote><p>Despertarse es concreto: dejar lo que se hace a oscuras, volver a la oración y a la Palabra, y rodearse de gente que también esté despierta.</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    },
+    {
+     "label": "Marcos 13",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mr13"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    969
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t2-v-espero",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Qué hago mientras espero?",
+   "note": "Mt 24:46; 25:21",
+   "body": "<h2>¿Qué hago mientras espero?</h2><p>Jesús no describe al siervo bueno mirando por la ventana, sino trabajando en lo que le encargaron:</p><blockquote class=\"x-dq\"><p>«Bienaventurado aquel siervo al cual, cuando su señor venga, le halle haciendo así.»</p><cite>Mt 24:46</cite></blockquote><p>Y en la parábola de los talentos, lo que el señor premia es la fidelidad en lo poco:</p><blockquote class=\"x-dq\"><p>«Y su señor le dijo: Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré; entra en el gozo de tu señor.»</p><cite>Mt 25:21</cite></blockquote><p>Esperar bien es servir hoy: la familia, la iglesia, el trabajo, el que está al lado.</p>",
+   "xref": [
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    748,
+    935
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "mapa",
+   "tipo": "portal",
+   "c": "c-venida",
+   "title": "El mapa de estudio",
+   "note": "9 bloques bíblicos · 150 capítulos desglosados, de la Ley al Apocalipsis",
+   "pos": [
+    1976,
+    368
+   ],
+   "sz": "l"
+  }
+ ],
+ "links": [
+  [
+   "t2-img-babilonia",
+   "t2-dt-babilonia"
+  ],
+  [
+   "t2-img-babilonia",
+   "t2-q-marca"
+  ],
+  [
+   "t2-dt-babilonia",
+   "t2-img-sion"
+  ],
+  [
+   "t2-t-virgenes",
+   "t2-d-noe"
+  ],
+  [
+   "t2-t-virgenes",
+   "t2-v-espero"
+  ],
+  [
+   "t2-t-virgenes",
+   "t2-l-josafat"
+  ],
+  [
+   "t2-q-elias",
+   "t2-img-voz"
+  ],
+  [
+   "t2-q-elias",
+   "t2-d-testigos"
+  ],
+  [
+   "t2-q-elias",
+   "t2-v-ansiedad"
+  ],
+  [
+   "t2-img-sion",
+   "t2-t-siega"
+  ],
+  [
+   "t2-t-siega",
+   "t2-l-josafat"
+  ],
+  [
+   "t2-t-siega",
+   "t2-q-profecia"
+  ],
+  [
+   "t2-l-getsemani",
+   "t2-t-higuera"
+  ],
+  [
+   "t2-l-getsemani",
+   "t2-v-dormir"
+  ],
+  [
+   "t2-t-higuera",
+   "t2-d-noe"
+  ],
+  [
+   "t2-dt-qumran",
+   "t2-img-voz"
+  ],
+  [
+   "t2-dt-qumran",
+   "t2-q-profecia"
+  ],
+  [
+   "t2-dt-policarpo",
+   "t2-v-tribulacion"
+  ],
+  [
+   "t2-q-marca",
+   "t2-dt-policarpo"
+  ],
+  [
+   "t2-v-tribulacion",
+   "t2-d-testigos"
+  ],
+  [
+   "t2-d-noe",
+   "t2-v-ansiedad"
+  ],
+  [
+   "mapa",
+   "t2-t-higuera"
+  ],
+  [
+   "mapa",
+   "t2-q-profecia"
+  ],
+  [
+   "mapa",
+   "t2-v-tribulacion"
+  ]
+ ]
+}

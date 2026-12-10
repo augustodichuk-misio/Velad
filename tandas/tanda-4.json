@@ -1,0 +1,687 @@
+{
+ "w": 2460,
+ "tema": "Apocalipsis: las iglesias y el trono",
+ "root": {
+  "title": "Mapa de los Últimos Tiempos",
+  "subtitle": ""
+ },
+ "nodes": [
+  {
+   "id": "t4-img-templo",
+   "tipo": "imagen",
+   "c": "c-historia",
+   "title": "El templo que Jesús vio",
+   "note": "«No quedará aquí piedra sobre piedra»",
+   "photo": {
+    "src": "img/t4_templo.jpg",
+    "alt": "Maqueta del Segundo Templo en la maqueta de Jerusalén del Museo de Israel"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>El templo que Jesús vio</h2><p>Así se veía el templo reconstruido por Herodes el Grande, según la gran maqueta de Jerusalén que hoy está en el Museo de Israel. Piedras enormes, patios amplios, oro en las fachadas: los discípulos tenían motivos para quedarse mirándolo.</p><blockquote class=\"x-dq\"><p>«Cuando Jesús salió del templo y se iba, se acercaron sus discípulos para mostrarle los edificios del templo. Respondiendo él, les dijo: ¿Veis todo esto? De cierto os digo, que no quedará aquí piedra sobre piedra, que no sea derribada.»</p><cite>Mt 24:1-2</cite></blockquote><p>Unos cuarenta años después, en el año 70, Roma lo destruyó. Esa palabra cumplida es la puerta de entrada al sermón del monte de los Olivos, y del Apocalipsis que Juan escribió años más tarde.</p>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    },
+    {
+     "label": "Lucas 21",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c02"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    60
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t4-t-iglesias",
+   "tipo": "tema",
+   "c": "c-profecia",
+   "title": "Las siete iglesias, un retrato",
+   "note": "Siete cartas reales que hablan a toda iglesia",
+   "kicker": "Tema",
+   "body": "<h2>Las siete iglesias, un retrato</h2><p>Antes de mostrar sellos, trompetas y copas, Jesús mira a su iglesia. Las siete cartas de Apocalipsis 2 y 3 siguen casi el mismo molde: quién habla, «yo conozco tus obras», un elogio, un reproche, un llamado y una promesa al que vence.</p><p>Hay iglesias que aguantan pero perdieron el amor (Éfeso), otras pobres y perseguidas pero ricas (Esmirna), otras que toleran el error (Pérgamo, Tiatira), una con nombre de viva y muerta (Sardis), una débil y fiel (Filadelfia) y una satisfecha consigo misma (Laodicea). Es un espejo: cualquiera puede encontrarse ahí.</p><p>Cada carta termina con la misma frase, en plural:</p><blockquote class=\"x-dq\"><p>«El que tiene oído, oiga lo que el Espíritu dice a las iglesias.»</p><cite>Ap 3:22</cite></blockquote><p>Lo que se le dijo a una, se le dice a todas. También a la nuestra, antes de que el Señor vuelva.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    639
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t4-img-efeso",
+   "tipo": "imagen",
+   "c": "c-juicio",
+   "title": "Éfeso, la iglesia que dejó su primer amor",
+   "note": "Trabajo, paciencia y doctrina… pero sin el amor del principio",
+   "photo": {
+    "src": "img/t4_efeso.jpg",
+    "alt": "Fachada de la Biblioteca de Celso en las ruinas de Éfeso, Turquía"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Éfeso, la iglesia que dejó su primer amor</h2><p>Éfeso era la ciudad más importante de la provincia de Asia: puerto, comercio y el gran templo de Artemisa. Pablo trabajó ahí más de dos años (Hch 19:10). La fachada de la foto, la Biblioteca de Celso, se levantó unas décadas después de que Juan escribiera.</p><blockquote class=\"x-dq\"><p>«Escribe al ángel de la iglesia en Éfeso: El que tiene las siete estrellas en su diestra, el que anda en medio de los siete candeleros de oro, dice esto:»</p><cite>Ap 2:1</cite></blockquote><p>Jesús les reconoce el trabajo, la paciencia y que no toleraban a los falsos apóstoles. Pero les señala lo que faltaba:</p><blockquote class=\"x-dq\"><p>«Pero tengo contra ti, que has dejado tu primer amor.»</p><cite>Ap 2:4</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t4-img-trono",
+   "tipo": "imagen",
+   "c": "c-celebracion",
+   "title": "El trono rodeado de un arco iris",
+   "note": "Lo primero que Juan ve en el cielo es un trono ocupado",
+   "photo": {
+    "src": "img/t4_arcoiris.jpg",
+    "alt": "Arco iris doble sobre la costa de la península de Akamas, Chipre"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>El trono rodeado de un arco iris</h2><p>La foto es un arco iris de esta tierra; lo que Juan vio no se puede fotografiar. Pero la imagen ayuda: antes de los juicios, Juan es llevado a ver quién gobierna.</p><blockquote class=\"x-dq\"><p>«Y al instante yo estaba en el Espíritu; y he aquí, un trono establecido en el cielo, y en el trono, uno sentado. Y el aspecto del que estaba sentado era semejante a piedra de jaspe y de cornalina; y había alrededor del trono un arco iris, semejante en aspecto a la esmeralda.»</p><cite>Ap 4:2-3</cite></blockquote><p>El arco iris recuerda la promesa de Dios a Noé (Gn 9:13) y la gloria que vio Ezequiel (Ez 1:28). Todo lo que viene después en el libro sale de ese trono.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    623
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-q-siete",
+   "tipo": "pregunta",
+   "c": "c-profecia",
+   "title": "¿Por qué siete iglesias?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Por qué siete iglesias?</h2><p>Primero, porque eran siete iglesias reales, en ciudades reales de la provincia de Asia, unidas por un mismo camino. Juan las nombra una por una:</p><blockquote class=\"x-dq\"><p>«Escribe en un libro lo que ves, y envíalo a las siete iglesias que están en Asia: a Éfeso, Esmirna, Pérgamo, Tiatira, Sardis, Filadelfia y Laodicea.»</p><cite>Ap 1:11</cite></blockquote><p>Pero en el Apocalipsis el siete habla de algo completo. Por eso cada carta termina con «lo que el Espíritu dice a las iglesias»: siete iglesias de entonces que representan a toda la iglesia. El mismo libro explica sus símbolos:</p><blockquote class=\"x-dq\"><p>«las siete estrellas son los ángeles de las siete iglesias, y los siete candeleros que has visto, son las siete iglesias.»</p><cite>Ap 1:20</cite></blockquote><p>Otros las leen además como etapas de la historia de la iglesia; el texto no lo dice, pero sí muestra que el Señor anda en medio de ellas.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t4-q-144",
+   "tipo": "pregunta",
+   "c": "c-lugar",
+   "title": "¿Quiénes son los 144.000?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Quiénes son los 144.000?</h2><p>El texto los presenta como siervos de Dios de las tribus de Israel, doce mil de cada una, sellados en la frente para ser guardados en medio de los juicios:</p><blockquote class=\"x-dq\"><p>«Y oí el número de los sellados: ciento cuarenta y cuatro mil sellados de todas las tribus de los hijos de Israel.»</p><cite>Ap 7:4</cite></blockquote><p>Justo después, Juan ve otro grupo: una gran multitud que nadie podía contar, de todas las naciones (7:9). Son dos cuadros distintos. En el capítulo 14 los 144.000 aparecen de pie con el Cordero en el monte de Sion: ninguno se perdió.</p><p>Otros los leen como un símbolo de toda la iglesia; Velad sigue lo que dice el texto: un remanente de Israel guardado por Dios.</p>",
+   "xref": [
+    {
+     "label": "144.000 sellados · Ap 7:4",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c64",
+      "am9-sellados"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    451
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-q-milenio",
+   "tipo": "pregunta",
+   "c": "c-celebracion",
+   "title": "¿Qué es el milenio?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué es el milenio?</h2><p>Es el reinado de Cristo con sus santos sobre la tierra durante mil años, después de su venida y con Satanás atado. Juan lo ve después de la batalla final de Apocalipsis 19:</p><blockquote class=\"x-dq\"><p>«Bienaventurado y santo el que tiene parte en la primera resurrección; la segunda muerte no tiene potestad sobre estos, sino que serán sacerdotes de Dios y de Cristo, y reinarán con él mil años.»</p><cite>Ap 20:6</cite></blockquote><p>La primera resurrección incluye a los que no adoraron a la bestia (20:4): los santos que pasaron la tribulación reinan con Él. Después del milenio viene el juicio ante el gran trono blanco.</p><p>El amilenialismo lee los mil años como la era actual de la iglesia, y el postmilenialismo espera un tiempo de expansión del evangelio antes de la venida. Velad lo lee como un reino futuro y literal.</p>",
+   "xref": [
+    {
+     "label": "El reino de mil años · Ap 20:6",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida",
+      "ap13"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    2240,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-t-cordero",
+   "tipo": "tema",
+   "c": "c-venida",
+   "title": "El Cordero en el trono",
+   "note": "El león de Judá aparece como un Cordero inmolado",
+   "kicker": "Tema",
+   "body": "<h2>El Cordero en el trono</h2><p>Nadie era digno de abrir el libro sellado. Le anuncian a Juan que el León de la tribu de Judá venció (5:5), pero cuando mira, ve otra cosa:</p><blockquote class=\"x-dq\"><p>«Y miré, y vi que en medio del trono y de los cuatro seres vivientes, y en medio de los ancianos, estaba en pie un Cordero como inmolado,»</p><cite>Ap 5:6</cite></blockquote><p>Está en pie: resucitado. Y tiene las marcas de la cruz. Por eso el cielo canta:</p><blockquote class=\"x-dq\"><p>«Digno eres de tomar el libro y de abrir sus sellos; porque tú fuiste inmolado, y con tu sangre nos has redimido para Dios, de todo linaje y lengua y pueblo y nación;»</p><cite>Ap 5:9</cite></blockquote><p>Los juicios que siguen los abre el mismo que murió por nosotros.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    389
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-t-multitud",
+   "tipo": "tema",
+   "c": "c-celebracion",
+   "title": "Una multitud de toda nación",
+   "note": "Nadie podía contarlos",
+   "kicker": "Tema",
+   "body": "<h2>Una multitud de toda nación</h2><p>Después de los 144.000 de Israel, Juan levanta la vista y ve algo que no se puede contar:</p><blockquote class=\"x-dq\"><p>«Después de esto miré, y he aquí una gran multitud, la cual nadie podía contar, de todas naciones y tribus y pueblos y lenguas, que estaban delante del trono y en la presencia del Cordero, vestidos de ropas blancas, y con palmas en las manos; y clamaban a gran voz, diciendo: La salvación pertenece a nuestro Dios que está sentado en el trono, y al Cordero.»</p><cite>Ap 7:9-10</cite></blockquote><p>El anciano le explica que son los que salieron de la gran tribulación (7:14). El evangelio llega a todas las naciones, y de todas habrá gente delante del trono.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-d-juicios",
+   "tipo": "desglose",
+   "c": "c-juicio",
+   "title": "Sellos, trompetas y copas en 3 pasos",
+   "pasos": [
+    "Los siete sellos",
+    "Las siete trompetas",
+    "Las siete copas"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Sellos, trompetas y copas en 3 pasos</h2><p>El centro del Apocalipsis son tres series de siete juicios. Velad las lee en orden, con una intensidad que va creciendo:</p><ol class=\"x-dl\"><li><b>Los sellos</b> (Ap 6). El Cordero abre el libro. El sexto sello trae las mismas señales en el cielo de Mateo 24:29.</li><li><b>Las trompetas</b> (Ap 8-9; 11:15). Juicios sobre la tierra y el mar. La séptima es la «final trompeta» (1 Co 15:52): los reinos del mundo pasan a ser de Cristo.</li><li><b>Las copas</b> (Ap 16). Las plagas postreras, sobre el reino de la bestia, hasta Armagedón.</li></ol><blockquote class=\"x-dq\"><p>«Vi en el cielo otra señal, grande y admirable: siete ángeles que tenían las siete plagas postreras; porque en ellas se consumaba la ira de Dios.»</p><cite>Ap 15:1</cite></blockquote><p>Otros ven las tres series en paralelo, contando lo mismo desde ángulos distintos.</p>",
+   "xref": [
+    {
+     "label": "El sexto sello · Ap 6:12-17",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida",
+      "ap2"
+     ]
+    },
+    {
+     "label": "La séptima trompeta · Ap 11:15",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida",
+      "ap4"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    629
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-d-siete",
+   "tipo": "desglose",
+   "c": "c-profecia",
+   "title": "Las siete iglesias en siete palabras",
+   "pasos": [
+    "Éfeso: amor",
+    "Esmirna: fidelidad",
+    "Pérgamo: verdad",
+    "Tiatira: pureza",
+    "Sardis: despertar",
+    "Filadelfia: puerta",
+    "Laodicea: fuego"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Las siete iglesias en siete palabras</h2><p>Una palabra para lo que Jesús le pide a cada una:</p><ol class=\"x-dl\"><li><b>Éfeso: amor.</b> Volver al primer amor (2:4-5).</li><li><b>Esmirna: fidelidad.</b> Fiel hasta la muerte (2:10).</li><li><b>Pérgamo: verdad.</b> No ceder a la falsa doctrina (2:14-16).</li><li><b>Tiatira: pureza.</b> No tolerar a Jezabel (2:20).</li><li><b>Sardis: despertar.</b> Velar y afirmar lo que queda (3:2).</li><li><b>Filadelfia: puerta.</b> Una puerta abierta que nadie cierra (3:8).</li><li><b>Laodicea: fuego.</b> Dejar la tibieza (3:15-16).</li></ol><blockquote class=\"x-dq\"><p>«Bienaventurado el que lee, y los que oyen las palabras de esta profecía, y guardan las cosas en ella escritas; porque el tiempo está cerca.»</p><cite>Ap 1:3</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    770
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-v-amor",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Volví a mi primer amor?",
+   "note": "Ap 2:4-5",
+   "body": "<h2>¿Volví a mi primer amor?</h2><p>Éfeso hacía muchas cosas bien. Pero se puede servir mucho y amar poco. Jesús no les pide más actividad, sino volver:</p><blockquote class=\"x-dq\"><p>«Pero tengo contra ti, que has dejado tu primer amor. Recuerda, por tanto, de dónde has caído, y arrepiéntete, y haz las primeras obras; pues si no, vendré pronto a ti, y quitaré tu candelero de su lugar, si no te hubieres arrepentido.»</p><cite>Ap 2:4-5</cite></blockquote><p>Tres verbos: recordá, arrepentite, hacé. Acordarte de cómo era al principio, volver a hablarle a solas, leer su Palabra con hambre. El amor se reaviva haciendo lo primero de nuevo.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    288
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-v-tibio",
+   "tipo": "vida",
+   "c": "c-juicio",
+   "title": "¿Y si soy tibio?",
+   "note": "Ap 3:15-16, 20",
+   "body": "<h2>¿Y si soy tibio?</h2><p>Laodicea no estaba en contra de Jesús; estaba cómoda. «Ni frío ni caliente» (3:15-16) es la fe que no molesta a nadie y no cambia nada. Lo duro es que ellos no se daban cuenta.</p><p>Pero la carta más severa trae la invitación más tierna:</p><blockquote class=\"x-dq\"><p>«Yo reprendo y castigo a todos los que amo; sé, pues, celoso, y arrepiéntete. He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo.»</p><cite>Ap 3:19-20</cite></blockquote><p>Si te reconocés tibio, no es para hundirte: es que Él está llamando. Abrí.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    607
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-v-vencer",
+   "tipo": "vida",
+   "c": "c-venida",
+   "title": "¿Qué significa vencer?",
+   "note": "1 Jn 5:4 · Ap 2:7",
+   "body": "<h2>¿Qué significa vencer?</h2><p>Las siete cartas terminan con una promesa «al que venciere». No habla de súper cristianos: Juan mismo dice cómo se vence.</p><blockquote class=\"x-dq\"><p>«Porque todo lo que es nacido de Dios vence al mundo; y esta es la victoria que ha vencido al mundo, nuestra fe.»</p><cite>1 Jn 5:4</cite></blockquote><p>Vencer es seguir creyendo y obedeciendo cuando cuesta: no soltar a Jesús ante la presión, la comodidad o el engaño. Y la recompensa es Él mismo:</p><blockquote class=\"x-dq\"><p>«Al que venciere, le daré a comer del árbol de la vida, el cual está en medio del paraíso de Dios.»</p><cite>Ap 2:7</cite></blockquote>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    969
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-v-adorar",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Cómo adoro hoy como en el cielo?",
+   "note": "Ap 4:8-11",
+   "body": "<h2>¿Cómo adoro hoy como en el cielo?</h2><p>En el trono no se hace silencio: «Santo, santo, santo» día y noche (4:8). Y los ancianos hacen algo concreto:</p><blockquote class=\"x-dq\"><p>«y echan sus coronas delante del trono, diciendo: Señor, digno eres de recibir la gloria y la honra y el poder; porque tú creaste todas las cosas, y por tu voluntad existen y fueron creadas.»</p><cite>Ap 4:10-11</cite></blockquote><p>Adorar como en el cielo es poner a sus pies lo que me da valor: logros, planes, lo que sé hacer. Se empieza hoy con una frase sencilla: «Digno eres», dicha en serio y vivida.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    748,
+    935
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t4-dt-laodicea",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Laodicea y su agua tibia",
+   "note": "Ap 3:15-16",
+   "photo": {
+    "src": "img/t4_hierapolis.jpg",
+    "alt": "Terrazas de travertino de las aguas termales de Hierápolis (Pamukkale), Turquía"
+   },
+   "body": "<h2>Laodicea y su agua tibia</h2><p>Laodicea no tenía buenas fuentes propias. El agua le llegaba por un acueducto desde manantiales al sur, y los caños que se conservan tienen gruesas costras de cal. A unos diez kilómetros, Hierápolis era famosa por sus aguas termales (Estrabón, Geografía 13.4.14), las que formaron las terrazas blancas de la foto.</p><blockquote class=\"x-dq\"><p>«Yo conozco tus obras, que ni eres frío ni caliente. ¡Ojalá fueses frío o caliente! Pero por cuanto eres tibio, y no frío ni caliente, te vomitaré de mi boca.»</p><cite>Ap 3:15-16</cite></blockquote><p>Muchos comentaristas ven aquí una alusión a esa agua; otros estudiosos lo discuten a la luz de las excavaciones recientes. Lo seguro es la imagen: lo tibio provoca rechazo.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    522
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t4-dt-domiciano",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Juan desterrado bajo Domiciano",
+   "note": "c. 95 d.C. · Ap 1:9",
+   "photo": {
+    "src": "img/t4_domiciano.jpg",
+    "alt": "Busto del emperador Domiciano, Museos Capitolinos, Roma"
+   },
+   "body": "<h2>Juan desterrado bajo Domiciano</h2><p>Ireneo de Lyon, discípulo de Policarpo (que a su vez conoció a Juan), escribió hacia el 180 d.C. que la visión del Apocalipsis fue vista «hacia el final del reinado de Domiciano» (Contra las herejías 5.30.3). Domiciano gobernó del 81 al 96 d.C.; de ahí la fecha habitual de alrededor del 95.</p><blockquote class=\"x-dq\"><p>«Yo Juan, vuestro hermano, y copartícipe vuestro en la tribulación, en el reino y en la paciencia de Jesucristo, estaba en la isla llamada Patmos, por causa de la palabra de Dios y el testimonio de Jesucristo.»</p><cite>Ap 1:9</cite></blockquote><p>Juan no escribe desde la comodidad, sino desde la prueba, a iglesias que también la estaban pasando.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    404,
+    935
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-dt-esmirna",
+   "tipo": "dato",
+   "c": "c-lugar",
+   "title": "Esmirna y la corona de la vida",
+   "note": "195 a.C. · Ap 2:10",
+   "photo": {
+    "src": "img/t4_esmirna-roma.jpg",
+    "alt": "Moneda de bronce de Esmirna (época de Caracalla) con tres templos, entre ellos el de la diosa Roma"
+   },
+   "body": "<h2>Esmirna y la corona de la vida</h2><p>Según Tácito (Anales 4.56), los enviados de Esmirna recordaron ante el Senado que su ciudad había sido la primera en levantar un templo a la diosa Roma, en el consulado de Marco Porcio Catón (195 a.C.). En el 26 d.C. ganó además el derecho de dedicarle un templo a Tiberio. Ser leal al César era motivo de orgullo, y no hacerlo era sospechoso.</p><blockquote class=\"x-dq\"><p>«No temas en nada lo que vas a padecer. He aquí, el diablo echará a algunos de vosotros en la cárcel, para que seáis probados, y tendréis tribulación por diez días. Sé fiel hasta la muerte, y yo te daré la corona de la vida.»</p><cite>Ap 2:10</cite></blockquote><p>A una iglesia pobre y perseguida, Jesús no le promete escapar del sufrimiento: le promete una corona.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    972
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-l-laodicea",
+   "tipo": "lugar",
+   "c": "c-juicio",
+   "title": "Laodicea",
+   "note": "La ciudad rica que no sabía que era pobre",
+   "photo": {
+    "src": "img/t4_laodicea.jpg",
+    "alt": "Ruinas de Laodicea del Lico, cerca de Denizli, Turquía"
+   },
+   "body": "<h2>Laodicea</h2><p>Ciudad del valle del Lico, rica por el comercio y la lana. Cuando un terremoto la dañó en el 60 d.C., se reconstruyó con sus propios recursos, sin ayuda de Roma (Tácito, Anales 14.27). Ahí la iglesia también se sentía autosuficiente.</p><blockquote class=\"x-dq\"><p>«Y escribe al ángel de la iglesia en Laodicea: He aquí el Amén, el testigo fiel y verdadero, el principio de la creación de Dios, dice esto:»</p><cite>Ap 3:14</cite></blockquote><blockquote class=\"x-dq\"><p>«Porque tú dices: Yo soy rico, y me he enriquecido, y de ninguna cosa tengo necesidad; y no sabes que tú eres un desventurado, miserable, pobre, ciego y desnudo.»</p><cite>Ap 3:17</cite></blockquote><p>Pablo ya conocía a esta iglesia (Col 4:16). Lo que hoy queda son ruinas en un campo cerca de Denizli.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    60
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t4-l-filadelfia",
+   "tipo": "lugar",
+   "c": "c-venida",
+   "title": "Filadelfia, la puerta abierta",
+   "note": "Hoy Alaşehir, Turquía",
+   "photo": {
+    "src": "img/t4_filadelfia.jpg",
+    "alt": "Pilares de la iglesia bizantina de San Juan en Alaşehir, la antigua Filadelfia"
+   },
+   "body": "<h2>Filadelfia, la puerta abierta</h2><p>La antigua Filadelfia es hoy Alaşehir, en el oeste de Turquía. De su época cristiana quedan los enormes pilares de una iglesia bizantina dedicada a San Juan. A esta iglesia chica Jesús no le hace ningún reproche:</p><blockquote class=\"x-dq\"><p>«Escribe al ángel de la iglesia en Filadelfia: Esto dice el Santo, el Verdadero, el que tiene la llave de David, el que abre y ninguno cierra, y cierra y ninguno abre: Yo conozco tus obras; he aquí, he puesto delante de ti una puerta abierta, la cual nadie puede cerrar; porque aunque tienes poca fuerza, has guardado mi palabra, y no has negado mi nombre.»</p><cite>Ap 3:7-8</cite></blockquote><p>Poca fuerza no fue un problema. Lo que contó fue guardar su palabra.</p>",
+   "xref": [
+    {
+     "label": "Apocalipsis 1",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "ap01"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    910
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "mapa",
+   "tipo": "portal",
+   "c": "c-venida",
+   "title": "El mapa de estudio",
+   "note": "9 bloques bíblicos · 150 capítulos desglosados, de la Ley al Apocalipsis",
+   "pos": [
+    1976,
+    368
+   ],
+   "sz": "l"
+  }
+ ],
+ "links": [
+  [
+   "t4-img-templo",
+   "t4-q-siete"
+  ],
+  [
+   "t4-img-templo",
+   "t4-t-iglesias"
+  ],
+  [
+   "t4-t-iglesias",
+   "t4-l-filadelfia"
+  ],
+  [
+   "t4-t-iglesias",
+   "t4-d-juicios"
+  ],
+  [
+   "t4-t-iglesias",
+   "t4-dt-domiciano"
+  ],
+  [
+   "t4-q-siete",
+   "t4-v-amor"
+  ],
+  [
+   "t4-q-siete",
+   "t4-img-efeso"
+  ],
+  [
+   "t4-v-amor",
+   "t4-img-efeso"
+  ],
+  [
+   "t4-q-144",
+   "t4-d-juicios"
+  ],
+  [
+   "t4-q-144",
+   "t4-t-multitud"
+  ],
+  [
+   "t4-img-efeso",
+   "t4-dt-laodicea"
+  ],
+  [
+   "t4-dt-laodicea",
+   "t4-l-laodicea"
+  ],
+  [
+   "t4-dt-laodicea",
+   "t4-dt-esmirna"
+  ],
+  [
+   "t4-l-laodicea",
+   "t4-t-cordero"
+  ],
+  [
+   "t4-t-cordero",
+   "t4-img-trono"
+  ],
+  [
+   "t4-img-trono",
+   "t4-v-adorar"
+  ],
+  [
+   "t4-t-multitud",
+   "t4-q-milenio"
+  ],
+  [
+   "t4-v-tibio",
+   "t4-d-siete"
+  ],
+  [
+   "t4-v-tibio",
+   "t4-dt-laodicea"
+  ],
+  [
+   "t4-v-vencer",
+   "t4-dt-esmirna"
+  ],
+  [
+   "mapa",
+   "t4-t-cordero"
+  ],
+  [
+   "mapa",
+   "t4-q-milenio"
+  ],
+  [
+   "mapa",
+   "t4-d-siete"
+  ],
+  [
+   "mapa",
+   "t4-v-tibio"
+  ]
+ ]
+}

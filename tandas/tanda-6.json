@@ -1,0 +1,741 @@
+{
+ "w": 2460,
+ "tema": "La esperanza final",
+ "root": {
+  "title": "Mapa de los Últimos Tiempos",
+  "subtitle": ""
+ },
+ "nodes": [
+  {
+   "id": "t6-templo",
+   "tipo": "imagen",
+   "c": "c-celebracion",
+   "title": "«No vi en ella templo»",
+   "note": "En la ciudad final, Dios mismo es el templo",
+   "photo": {
+    "src": "img/t6_templo-amanecer.jpg",
+    "alt": "El monte del Templo en Jerusalén al amanecer, visto desde el monte de los Olivos"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>«No vi en ella templo»</h2><p>Durante siglos, este monte fue el centro de la vida de Israel: ahí estaba el templo, el lugar donde Dios había puesto su nombre. Roma lo destruyó en el año 70 y nunca se reconstruyó.</p><p>Ezequiel vio un templo para el reino que viene. Pero cuando Juan llega al final de todo, a la nueva Jerusalén, se encuentra con algo que no esperaba:</p><blockquote class=\"x-dq\"><p>«Y no vi en ella templo; porque el Señor Dios Todopoderoso es el templo de ella, y el Cordero. La ciudad no tiene necesidad de sol ni de luna que brillen en ella; porque la gloria de Dios la ilumina, y el Cordero es su lumbrera.»</p><cite>Ap 21:22-23</cite></blockquote><p>No hace falta un edificio para encontrarse con Dios cuando Dios vive con su pueblo, cara a cara.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    },
+    {
+     "label": "Ezequiel 40–48",
+     "to": [
+      "mapa",
+      "b-ezequiel",
+      "c96"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    60
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t6-nueva",
+   "tipo": "tema",
+   "c": "c-evento",
+   "title": "Cielos nuevos y tierra nueva",
+   "note": "El final no es una nube: es una creación renovada",
+   "kicker": "Tema",
+   "body": "<h2>Cielos nuevos y tierra nueva</h2><p>Después del milenio y del juicio final, la Biblia no termina con almas flotando en el cielo, sino con una creación hecha nueva y con Dios viviendo en medio de su pueblo.</p><blockquote class=\"x-dq\"><p>«Vi un cielo nuevo y una tierra nueva; porque el primer cielo y la primera tierra pasaron, y el mar ya no existía más. … Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor; porque las primeras cosas pasaron. Y el que estaba sentado en el trono dijo: He aquí, yo hago nuevas todas las cosas.»</p><cite>Ap 21:1, 4-5</cite></blockquote><p>Pedro ya lo esperaba. El mapa lo lee como una tierra purificada y renovada, no aniquilada:</p><blockquote class=\"x-dq\"><p>«Pero nosotros esperamos, según sus promesas, cielos nuevos y tierra nueva, en los cuales mora la justicia.»</p><cite>2 P 3:13</cite></blockquote>",
+   "xref": [
+    {
+     "label": "2 Pedro 3",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c10"
+     ]
+    },
+    {
+     "label": "Isaías 66",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c56"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    639
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t6-eden",
+   "tipo": "imagen",
+   "c": "c-historia",
+   "title": "Edén y el final: los ríos del principio",
+   "note": "La Biblia empieza y termina junto a un río",
+   "photo": {
+    "src": "img/t6_eufrates.jpg",
+    "alt": "El río Éufrates entre palmeras"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Edén y el final: los ríos del principio</h2><p>El Génesis ubica el huerto con nombres que todavía existen: el Hidekel, que es el Tigris, y el Éufrates, los ríos de Mesopotamia (Gn 2:14).</p><blockquote class=\"x-dq\"><p>«Y salía de Edén un río para regar el huerto, y de allí se repartía en cuatro brazos.»</p><cite>Gn 2:10</cite></blockquote><p>El Apocalipsis cierra el círculo. Lo que se perdió en Edén vuelve a aparecer en la ciudad de Dios, junto a otro río:</p><blockquote class=\"x-dq\"><p>«En medio de la calle de la ciudad, y a uno y otro lado del río, estaba el árbol de la vida, que produce doce frutos, dando cada mes su fruto; y las hojas del árbol eran para la sanidad de las naciones.»</p><cite>Ap 22:2</cite></blockquote><p>El árbol del que el hombre fue apartado vuelve a estar al alcance.</p>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t6-ancla",
+   "tipo": "dato",
+   "c": "c-celebracion",
+   "title": "El ancla en las catacumbas",
+   "note": "Siglos II-III · Heb 6:19",
+   "photo": {
+    "src": "img/t6_ancla-licinia.jpg",
+    "alt": "Estela de Licinia Amias (siglo III, Museo Nacional Romano): dos peces y un ancla bajo las palabras «pez de los vivientes»"
+   },
+   "body": "<h2>El ancla en las catacumbas</h2><p>En los epitafios de las catacumbas de Roma (Priscila, Domitila, Calixto) el ancla aparece una y otra vez durante los siglos II y III. Solo en la de Priscila se registraron unos setenta ejemplos anteriores al siglo IV (Catholic Encyclopedia, «The Anchor as Symbol», 1907). Los cristianos la tomaron de la carta a los Hebreos:</p><blockquote class=\"x-dq\"><p>«La cual tenemos como segura y firme ancla del alma, y que penetra hasta dentro del velo,»</p><cite>Heb 6:19</cite></blockquote><p>La foto es de la misma época, aunque no de una catacumba: la lápida de Licinia Amias, de comienzos del siglo III, hallada cerca de la necrópolis del Vaticano. Junto a la tumba de un ser querido, los primeros creyentes no grababan un final, sino una esperanza firme.</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    },
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    522
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t6-muere",
+   "tipo": "pregunta",
+   "c": "c-venida",
+   "title": "¿Qué pasa cuando muere un creyente?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué pasa cuando muere un creyente?</h2><p>Va a estar con Cristo. Pablo, preso y sin saber si iba a vivir, lo dice con total seguridad:</p><blockquote class=\"x-dq\"><p>«Porque de ambas cosas estoy puesto en estrecho, teniendo deseo de partir y estar con Cristo, lo cual es muchísimo mejor;»</p><cite>Fil 1:23</cite></blockquote><blockquote class=\"x-dq\"><p>«pero confiamos, y más quisiéramos estar ausentes del cuerpo, y presentes al Señor.»</p><cite>2 Co 5:8</cite></blockquote><p>Pero eso no es todo. El cuerpo queda esperando la resurrección, que llega con la venida de Jesús (1 Ts 4:16). Estar con el Señor ya es muchísimo mejor; lo completo todavía viene.</p>",
+   "xref": [
+    {
+     "label": "2 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c06"
+     ]
+    },
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t6-tumba",
+   "tipo": "imagen",
+   "c": "c-venida",
+   "title": "La tumba vacía",
+   "note": "«No está aquí, pues ha resucitado»",
+   "photo": {
+    "src": "img/t6_tumba-rodante.jpg",
+    "alt": "Piedra rodante en la tumba atribuida a la familia de Herodes, Jerusalén (fines del siglo I a.C.)"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>La tumba vacía</h2><p>Así se cerraban algunas tumbas de Jerusalén en tiempos de Jesús: una piedra redonda que rodaba por una canaleta. Eran pocas y de familias pudientes, como la de José de Arimatea (Mt 27:57-60). La de la foto se atribuye a la familia de Herodes.</p><p>La mañana del domingo, la piedra estaba corrida y el ángel les habló a las mujeres:</p><blockquote class=\"x-dq\"><p>«No está aquí, pues ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor.»</p><cite>Mt 28:6</cite></blockquote><blockquote class=\"x-dq\"><p>«Mas ahora Cristo ha resucitado de los muertos; primicias de los que durmieron es hecho.»</p><cite>1 Co 15:20</cite></blockquote><p>Primicias quiere decir el primer fruto de una cosecha que viene detrás.</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    623
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-olivos-tumbas",
+   "tipo": "dato",
+   "c": "c-lugar",
+   "title": "Las tumbas del monte de los Olivos",
+   "note": "Zac 14:4",
+   "photo": {
+    "src": "img/t6_olivos-cementerio.jpg",
+    "alt": "Cementerio judío del monte de los Olivos, con la Ciudad Vieja de Jerusalén al fondo"
+   },
+   "body": "<h2>Las tumbas del monte de los Olivos</h2><p>La ladera oeste del monte, frente al monte del Templo, está cubierta por el cementerio judío más antiguo que sigue en uso, con tumbas que se remontan a la época del Segundo Templo. Muchos judíos pidieron ser enterrados ahí por una tradición recogida en el midrash: cuando venga el Mesías, la resurrección de los muertos va a empezar en este monte. Las tumbas miran hacia el monte del Templo.</p><p>La tradición se apoya en Zacarías:</p><blockquote class=\"x-dq\"><p>«Y se afirmarán sus pies en aquel día sobre el monte de los Olivos, que está en frente de Jerusalén al oriente;»</p><cite>Zac 14:4</cite></blockquote><p>El Nuevo Testamento pone la resurrección de los suyos en la venida de Jesús (1 Co 15:23).</p>",
+   "xref": [
+    {
+     "label": "Zacarías 14",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c88"
+     ]
+    },
+    {
+     "label": "Isaías 26",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c25"
+     ]
+    }
+   ],
+   "pos": [
+    404,
+    935
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-betania",
+   "tipo": "lugar",
+   "c": "c-celebracion",
+   "title": "Betania",
+   "note": "Donde Jesús dijo «yo soy la resurrección»",
+   "photo": {
+    "src": "img/t6_betania-lazaro.jpg",
+    "alt": "Entrada a la tradicional tumba de Lázaro en Betania (al-Eizariya)"
+   },
+   "body": "<h2>Betania</h2><p>Una aldea en la ladera oriental del monte de los Olivos, a unos tres kilómetros de Jerusalén (Jn 11:18). Hoy se llama al-Eizariya, un nombre que viene de Lázaro. Ya en el siglo IV, Eusebio (Onomasticon) cuenta que ahí se mostraba el lugar de Lázaro; la tumba de la foto es la que señala la tradición.</p><p>Antes de llamar a Lázaro fuera del sepulcro, Jesús le dijo a Marta:</p><blockquote class=\"x-dq\"><p>«Le dijo Jesús: Yo soy la resurrección y la vida; el que cree en mí, aunque esté muerto, vivirá. Y todo aquel que vive y cree en mí, no morirá eternamente. ¿Crees esto?»</p><cite>Jn 11:25-26</cite></blockquote><p>Lázaro volvió a morir años después. La resurrección que Jesús promete es la que no tiene vuelta atrás.</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    60
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-jordan",
+   "tipo": "lugar",
+   "c": "c-historia",
+   "title": "El río Jordán",
+   "note": "El río que se cruza para entrar a la promesa",
+   "photo": {
+    "src": "img/t6_jordan.jpg",
+    "alt": "El río Jordán en Yardenit, cerca del mar de Galilea"
+   },
+   "body": "<h2>El río Jordán</h2><p>Baja del norte, atraviesa el mar de Galilea y muere en el mar Muerto. Israel lo cruzó en plena crecida para entrar a la tierra prometida (Jos 3:15):</p><blockquote class=\"x-dq\"><p>«Mas los sacerdotes que llevaban el arca del pacto de Jehová, estuvieron en seco, firmes en medio del Jordán, hasta que todo el pueblo hubo acabado de pasar el Jordán; y todo Israel pasó en seco.»</p><cite>Jos 3:17</cite></blockquote><p>Siglos después, en el mismo río, Jesús fue bautizado y el cielo se abrió (Mt 3:16). Por eso tantos himnos usan «cruzar el Jordán» como imagen de la muerte del creyente: no un hundirse, sino un pasar a la herencia.</p>",
+   "xref": [
+    {
+     "label": "La Ley",
+     "to": [
+      "mapa",
+      "b-ley"
+     ]
+    },
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    910
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-maranata",
+   "tipo": "dato",
+   "c": "c-venida",
+   "title": "«Maranata», la oración de los primeros cristianos",
+   "note": "Siglo I · 1 Co 16:22",
+   "body": "<h2>«Maranata», la oración de los primeros cristianos</h2><p>Pablo escribió en griego a una iglesia griega, pero al final de la carta deja una palabra en arameo, la lengua de Jesús y de la primera iglesia de Jerusalén: <i>maranatha</i>. La Reina-Valera la traduce así:</p><blockquote class=\"x-dq\"><p>«El que no amare al Señor Jesucristo, sea anatema. El Señor viene.»</p><cite>1 Co 16:22</cite></blockquote><p>Puede leerse «el Señor viene» o «Señor nuestro, ven». La Didajé, un manual cristiano de fines del siglo I o comienzos del II, la pone al cierre de la oración de la cena: «Maranata. Amén» (Didajé 10.6). Y es casi la última frase de la Biblia:</p><blockquote class=\"x-dq\"><p>«Amén; sí, ven, Señor Jesús.»</p><cite>Ap 22:20</cite></blockquote>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    972
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-ya-no",
+   "tipo": "desglose",
+   "c": "c-celebracion",
+   "title": "Lo que ya no va a existir",
+   "pasos": [
+    "Ni mar",
+    "Ni muerte, ni llanto, ni dolor",
+    "Ni maldición",
+    "Ni noche"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>Lo que ya no va a existir</h2><p>Juan describe la ciudad final también por lo que falta:</p><ol class=\"x-dl\"><li><b>Ni mar.</b> En la Biblia el mar suele ser imagen de lo caótico y amenazante (Ap 21:1).</li><li><b>Ni muerte, ni llanto, ni dolor.</b> Dios mismo enjuga las lágrimas (Ap 21:4).</li><li><b>Ni maldición.</b> Se deshace lo que empezó en Génesis 3 (Ap 22:3).</li><li><b>Ni noche.</b> Dios es la luz de su pueblo (Ap 22:5).</li></ol><blockquote class=\"x-dq\"><p>«Y no habrá más maldición; y el trono de Dios y del Cordero estará en ella, y sus siervos le servirán,»</p><cite>Ap 22:3</cite></blockquote><blockquote class=\"x-dq\"><p>«No habrá allí más noche; y no tienen necesidad de luz de lámpara, ni de luz del sol, porque Dios el Señor los iluminará; y reinarán por los siglos de los siglos.»</p><cite>Ap 22:5</cite></blockquote>",
+   "xref": [
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    },
+    {
+     "label": "Isaías 25",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c24"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    770
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-bodas",
+   "tipo": "tema",
+   "c": "c-celebracion",
+   "title": "Las bodas del Cordero",
+   "note": "La historia termina en una fiesta de casamiento",
+   "kicker": "Tema",
+   "body": "<h2>Las bodas del Cordero</h2><p>La Biblia usa una y otra vez la imagen del casamiento para hablar de Dios y su pueblo. En el Apocalipsis, justo antes de que el cielo se abra y Jesús salga a la tierra (Ap 19:11), se anuncia la fiesta:</p><blockquote class=\"x-dq\"><p>«Gocémonos y alegrémonos y démosle gloria; porque han llegado las bodas del Cordero, y su esposa se ha preparado. Y a ella se le ha concedido que se vista de lino fino, limpio y resplandeciente; porque el lino fino es las acciones justas de los santos. Y el ángel me dijo: Escribe: Bienaventurados los que son llamados a la cena de las bodas del Cordero. Y me dijo: Estas son palabras verdaderas de Dios.»</p><cite>Ap 19:7-9</cite></blockquote><p>La esposa «se ha preparado»: como las vírgenes prudentes de Mateo 25, la espera también es preparación.</p>",
+   "xref": [
+    {
+     "label": "Mateo 25",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "p-mt25"
+     ]
+    },
+    {
+     "label": "Salmo 45",
+     "to": [
+      "mapa",
+      "b-salmos",
+      "c104"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    389
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-1co15",
+   "tipo": "desglose",
+   "c": "c-venida",
+   "title": "1 Corintios 15 en 4 pasos",
+   "pasos": [
+    "Un misterio",
+    "La final trompeta",
+    "Incorrupción e inmortalidad",
+    "La muerte, vencida"
+   ],
+   "kicker": "Desglose",
+   "body": "<h2>1 Corintios 15 en 4 pasos</h2><p>Pablo cierra su gran capítulo sobre la resurrección con una secuencia:</p><ol class=\"x-dl\"><li><b>Un misterio.</b> No todos van a morir, pero todos van a ser transformados (15:51).</li><li><b>La final trompeta.</b> En un instante, los muertos resucitan y los vivos son transformados (15:52).</li><li><b>Incorrupción e inmortalidad.</b> Lo mortal se viste de lo que no muere (15:53-54).</li><li><b>La muerte, vencida.</b> Sorbida en victoria, por medio de Jesucristo (15:55-57).</li></ol><blockquote class=\"x-dq\"><p>«en un momento, en un abrir y cerrar de ojos, a la final trompeta; porque se tocará la trompeta, y los muertos serán resucitados incorruptibles, y nosotros seremos transformados.»</p><cite>1 Co 15:52</cite></blockquote><p>La final trompeta suena en la venida de Jesús, después de la tribulación (Mt 24:29-31).</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    },
+    {
+     "label": "¿Por qué postribulacional?",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01",
+      "porque"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    629
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t6-cuerpo",
+   "tipo": "pregunta",
+   "c": "c-evento",
+   "title": "¿Cómo será el cuerpo resucitado?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Cómo será el cuerpo resucitado?</h2><p>Real, pero transformado. Pablo lo compara con una semilla: lo que se siembra y lo que brota son lo mismo, pero no iguales.</p><blockquote class=\"x-dq\"><p>«Así también es la resurrección de los muertos. Se siembra en corrupción, resucitará en incorrupción. Se siembra en deshonra, resucitará en gloria; se siembra en debilidad, resucitará en poder. Se siembra cuerpo animal, resucitará cuerpo espiritual.»</p><cite>1 Co 15:42-44</cite></blockquote><blockquote class=\"x-dq\"><p>«el cual transformará el cuerpo de la humillación nuestra, para que sea semejante al cuerpo de la gloria suya,»</p><cite>Fil 3:21</cite></blockquote><p>El modelo es Jesús resucitado: se lo podía tocar y comió con sus discípulos (Lc 24:39-43).</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    451
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-juicio",
+   "tipo": "pregunta",
+   "c": "c-juicio",
+   "title": "¿Hay un juicio para todos?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Hay un juicio para todos?</h2><p>Sí. Nadie queda afuera de rendir cuentas. Los creyentes comparecen ante el tribunal de Cristo, no para perder la salvación sino para ser evaluados en lo que hicieron:</p><blockquote class=\"x-dq\"><p>«Porque es necesario que todos nosotros comparezcamos ante el tribunal de Cristo, para que cada uno reciba según lo que haya hecho mientras estaba en el cuerpo, sea bueno o sea malo.»</p><cite>2 Co 5:10</cite></blockquote><p>Y después del milenio, Juan ve el juicio de los muertos ante el gran trono blanco:</p><blockquote class=\"x-dq\"><p>«y fueron juzgados los muertos por las cosas que estaban escritas en los libros, según sus obras.»</p><cite>Ap 20:12</cite></blockquote>",
+   "xref": [
+    {
+     "label": "2 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c06"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    2240,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-rio",
+   "tipo": "tema",
+   "c": "c-lugar",
+   "title": "El río de agua de vida",
+   "note": "Sale del trono y da vida por donde pasa",
+   "kicker": "Tema",
+   "body": "<h2>El río de agua de vida</h2><blockquote class=\"x-dq\"><p>«Después me mostró un río limpio de agua de vida, resplandeciente como cristal, que salía del trono de Dios y del Cordero.»</p><cite>Ap 22:1</cite></blockquote><p>Ezequiel había visto un río parecido, que sale del templo en el reino que viene y hace vivir hasta el mar Muerto:</p><blockquote class=\"x-dq\"><p>«Y toda alma viviente que nadare por dondequiera que entraren estos dos ríos, vivirá; y habrá muchísimos peces por haber entrado allá estas aguas, y recibirán sanidad; y vivirá todo lo que entrare en este río.»</p><cite>Ez 47:9</cite></blockquote><p>Ezequiel lo ve en el milenio; Juan, en la ciudad eterna. En los dos casos la vida no nace de nosotros: fluye de donde está Dios y sana todo lo que toca.</p>",
+   "xref": [
+    {
+     "label": "Ezequiel 47–48",
+     "to": [
+      "mapa",
+      "b-ezequiel",
+      "c100"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-v-muerte",
+   "tipo": "vida",
+   "c": "c-juicio",
+   "title": "¿Cómo enfrento la muerte?",
+   "note": "1 Co 15:55-57",
+   "body": "<h2>¿Cómo enfrento la muerte?</h2><p>La muerte sigue doliendo, y la Biblia no lo niega: Jesús lloró frente a la tumba de su amigo (Jn 11:35). Pero Pablo se anima a hablarle a la muerte de frente, como a un enemigo que ya perdió:</p><blockquote class=\"x-dq\"><p>«¿Dónde está, oh muerte, tu aguijón? ¿Dónde, oh sepulcro, tu victoria? ya que el aguijón de la muerte es el pecado, y el poder del pecado, la ley. Mas gracias sean dadas a Dios, que nos da la victoria por medio de nuestro Señor Jesucristo.»</p><cite>1 Co 15:55-57</cite></blockquote><p>El aguijón era el pecado, y Cristo lo cargó. La muerte todavía puede asustar, pero ya no tiene la última palabra.</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    288
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-v-trabajo",
+   "tipo": "vida",
+   "c": "c-historia",
+   "title": "¿Mi trabajo tiene sentido?",
+   "note": "1 Co 15:58",
+   "body": "<h2>¿Mi trabajo tiene sentido?</h2><p>Después de un capítulo entero sobre la resurrección, Pablo no termina con «esperen sentados». Termina con una conclusión práctica:</p><blockquote class=\"x-dq\"><p>«Así que, hermanos míos amados, estad firmes y constantes, creciendo en la obra del Señor siempre, sabiendo que vuestro trabajo en el Señor no es en vano.»</p><cite>1 Co 15:58</cite></blockquote><p>«Así que»: porque hay resurrección, lo que hacés para el Señor no se pierde. El trabajo hecho con fidelidad, el cuidado de otros, la oración que nadie ve: nada de eso se lo lleva la muerte.</p>",
+   "xref": [
+    {
+     "label": "1 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c05"
+     ]
+    },
+    {
+     "label": "2 Pedro 3",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c10"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    607
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-v-cielo",
+   "tipo": "vida",
+   "c": "c-venida",
+   "title": "¿Cómo pienso en el cielo sin escaparme del presente?",
+   "note": "Col 3:1-2",
+   "body": "<h2>¿Cómo pienso en el cielo sin escaparme del presente?</h2><blockquote class=\"x-dq\"><p>«Si, pues, habéis resucitado con Cristo, buscad las cosas de arriba, donde está Cristo sentado a la diestra de Dios. Poned la mira en las cosas de arriba, no en las de la tierra.»</p><cite>Col 3:1-2</cite></blockquote><p>Pablo dice esto y, en los versículos siguientes, habla de cosas bien terrenales: el enojo, la lengua, el matrimonio, los hijos, el trabajo (Col 3:8-23). Poner la mira arriba no es desconectarse: es mirar la vida de todos los días desde donde está Cristo.</p><p>El cielo no es una salida de emergencia. Es la brújula.</p>",
+   "xref": [
+    {
+     "label": "1 Tesalonicenses",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c03"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    969
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t6-v-dolor",
+   "tipo": "vida",
+   "c": "c-celebracion",
+   "title": "¿Qué hago con mi dolor hoy?",
+   "note": "Ro 8:18",
+   "body": "<h2>¿Qué hago con mi dolor hoy?</h2><p>Pablo no habla desde la comodidad: lo azotaron, naufragó y pasó hambre (2 Co 11:23-27). Y aun así pone su dolor en la balanza:</p><blockquote class=\"x-dq\"><p>«Pues tengo por cierto que las aflicciones del tiempo presente no son comparables con la gloria venidera que en nosotros ha de manifestarse.»</p><cite>Ro 8:18</cite></blockquote><p>No dice que el dolor no importe. Dice que no es lo más pesado de la balanza. Unos versículos más adelante cuenta que el Espíritu intercede con gemidos (Ro 8:26): mientras esperás, no gemís solo.</p>",
+   "xref": [
+    {
+     "label": "2 Corintios",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c06"
+     ]
+    }
+   ],
+   "pos": [
+    748,
+    935
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "mapa",
+   "tipo": "portal",
+   "c": "c-venida",
+   "title": "El mapa de estudio",
+   "note": "9 bloques bíblicos · 150 capítulos desglosados, de la Ley al Apocalipsis",
+   "pos": [
+    1976,
+    368
+   ],
+   "sz": "l"
+  }
+ ],
+ "links": [
+  [
+   "t6-templo",
+   "t6-nueva"
+  ],
+  [
+   "t6-templo",
+   "t6-eden"
+  ],
+  [
+   "t6-nueva",
+   "t6-jordan"
+  ],
+  [
+   "t6-nueva",
+   "t6-olivos-tumbas"
+  ],
+  [
+   "t6-muere",
+   "t6-v-muerte"
+  ],
+  [
+   "t6-muere",
+   "t6-cuerpo"
+  ],
+  [
+   "t6-cuerpo",
+   "t6-1co15"
+  ],
+  [
+   "t6-1co15",
+   "t6-tumba"
+  ],
+  [
+   "t6-1co15",
+   "t6-v-muerte"
+  ],
+  [
+   "t6-v-dolor",
+   "t6-olivos-tumbas"
+  ],
+  [
+   "t6-eden",
+   "t6-rio"
+  ],
+  [
+   "t6-eden",
+   "t6-ancla"
+  ],
+  [
+   "t6-ancla",
+   "t6-maranata"
+  ],
+  [
+   "t6-maranata",
+   "t6-v-cielo"
+  ],
+  [
+   "t6-betania",
+   "t6-tumba"
+  ],
+  [
+   "t6-betania",
+   "t6-bodas"
+  ],
+  [
+   "t6-tumba",
+   "t6-v-cielo"
+  ],
+  [
+   "t6-rio",
+   "t6-juicio"
+  ],
+  [
+   "t6-ya-no",
+   "t6-v-trabajo"
+  ],
+  [
+   "t6-ya-no",
+   "t6-nueva"
+  ],
+  [
+   "mapa",
+   "t6-bodas"
+  ],
+  [
+   "mapa",
+   "t6-rio"
+  ],
+  [
+   "mapa",
+   "t6-v-trabajo"
+  ],
+  [
+   "mapa",
+   "t6-juicio"
+  ]
+ ]
+}
