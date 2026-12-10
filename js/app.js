@@ -217,7 +217,7 @@ function veladMain(DATA) {
         function syncLectura(owner) {
           var has = !!(owner && owner.body);
           leerBtn.hidden = !has;
-          if (!has) { setLectura(false); lecBody.innerHTML = ""; return; }
+          if (!has) { setLectura(false); lecBody.innerHTML = ""; finStart(null); return; }
           lecKicker.textContent = owner.kicker || "Desglose";
           lecBody.innerHTML = owner.body.replace(/<p class="x-lead">[\s\S]*?<\/p>\s*/, "");
           lecBody.scrollTop = 0;
@@ -232,6 +232,31 @@ function veladMain(DATA) {
           var pref = null; try { pref = localStorage.getItem(LEC_KEY); } catch (e) { /* nada */ }
           setLectura(mob() || (wide() && pref !== "off"));
           if (mob()) paintBar();
+          finStart(owner.id);
+        }
+        /* ---------- capítulos estudiados (solo en este navegador) ----------
+           Un capítulo queda "estudiado" cuando, con el desglose abierto, el visitante llega al final del texto
+           (o el texto entra entero sin desplazar) y el capítulo lleva abierto al menos FIN_MS:
+           así un salto rápido al fondo o un resultado de búsqueda no lo marcan solos. */
+        var EST_KEY = "velad-estudiados", FIN_MS = 20000, fin = { id: null, t0: 0, end: false, timer: null };
+        function estGet() { try { var o = JSON.parse(localStorage.getItem(EST_KEY)); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+        function estSet(id, on) {
+          var o = estGet();
+          if (on) { if (o[id]) return; o[id] = new Date().toISOString().slice(0, 10); } else { if (!o[id]) return; delete o[id]; }
+          try { localStorage.setItem(EST_KEY, JSON.stringify(o)); } catch (e) { /* sin almacenamiento */ }
+          document.dispatchEvent(new CustomEvent("velad-estudiados"));
+        }
+        function lecAtEnd() { return lecBody.scrollTop + lecBody.clientHeight >= lecBody.scrollHeight - 40; }
+        function finStart(id) {
+          clearTimeout(fin.timer);
+          fin = { id: id || null, t0: Date.now(), end: false, timer: null };
+          if (!fin.id) return;
+          var f = fin;
+          f.timer = setTimeout(function () { if (fin === f && lecOpen() && (f.end || lecAtEnd())) estSet(f.id, true); }, FIN_MS);
+        }
+        function finCheck() {
+          if (!fin.id || !lecOpen() || !lecAtEnd()) return;
+          if (Date.now() - fin.t0 >= FIN_MS) estSet(fin.id, true); else fin.end = true;
         }
         /* el desglose guía al tablero: al leer, el tablero va a la tarjeta de ese tramo (las tarjetas no mueven el desglose) */
         var spotId = null, spotT = null;
@@ -286,6 +311,7 @@ function veladMain(DATA) {
           d.innerHTML = "<summary>" + esc(nd.title) + (nd.ref ? " · " + esc(nd.ref) : "") + "</summary><div>" + nd.body.replace(/<p class="fineprint">[\s\S]*?<\/p>/g, "") + "</div>";
           at.parentNode.insertBefore(d, at.nextSibling);
         }
+        lecBody.addEventListener("scroll", finCheck, { passive: true });
         lecBody.addEventListener("scroll", function () {
           if (!optOn("seguir") && !optOn("info")) return;
           clearTimeout(spotT);
@@ -745,13 +771,37 @@ function veladMain(DATA) {
           function sc(e) { return e.chain.filter(function (c) { return c.tipo !== "portal"; }); }
           var caps = ALL.filter(function (e) { return sc(e).length === 1 && /^(c\d|p-)/.test(e.nd.id); })
             .sort(function (a, b) { return num(a.nd) - num(b.nd); });
+          var CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
           idx.innerHTML = caps.map(function (e, i) {
             var n = num(e.nd), lab = n < 999 ? String(Math.floor(n)).padStart(2, "0") + (n % 1 ? "b" : "") : "·";
             var prev = caps[i - 1], blk = !prev || sc(prev)[0] !== sc(e)[0] ? '<li class="blk">' + esc(sc(e)[0].title) + "</li>" : "";
-            return blk + '<li><button type="button" data-i="' + i + '"><span class="n">' + lab + "</span><span>" + esc(e.nd.title) + "</span>" +
-              (e.nd.body ? '<span class="ok">Desglose ✓</span>' : '<span class="ok">En estudio</span>') + "</button></li>";
+            return blk + '<li class="x-irow" data-est="' + esc(e.nd.id) + '"><button type="button" class="x-chk" data-chk="' + i + '" aria-pressed="false" aria-label="' + esc(e.nd.title) + ': estudiado">' + CHK + "</button>" +
+              '<button type="button" data-i="' + i + '"><span class="n">' + lab + "</span><span>" + esc(e.nd.title) + "</span>" +
+              (e.nd.body ? '<span class="ok">Desglose</span>' : '<span class="ok">En estudio</span>') + "</button></li>";
           }).join("");
-          idx.addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) go(caps[+b.dataset.i]); });
+          /* check de estudiados: se marca solo al terminar el desglose; el círculo permite marcar o desmarcar a mano */
+          var cuenta = document.getElementById("indice-cuenta");
+          function paintEst() {
+            var o = estGet(), k = 0;
+            idx.querySelectorAll(".x-irow").forEach(function (li) {
+              var on = !!o[li.dataset.est]; if (on) k++;
+              li.classList.toggle("is-done", on);
+              li.querySelector(".x-chk").setAttribute("aria-pressed", on ? "true" : "false");
+              li.querySelector(".x-chk").title = on ? "Estudiado · tocá para desmarcar" : "Sin estudiar · tocá para marcar";
+            });
+            if (cuenta) {
+              cuenta.innerHTML = "<b>" + k + "</b> de " + caps.length + " estudiados";
+              cuenta.style.setProperty("--p", caps.length ? (k / caps.length * 100).toFixed(1) + "%" : "0%");
+            }
+          }
+          paintEst();
+          document.addEventListener("velad-estudiados", paintEst);
+          window.addEventListener("storage", function (e) { if (e.key === EST_KEY) paintEst(); });
+          idx.addEventListener("click", function (e) {
+            var c = e.target.closest("[data-chk]");
+            if (c) { var id = caps[+c.dataset.chk].nd.id; estSet(id, !estGet()[id]); return; }
+            var b = e.target.closest("[data-i]"); if (b) go(caps[+b.dataset.i]);
+          });
           menu.querySelectorAll("[data-tab]").forEach(function (t) {
             t.addEventListener("click", function () {
               menu.querySelectorAll("[data-tab]").forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
