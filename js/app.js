@@ -1619,7 +1619,7 @@ function veladMain(DATA) {
    Cada visita muestra otra tanda. Se recorren todas en orden mezclado antes de repetir,
    nunca la misma dos veces seguidas, y dentro de una misma sesión se mantiene la elegida.
    ?tanda=N fuerza una (para revisar). */
-var TANDAS = ["nodos-raiz.json", "tandas/tanda-2.json", "tandas/tanda-3.json", "tandas/tanda-4.json", "tandas/tanda-5.json", "tandas/tanda-6.json"];
+var TANDAS = ["nodos-raiz.json", "tandas/tanda-2.json", "tandas/tanda-3.json", "tandas/tanda-4.json", "tandas/tanda-5.json", "tandas/tanda-6.json", "tandas/tanda-7.json"];
 function veladTanda() {
   var n = TANDAS.length, pick = 0, m = /[?&]tanda=(\d+)/.exec(location.search);
   if (m && +m[1] >= 1 && +m[1] <= n) return { n: +m[1], file: TANDAS[+m[1] - 1] };

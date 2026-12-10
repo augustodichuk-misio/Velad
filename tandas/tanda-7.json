@@ -1,0 +1,763 @@
+{
+ "w": 2460,
+ "tema": "Israel y las naciones",
+ "root": {
+  "title": "Mapa de los Últimos Tiempos",
+  "subtitle": ""
+ },
+ "nodes": [
+  {
+   "id": "t7-img-calzada",
+   "tipo": "imagen",
+   "c": "c-celebracion",
+   "title": "Una calzada de Egipto a Asiria",
+   "note": "«Bendito el pueblo mío Egipto»",
+   "photo": {
+    "src": "img/t7_nilo.jpg",
+    "alt": "Barcos de vela (falucas) sobre el río Nilo en Asuán, Egipto"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Una calzada de Egipto a Asiria</h2><p>Isaías 19 empieza con un juicio duro sobre Egipto: el Nilo se seca y sus consejeros quedan confundidos. Pero el capítulo no termina ahí. Termina con una de las promesas más sorprendentes de toda la Biblia:</p><blockquote class=\"x-dq\"><p>«En aquel tiempo habrá una calzada de Egipto a Asiria, y asirios entrarán en Egipto, y egipcios en Asiria; y los egipcios servirán con los asirios a Jehová. En aquel tiempo Israel será tercero con Egipto y con Asiria para bendición en medio de la tierra; porque Jehová de los ejércitos los bendecirá diciendo: Bendito el pueblo mío Egipto, y el asirio obra de mis manos, e Israel mi heredad.»</p><cite>Is 19:23-25</cite></blockquote><p>Los dos imperios que más oprimieron a Israel terminan adorando junto a él. Velad lo lee como una promesa todavía futura, para el reino que viene.</p>",
+   "xref": [
+    {
+     "label": "Isaías 19",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c21"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    60
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t7-t-plan",
+   "tipo": "tema",
+   "c": "c-profecia",
+   "title": "Israel y las naciones: un mismo plan",
+   "note": "La bendición de Abraham era para todas las familias de la tierra",
+   "kicker": "Tema",
+   "body": "<h2>Israel y las naciones: un mismo plan</h2><p>Desde el primer llamado, Dios eligió a un pueblo con una mira más ancha que ese pueblo:</p><blockquote class=\"x-dq\"><p>«Bendeciré a los que te bendijeren, y a los que te maldijeren maldeciré; y serán benditas en ti todas las familias de la tierra.»</p><cite>Gn 12:3</cite></blockquote><p>Pablo ve las dos historias trenzadas: el tropiezo de Israel abrió la puerta a los gentiles, y su restauración futura va a ser todavía mayor bendición para el mundo.</p><blockquote class=\"x-dq\"><p>«Porque si su exclusión es la reconciliación del mundo, ¿qué será su admisión, sino vida de entre los muertos?»</p><cite>Ro 11:15</cite></blockquote><p>Samuel Whitefield, en <i>Israel y la Gran Comisión</i>, insiste en que Israel es ante todo un tema misional y no político, y critica la idea de «dos pueblos de Dios» con planes separados: para él, son dos pueblos unidos bajo Jesús (Ef 2:14).</p>",
+   "xref": [
+    {
+     "label": "Deuteronomio 30",
+     "to": [
+      "mapa",
+      "b-ley",
+      "c125"
+     ]
+    },
+    {
+     "label": "Jeremías 31",
+     "to": [
+      "mapa",
+      "b-jeremias",
+      "p-jr31"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    639
+   ],
+   "sz": "xl"
+  },
+  {
+   "id": "t7-img-jose",
+   "tipo": "imagen",
+   "c": "c-historia",
+   "title": "José, desconocido por sus hermanos",
+   "note": "Alimentó a Egipto antes de que su familia lo reconociera",
+   "photo": {
+    "src": "img/t7_granero.jpg",
+    "alt": "Maqueta egipcia de madera de un granero con trabajadores y un escriba (Museo Egipcio de Turín)"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>José, desconocido por sus hermanos</h2><p>Rechazado por sus hermanos y vendido a extranjeros, José terminó administrando los graneros de Egipto. Cuando llegó el hambre, alimentó a los gentiles primero, y sus hermanos tuvieron que bajar a pedirle pan sin saber quién era.</p><blockquote class=\"x-dq\"><p>«Entonces dijo José a sus hermanos: Acercaos ahora a mí. Y ellos se acercaron. Y él dijo: Yo soy José vuestro hermano, el que vendisteis para Egipto. Ahora, pues, no os entristezcáis, ni os pese de haberme vendido acá; porque para preservación de vida me envió Dios delante de vosotros.»</p><cite>Gn 45:4-5</cite></blockquote><p>Esteban subraya que fue «en la segunda» visita cuando José se dio a conocer (Hch 7:13). Muchos, como Whitefield, ven aquí una figura de Jesús: hoy alimenta a las naciones, y un día sus hermanos lo van a reconocer.</p>",
+   "xref": [
+    {
+     "label": "Zacarías 12",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c86"
+     ]
+    },
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t7-dt-elefantina",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "Judíos en el sur de Egipto bajo los persas",
+   "note": "Siglo V a.C. · Is 11:11",
+   "photo": {
+    "src": "img/t7_elefantina.jpg",
+    "alt": "Papiro arameo del archivo de Mibtahiah, una mujer judía de Elefantina (siglo V a.C.), en el Museo Egipcio de El Cairo"
+   },
+   "body": "<h2>Judíos en el sur de Egipto bajo los persas</h2><p>En la isla de Elefantina, sobre el Nilo, frente a la actual Asuán, aparecieron cientos de papiros en arameo de una guarnición judía al servicio del Imperio persa. Hablan de casamientos, préstamos y casas, y de un templo a Yahu que fue destruido en el 410 a.C.; en el 407 a.C. los judíos de la isla le escribieron al gobernador persa de Judá pidiendo reconstruirlo (papiros de Elefantina, Cowley 30).</p><p>Es la región que la Biblia llama Patros, el Alto Egipto (Jer 44:1). Isaías la nombra entre los lugares de donde Dios va a recoger a su pueblo:</p><blockquote class=\"x-dq\"><p>«Asimismo acontecerá en aquel tiempo, que Jehová alzará otra vez su mano para recobrar el remanente de su pueblo que aún quede en Asiria, Egipto, Patros, Etiopía, Elam, Sinar y Hamat, y en las costas del mar.»</p><cite>Is 11:11</cite></blockquote>",
+   "xref": [
+    {
+     "label": "Isaías 11",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c16"
+     ]
+    },
+    {
+     "label": "Jeremías 30",
+     "to": [
+      "mapa",
+      "b-jeremias",
+      "p-jr30"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    522
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t7-q-ismael",
+   "tipo": "pregunta",
+   "c": "c-lugar",
+   "title": "¿Ismael y Egipto son lo mismo?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Ismael y Egipto son lo mismo?</h2><p>No, aunque se los mezcla seguido. Egipto ya existía mucho antes que Ismael: en la tabla de las naciones es Mizraim, hijo de Cam (Gn 10:6). La conexión viene por la madre de Ismael:</p><blockquote class=\"x-dq\"><p>«Sarai mujer de Abram no le daba hijos; y ella tenía una sierva egipcia, que se llamaba Agar.»</p><cite>Gn 16:1</cite></blockquote><p>Ismael es hijo de Abraham, creció en el desierto de Parán y su madre le buscó esposa en Egipto (Gn 21:21). Dios le prometió hacer de él una gran nación (Gn 17:20).</p><p>Por eso Isaías 19 no habla de Ismael: habla de Egipto como pueblo propio, con su propia historia y su propia promesa de bendición.</p>",
+   "xref": [
+    {
+     "label": "Isaías 19",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c21"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    60
+   ],
+   "sz": "l"
+  },
+  {
+   "id": "t7-img-jerusalen",
+   "tipo": "imagen",
+   "c": "c-juicio",
+   "title": "Jerusalén, piedra pesada",
+   "note": "La ciudad que las naciones no van a poder cargar",
+   "photo": {
+    "src": "img/t7_jerusalen-muralla.jpg",
+    "alt": "La Puerta de Damasco en la muralla de la Ciudad Vieja de Jerusalén"
+   },
+   "kicker": "Imagen",
+   "body": "<h2>Jerusalén, piedra pesada</h2><p>Zacarías 12 al 14 pone a Jerusalén en el centro del final. Las naciones se juntan contra la ciudad, pero cargarla les va a salir caro:</p><blockquote class=\"x-dq\"><p>«He aquí yo pongo a Jerusalén por copa que hará temblar a todos los pueblos de alrededor contra Judá, en el sitio contra Jerusalén. Y en aquel día yo pondré a Jerusalén por piedra pesada a todos los pueblos; todos los que se la cargaren serán despedazados, bien que todas las naciones de la tierra se juntarán contra ella.»</p><cite>Zac 12:2-3</cite></blockquote><p>El desenlace no lo escriben las naciones: el Señor mismo sale a pelear y sus pies se afirman sobre el monte de los Olivos (Zac 14:3-4).</p>",
+   "xref": [
+    {
+     "label": "Zacarías 12",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c86"
+     ]
+    },
+    {
+     "label": "Zacarías 14",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c88"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    623
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-dt-jerjes",
+   "tipo": "dato",
+   "c": "c-historia",
+   "title": "«Desde la India hasta Etiopía»",
+   "note": "Siglo V a.C. · Est 1:1",
+   "photo": {
+    "src": "img/t7_daiva.jpg",
+    "alt": "Tablilla de piedra con la inscripción «daiva» de Jerjes I, escrita en cuneiforme"
+   },
+   "body": "<h2>«Desde la India hasta Etiopía»</h2><p>El libro de Ester presenta así al rey persa:</p><blockquote class=\"x-dq\"><p>«Aconteció en los días de Asuero, el Asuero que reinó desde la India hasta Etiopía sobre ciento veintisiete provincias,»</p><cite>Est 1:1</cite></blockquote><p>La mayoría de los estudiosos identifica a Asuero con Jerjes I (486-465 a.C.). En la llamada inscripción «daiva», hallada en Persépolis, Jerjes enumera los pueblos que gobierna, y entre ellos figuran la India y Kush, es decir, Etiopía. Según Heródoto (7.2), Jerjes era nieto de Ciro por su madre, Atosa.</p><p>En el corazón de ese imperio, Dios guardó a su pueblo a través de una joven judía.</p>",
+   "xref": [
+    {
+     "label": "Daniel: los tiempos finales",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    },
+    {
+     "label": "Lugares de Daniel",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "r-daniel"
+     ]
+    }
+   ],
+   "pos": [
+    404,
+    935
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-l-ninive",
+   "tipo": "lugar",
+   "c": "c-lugar",
+   "title": "Nínive, capital de Asiria",
+   "note": "«El asirio, obra de mis manos»",
+   "photo": {
+    "src": "img/t7_ninive.jpg",
+    "alt": "La puerta de Mashki, reconstruida, en las ruinas de Nínive"
+   },
+   "kicker": "Lugar",
+   "body": "<h2>Nínive, capital de Asiria</h2><p>Asiria fue el imperio que deportó a las tribus del norte de Israel. Y aun así, Dios mandó a un profeta a avisarle a su capital antes del juicio. Jonás no quería ir, pero Nínive se arrepintió (Jon 3:5), y Dios le explicó al profeta por qué le importaba:</p><blockquote class=\"x-dq\"><p>«¿Y no tendré yo piedad de Nínive, aquella gran ciudad donde hay más de ciento veinte mil personas que no saben discernir entre su mano derecha y su mano izquierda, y muchos animales?»</p><cite>Jon 4:11</cite></blockquote><p>El mismo Dios que perdonó a Nínive llama a Asiria «obra de mis manos» en Isaías 19:25. Antes de juzgar, avisa.</p>",
+   "xref": [
+    {
+     "label": "Isaías 19",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c21"
+     ]
+    },
+    {
+     "label": "Nahúm 1",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c66"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    60
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-l-elam",
+   "tipo": "lugar",
+   "c": "c-evento",
+   "title": "Elam",
+   "note": "«Haré volver a los cautivos de Elam»",
+   "photo": {
+    "src": "img/t7_elam.jpg",
+    "alt": "El zigurat elamita de Chogha Zanbil (siglo XIII a.C.), cerca de Susa"
+   },
+   "kicker": "Lugar",
+   "body": "<h2>Elam</h2><p>Elam fue un reino antiguo al este de Babilonia, en el suroeste del actual Irán; Susa fue una de sus ciudades. Jeremías le anuncia juicio, pero cierra con una promesa para el final:</p><blockquote class=\"x-dq\"><p>«Pero acontecerá en los últimos días, que haré volver a los cautivos de Elam, dice Jehová.»</p><cite>Jer 49:39</cite></blockquote><p>En Pentecostés ya había elamitas escuchando el evangelio en su propia lengua (Hch 2:9). Shadi Shahidi, en <i>Israel: Nacido en Egipto, Criado en Irán</i>, cree que Dios va a volver a usar a Egipto y a Persia para dar refugio a Israel en la angustia final; es su lectura. El texto asegura la restauración, no los detalles.</p>",
+   "xref": [
+    {
+     "label": "Lugares de Daniel",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "r-daniel"
+     ]
+    },
+    {
+     "label": "Isaías 11",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c16"
+     ]
+    }
+   ],
+   "pos": [
+    60,
+    910
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-dt-septuaginta",
+   "tipo": "dato",
+   "c": "c-profecia",
+   "title": "La Biblia en griego nació en Egipto",
+   "note": "Siglos III-II a.C. · Ro 15:10",
+   "photo": {
+    "src": "img/t7_septuaginta.jpg",
+    "alt": "Fragmentos de papiro del Deuteronomio en griego (Papiro Rylands 458, siglo II a.C.)"
+   },
+   "body": "<h2>La Biblia en griego nació en Egipto</h2><p>La Ley de Moisés se tradujo al griego en Alejandría, en el siglo III a.C.; según la tradición de la Carta de Aristeas, por setenta y dos sabios judíos. Esta Septuaginta fue la Biblia de las sinagogas de habla griega y después de la iglesia entre las naciones. El Papiro Rylands 458, del siglo II a.C., guarda trozos del Deuteronomio en griego.</p><p>Pablo cita el canto de Moisés en una forma cercana a ese griego:</p><blockquote class=\"x-dq\"><p>«Y otra vez dice: Alegraos, gentiles, con su pueblo.»</p><cite>Ro 15:10</cite></blockquote><p>Donde el hebreo dice «Alabad, naciones, a su pueblo» (Dt 32:43), la idea es la misma: las naciones celebran junto a Israel.</p>",
+   "xref": [
+    {
+     "label": "Deuteronomio 32",
+     "to": [
+      "mapa",
+      "b-ley",
+      "c126"
+     ]
+    }
+   ],
+   "pos": [
+    1168,
+    972
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-d-mt2414",
+   "tipo": "desglose",
+   "c": "c-venida",
+   "title": "Mateo 24:14: un testimonio a todas las naciones",
+   "kicker": "Desglose",
+   "pasos": [
+    "Predicar el evangelio del reino",
+    "Hacerlo en todo el mundo",
+    "Como testimonio a las naciones",
+    "Entonces vendrá el fin"
+   ],
+   "body": "<h2>Mateo 24:14: un testimonio a todas las naciones</h2><blockquote class=\"x-dq\"><p>«Y será predicado este evangelio del reino en todo el mundo, para testimonio a todas las naciones; y entonces vendrá el fin.»</p><cite>Mt 24:14</cite></blockquote><ol class=\"x-dl\"><li><b>El mensaje.</b> No solo perdón: el evangelio del reino que viene (Mt 24:14).</li><li><b>El alcance.</b> Toda nación, tribu y lengua (Ap 7:9).</li><li><b>El testimonio.</b> La palabra griega es <i>martyrion</i>, el testimonio de un testigo.</li><li><b>El fin.</b> Dios avisa antes de juzgar, como con Faraón y con Nínive.</li></ol><p>Whitefield ve una tarea triple: evangelizar, preparar a la iglesia para la venida y advertir a las naciones. Opina que el Anticristo no va a surgir hasta que esa advertencia se haya dado; es su lectura del versículo siguiente (Mt 24:15).</p>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    },
+    {
+     "label": "Daniel: los tiempos finales",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    770
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-t-babel",
+   "tipo": "tema",
+   "c": "c-celebracion",
+   "title": "Pentecostés deshace Babel",
+   "note": "Las lenguas que dividieron, ahora reúnen",
+   "kicker": "Tema",
+   "body": "<h2>Pentecostés deshace Babel</h2><p>En Babel, Dios dividió a una humanidad orgullosa:</p><blockquote class=\"x-dq\"><p>«Ahora, pues, descendamos, y confundamos allí su lengua, para que ninguno entienda el habla de su compañero.»</p><cite>Gn 11:7</cite></blockquote><p>En Pentecostés, judíos llegados de muchas naciones a Jerusalén oyeron el evangelio cada uno en su idioma:</p><blockquote class=\"x-dq\"><p>«¿Cómo, pues, les oímos nosotros hablar cada uno en nuestra lengua en la que hemos nacido?»</p><cite>Hch 2:8</cite></blockquote><p>Pedro lo explicó con Joel 2: era el comienzo del Espíritu derramado «sobre toda carne», no su cumplimiento total.</p>",
+   "xref": [
+    {
+     "label": "Joel 2",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c57"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    389
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-d-exodo",
+   "tipo": "desglose",
+   "c": "c-profecia",
+   "title": "El nuevo éxodo en cuatro pasos",
+   "kicker": "Desglose",
+   "pasos": [
+    "Una segunda vez",
+    "De muchas naciones",
+    "Un camino como el del mar Rojo",
+    "Uno mayor que el de Egipto"
+   ],
+   "body": "<h2>El nuevo éxodo en cuatro pasos</h2><ol class=\"x-dl\"><li><b>Una segunda vez.</b> Dios alza «otra vez» su mano para recobrar al remanente (Is 11:11).</li><li><b>De muchas naciones.</b> Egipto, Asiria, Elam y las costas (Is 11:11; Jer 49:39).</li><li><b>Un camino.</b> Una calzada como la del día que Israel salió de Egipto (Is 11:16).</li><li><b>Mayor que el primero.</b> Tan grande que va a opacar la salida de Egipto (Jer 16:14-15).</li></ol><blockquote class=\"x-dq\"><p>«Porque yo los traeré de la tierra de Egipto, y los recogeré de Asiria; y los traeré a la tierra de Galaad y del Líbano, y no les bastará.»</p><cite>Zac 10:10</cite></blockquote><p>Velad lee la reunión final de Israel ligada a la venida del Mesías, no a una fecha que podamos marcar.</p>",
+   "xref": [
+    {
+     "label": "Isaías 11",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c16"
+     ]
+    },
+    {
+     "label": "Zacarías 10",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c84"
+     ]
+    },
+    {
+     "label": "Miqueas 7",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c69"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    629
+   ],
+   "sz": "m"
+  },
+  {
+   "id": "t7-q-bendito",
+   "tipo": "pregunta",
+   "c": "c-venida",
+   "title": "¿Qué significa «hasta que digáis: Bendito»?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Qué significa «hasta que digáis: Bendito»?</h2><p>Al despedirse del templo, Jesús le puso a Jerusalén una condición con esperanza adentro:</p><blockquote class=\"x-dq\"><p>«Porque os digo que desde ahora no me veréis, hasta que digáis: Bendito el que viene en el nombre del Señor.»</p><cite>Mt 23:39</cite></blockquote><p>Es el saludo del Salmo 118. Pedro dijo algo parecido en el templo: Jesús está en el cielo «hasta los tiempos de la restauración de todas las cosas» (Hch 3:21), y llamó a Israel a volverse a Dios.</p><p>Velad lo lee así: el «hasta» no es un portazo, es una cita pendiente con su pueblo.</p>",
+   "xref": [
+    {
+     "label": "Salmo 118",
+     "to": [
+      "mapa",
+      "b-salmos",
+      "c103"
+     ]
+    },
+    {
+     "label": "Zacarías 12",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c86"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    451
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-q-subiran",
+   "tipo": "pregunta",
+   "c": "c-celebracion",
+   "title": "¿Las naciones van a subir a Jerusalén?",
+   "note": "Tocá para ver la respuesta",
+   "kicker": "Pregunta",
+   "body": "<h2>¿Las naciones van a subir a Jerusalén?</h2><p>Sí, según Zacarías. Después de la batalla final y de la venida del Rey, los sobrevivientes de las mismas naciones que atacaron la ciudad van a ir a adorar:</p><blockquote class=\"x-dq\"><p>«Y todos los que sobrevivieren de las naciones que vinieron contra Jerusalén, subirán de año en año para adorar al Rey, a Jehová de los ejércitos, y a celebrar la fiesta de los tabernáculos.»</p><cite>Zac 14:16</cite></blockquote><p>Velad lo ubica en el reino milenial, después de la venida de Jesús (Ap 20:4). Otros lo leen de forma simbólica, como la iglesia reunida; el mapa lo toma como una promesa concreta sobre la tierra.</p>",
+   "xref": [
+    {
+     "label": "Zacarías 14",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c88"
+     ]
+    },
+    {
+     "label": "La Venida de Jesús",
+     "to": [
+      "mapa",
+      "b-apocalipsis",
+      "lavenida"
+     ]
+    }
+   ],
+   "pos": [
+    2240,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-t-celos",
+   "tipo": "tema",
+   "c": "c-lugar",
+   "title": "Celos santos: Romanos 11",
+   "note": "La salvación de las naciones llama a Israel",
+   "kicker": "Tema",
+   "body": "<h2>Celos santos: Romanos 11</h2><p>Pablo responde si Israel cayó para siempre, y su respuesta une las dos historias:</p><blockquote class=\"x-dq\"><p>«Digo, pues: ¿Han tropezado los de Israel para que cayesen? En ninguna manera; pero por su transgresión vino la salvación a los gentiles, para provocarles a celos. Y si su transgresión es la riqueza del mundo, y su defección la riqueza de los gentiles, ¿cuánto más su plena restauración?»</p><cite>Ro 11:11-12</cite></blockquote><p>La fe de las naciones no reemplaza a Israel: es parte del camino de vuelta de Israel.</p>",
+   "xref": [
+    {
+     "label": "Jeremías 31",
+     "to": [
+      "mapa",
+      "b-jeremias",
+      "p-jr31"
+     ]
+    },
+    {
+     "label": "Zacarías 12",
+     "to": [
+      "mapa",
+      "b-menores",
+      "c86"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    60
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-v-orar",
+   "tipo": "vida",
+   "c": "c-venida",
+   "title": "¿Cómo oro por Jerusalén sin hacer política?",
+   "note": "Sal 122:6; Is 62:6-7",
+   "body": "<h2>¿Cómo oro por Jerusalén sin hacer política?</h2><blockquote class=\"x-dq\"><p>«Pedid por la paz de Jerusalén; Sean prosperados los que te aman.»</p><cite>Sal 122:6</cite></blockquote><p>Orar por Jerusalén no es tomar partido en una discusión de noticias. Es pedir lo que Dios ya prometió: que la ciudad conozca a su Rey. Isaías pone «guardas» sobre sus muros que no se callan «hasta que restablezca a Jerusalén» (Is 62:6-7).</p><p>Y orar por la ciudad incluye orar por las naciones de alrededor: la promesa final las bendice juntas (Is 19:24).</p>",
+   "xref": [
+    {
+     "label": "Isaías 62",
+     "to": [
+      "mapa",
+      "b-isaias",
+      "c53"
+     ]
+    },
+    {
+     "label": "Salmo 48",
+     "to": [
+      "mapa",
+      "b-salmos",
+      "c107"
+     ]
+    }
+   ],
+   "pos": [
+    704,
+    288
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-v-hermano",
+   "tipo": "vida",
+   "c": "c-historia",
+   "title": "¿Qué hago con quien me hizo daño?",
+   "note": "Gn 50:20",
+   "body": "<h2>¿Qué hago con quien me hizo daño?</h2><p>José tenía todo el poder para vengarse de sus hermanos. Ellos tenían miedo, y él les contestó:</p><blockquote class=\"x-dq\"><p>«Vosotros pensasteis mal contra mí, mas Dios lo encaminó a bien, para hacer lo que vemos hoy, para mantener en vida a mucho pueblo.»</p><cite>Gn 50:20</cite></blockquote><p>José no dice que lo que le hicieron estuvo bien. Dice que Dios fue más grande que el mal. Perdonar no es negar la herida: es dejar que Dios escriba el final, y a veces ese final alimenta a muchos más de los que imaginabas.</p>",
+   "xref": [
+    {
+     "label": "Mateo 24",
+     "to": [
+      "mapa",
+      "b-evangelios",
+      "c01"
+     ]
+    }
+   ],
+   "pos": [
+    1976,
+    607
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-v-ester",
+   "tipo": "vida",
+   "c": "c-juicio",
+   "title": "¿Y si mi lugar parece demasiado chico?",
+   "note": "Est 4:14",
+   "body": "<h2>¿Y si mi lugar parece demasiado chico?</h2><p>Ester era una huérfana judía en un palacio extranjero, sin poder para cambiar una ley persa. Mardoqueo le dijo:</p><blockquote class=\"x-dq\"><p>«Porque si callas absolutamente en este tiempo, respiro y liberación vendrá de alguna otra parte para los judíos; mas tú y la casa de tu padre pereceréis. ¿Y quién sabe si para esta hora has llegado al reino?»</p><cite>Est 4:14</cite></blockquote><p>Ester ayunó tres días y entró a ver al rey: «si perezco, que perezca» (Est 4:16). Dios no la necesitaba, pero la quiso usar. Tu lugar puede ser chico y aun así ser el que Dios eligió para esta hora.</p>",
+   "xref": [
+    {
+     "label": "Daniel: los tiempos finales",
+     "to": [
+      "mapa",
+      "b-daniel",
+      "daniel-fin"
+     ]
+    }
+   ],
+   "pos": [
+    1632,
+    969
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "t7-v-extranjero",
+   "tipo": "vida",
+   "c": "c-lugar",
+   "title": "¿Cómo trato al extranjero?",
+   "note": "Dt 10:19",
+   "body": "<h2>¿Cómo trato al extranjero?</h2><blockquote class=\"x-dq\"><p>«Amaréis, pues, al extranjero; porque extranjeros fuisteis en la tierra de Egipto.»</p><cite>Dt 10:19</cite></blockquote><p>Israel tenía que acordarse de Egipto cada vez que veía a un forastero. La iglesia también: todos los que venimos de las naciones éramos «ajenos» y fuimos acercados (Ef 2:12-13).</p><p>Abrir la mesa al que viene de afuera, aprender su nombre, ayudarlo con un trámite: son maneras chicas de vivir hoy lo que va a ser el reino, una mesa de toda nación.</p>",
+   "xref": [
+    {
+     "label": "Deuteronomio 30",
+     "to": [
+      "mapa",
+      "b-ley",
+      "c125"
+     ]
+    }
+   ],
+   "pos": [
+    748,
+    935
+   ],
+   "sz": "s"
+  },
+  {
+   "id": "mapa",
+   "tipo": "portal",
+   "c": "c-venida",
+   "title": "El mapa de estudio",
+   "note": "9 bloques bíblicos · 150 capítulos desglosados, de la Ley al Apocalipsis",
+   "pos": [
+    1976,
+    368
+   ],
+   "sz": "l"
+  }
+ ],
+ "links": [
+  [
+   "t7-img-calzada",
+   "t7-t-plan"
+  ],
+  [
+   "t7-img-calzada",
+   "t7-q-ismael"
+  ],
+  [
+   "t7-img-calzada",
+   "t7-l-ninive"
+  ],
+  [
+   "t7-t-plan",
+   "t7-t-celos"
+  ],
+  [
+   "t7-t-plan",
+   "t7-l-elam"
+  ],
+  [
+   "t7-q-ismael",
+   "t7-img-jose"
+  ],
+  [
+   "t7-img-jose",
+   "t7-v-hermano"
+  ],
+  [
+   "t7-img-jose",
+   "t7-dt-septuaginta"
+  ],
+  [
+   "t7-dt-elefantina",
+   "t7-d-exodo"
+  ],
+  [
+   "t7-l-elam",
+   "t7-d-exodo"
+  ],
+  [
+   "t7-l-elam",
+   "t7-dt-jerjes"
+  ],
+  [
+   "t7-dt-jerjes",
+   "t7-v-ester"
+  ],
+  [
+   "t7-l-ninive",
+   "t7-d-mt2414"
+  ],
+  [
+   "t7-d-mt2414",
+   "t7-t-babel"
+  ],
+  [
+   "t7-t-babel",
+   "t7-dt-septuaginta"
+  ],
+  [
+   "t7-img-jerusalen",
+   "t7-q-subiran"
+  ],
+  [
+   "t7-img-jerusalen",
+   "t7-v-orar"
+  ],
+  [
+   "t7-q-bendito",
+   "t7-t-celos"
+  ],
+  [
+   "t7-q-bendito",
+   "t7-v-orar"
+  ],
+  [
+   "t7-v-extranjero",
+   "t7-d-exodo"
+  ],
+  [
+   "mapa",
+   "t7-q-subiran"
+  ],
+  [
+   "mapa",
+   "t7-d-mt2414"
+  ],
+  [
+   "mapa",
+   "t7-t-babel"
+  ],
+  [
+   "mapa",
+   "t7-img-jerusalen"
+  ]
+ ]
+}
