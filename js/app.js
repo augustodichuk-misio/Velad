@@ -761,23 +761,56 @@ function veladMain(DATA) {
             var b = e.target.closest("[data-r]"); if (!b) return;
             var r = shown[+b.dataset.r]; go(r.e, r.deep ? q.value.trim() : null);
           });
-          /* índice: los 150 capítulos en el orden de la serie */
-          function num(nd) {
-            var m = /(\d+)/.exec(nd.n || ""), k = /(\d+)/.exec(nd.kicker || "");
-            if (/^p-/.test(nd.id)) return k ? +k[1] : 999;
-            return m ? +m[1] + (/b$/.test(nd.n) ? 0.5 : 0) : 999;
-          }
+          /* índice: los capítulos en el orden de la lista "150 Chapters on the End Times" de Mike Bickle (abril 2020).
+             INDICE_BICKLE es la tabla de orden: secciones con los ids de data.json en el orden de presentación.
+             Para reordenar, mover ids acá; la numeración del índice (1..N) sale de esta tabla, no de "n" ni de "kicker".
+             Una entrada { id, t, pend: true } es un capítulo de la lista que todavía no tiene desglose: se muestra
+             como "Pendiente" (se puede marcar a mano); si un día existe un nodo con ese id, se usa el nodo.
+             Los capítulos de Velad que no están en la lista de Bickle van junto a su libro, en orden canónico.
+             Un capítulo (c… / p-…) que no figure en la tabla se agrega al final, con aviso en consola. */
+          var INDICE_BICKLE = [
+            { t: "Nuevo Testamento", ids: ["c01", "p-mr13", "p-lc17", "c02", "p-mt25", "c05", "c06", "c03", "c04", "c07", "c08", "c09", "c10", "b-apocalipsis"] },
+            { t: "La Ley", ids: ["c124", "c127", "c128", { id: "p-dt29", t: "Deuteronomio 29", pend: true }, "c125", "c126"] },
+            { t: "Salmos", ids: ["c101", "p-sal14", "c102", "c104", "c105", "c106", "c107", "c108", "c109", "p-sal58", "c112", "c110", "c111", "c113", "c114",
+              "p-sal79", "p-sal80", "c115", "p-sal85", "p-sal87", "c116", "c117", "c118", "c119", "c120", "c121", "p-sal102", "c121b", "c103", "c123", "p-sal147", "p-sal149"] },
+            { t: "Isaías", ids: ["c11", "c12", "c13", "p-is9", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29",
+              "c30", "c31", "c32", "c33", "c34", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50",
+              "c51", "c52", "c53", "c54", { id: "p-is65", t: "Isaías 65", pend: true }, "c56"] },
+            { t: "Jeremías", ids: ["p-jr3", "p-jr30", "p-jr31", "p-jr33", "p-jr50", "p-jr51"] },
+            { t: "Ezequiel", ids: ["c89", "c90", "p-ez35", "c91", "c92", "c93", "c94", "c95", "c96", "c97", "c98", "c99", "c100"] },
+            { t: "Daniel", ids: ["daniel-fin"] },
+            { t: "Profetas menores", ids: ["c59", "c60", "c63", "c61", "c62", "c57", "c58", "c64", "c65", "c67", "c68", "c69", "c66", "c71", "c73", "c74", "c72",
+              "c75", "c76", "c77", "c78", "c79", "c80", "c81", "c82", "c83", "c84", "c85", "c86", "c87", "c88", "p-mal3", "p-mal4"] }
+          ];
           /* la cadena sin el portal "mapa" del tablero raíz, así el índice ve los 9 bloques como antes */
           function sc(e) { return e.chain.filter(function (c) { return c.tipo !== "portal"; }); }
-          var caps = ALL.filter(function (e) { return sc(e).length === 1 && /^(c\d|p-)/.test(e.nd.id); })
-            .sort(function (a, b) { return num(a.nd) - num(b.nd); });
+          var byId = {}; ALL.forEach(function (e) { if (!byId[e.nd.id]) byId[e.nd.id] = e; });
+          var caps = [], puesto = {};
+          INDICE_BICKLE.forEach(function (s) {
+            s.ids.forEach(function (x) {
+              var id = typeof x === "string" ? x : x.id, e = byId[id];
+              if (puesto[id]) return;
+              if (e) { caps.push({ e: e, nd: e.nd, sec: s.t }); puesto[id] = true; }
+              else if (x.pend) { caps.push({ e: null, nd: { id: id, title: x.t }, sec: s.t, pend: true }); puesto[id] = true; }
+              else if (window.console) console.warn("Índice: el id " + id + " de INDICE_BICKLE no está en el mapa");
+            });
+          });
+          var sueltos = ALL.filter(function (e) { return sc(e).length === 1 && /^(c\d|p-)/.test(e.nd.id) && !puesto[e.nd.id]; });
+          sueltos.forEach(function (e) { puesto[e.nd.id] = true; caps.push({ e: e, nd: e.nd, sec: "Otros capítulos" }); });
+          if (sueltos.length && window.console) console.warn("Índice: capítulos que no están en INDICE_BICKLE (van al final): " + sueltos.map(function (e) { return e.nd.id; }).join(", "));
+          function abrir(c) {
+            if (c.pend) return;
+            if (/^b-/.test(c.nd.id)) { setMenu(false); openPath(c.e.chain.concat([c.nd])); return; }
+            go(c.e);
+          }
           var CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
-          idx.innerHTML = caps.map(function (e, i) {
-            var n = num(e.nd), lab = n < 999 ? String(Math.floor(n)).padStart(2, "0") + (n % 1 ? "b" : "") : "·";
-            var prev = caps[i - 1], blk = !prev || sc(prev)[0] !== sc(e)[0] ? '<li class="blk">' + esc(sc(e)[0].title) + "</li>" : "";
-            return blk + '<li class="x-irow" data-est="' + esc(e.nd.id) + '"><button type="button" class="x-chk" data-chk="' + i + '" aria-pressed="false" aria-label="' + esc(e.nd.title) + ': estudiado">' + CHK + "</button>" +
-              '<button type="button" data-i="' + i + '"><span class="n">' + lab + "</span><span>" + esc(e.nd.title) + "</span>" +
-              (e.nd.body ? '<span class="ok">Desglose</span>' : '<span class="ok">En estudio</span>') + "</button></li>";
+          idx.innerHTML = caps.map(function (c, i) {
+            var nd = c.nd, lab = String(i + 1).padStart(2, "0");
+            var blk = !i || caps[i - 1].sec !== c.sec ? '<li class="blk">' + esc(c.sec) + "</li>" : "";
+            var tag = c.pend ? "Pendiente" : nd.body ? "Desglose" : /^b-/.test(nd.id) ? "Mapa" : "En estudio";
+            return blk + '<li class="x-irow' + (c.pend ? " is-pend" : "") + '" data-est="' + esc(nd.id) + '"><button type="button" class="x-chk" data-chk="' + i + '" aria-pressed="false" aria-label="' + esc(nd.title) + ': estudiado">' + CHK + "</button>" +
+              '<button type="button" data-i="' + i + '"><span class="n">' + lab + "</span><span>" + esc(nd.title) + "</span>" +
+              '<span class="ok">' + tag + "</span></button></li>";
           }).join("");
           /* check de estudiados: se marca solo al terminar el desglose; el círculo permite marcar o desmarcar a mano */
           var cuenta = document.getElementById("indice-cuenta");
@@ -800,7 +833,16 @@ function veladMain(DATA) {
           idx.addEventListener("click", function (e) {
             var c = e.target.closest("[data-chk]");
             if (c) { var id = caps[+c.dataset.chk].nd.id; estSet(id, !estGet()[id]); return; }
-            var b = e.target.closest("[data-i]"); if (b) go(caps[+b.dataset.i]);
+            var b = e.target.closest("[data-i]"); if (!b) return;
+            var c2 = caps[+b.dataset.i];
+            if (c2.pend) {
+              /* capítulo pendiente: no abre nada, solo avisa (y se puede marcar a mano igual) */
+              var av = b.querySelector(".x-aviso");
+              if (av) av.remove();
+              else b.children[1].insertAdjacentHTML("beforeend", '<small class="x-aviso" role="status" style="display:block">Todavía no tiene desglose en Velad. Podés marcarlo a mano con el círculo.</small>');
+              return;
+            }
+            abrir(c2);
           });
           menu.querySelectorAll("[data-tab]").forEach(function (t) {
             t.addEventListener("click", function () {
