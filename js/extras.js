@@ -436,7 +436,7 @@
   }
   function parInit() { /* las pestañas solo se ven en el celu */ }
 
-  /* ---------- menú: pestaña Estudio + accesos en el Índice ---------- */
+  /* ---------- menú: pestaña Estudio ---------- */
   function menuEntries() {
     var pane = doc.querySelector('[data-pane="estudio"]'), list = avail();
     var tab = doc.querySelector('[data-tab="estudio"]');
@@ -444,16 +444,6 @@
     if (pane) pane.innerHTML = '<p class="x-menu__hint">Herramientas para leer el mapa en orden.</p><ul class="x-study-links">' + list.map(function (v) {
       return '<li><button type="button" data-study-open="' + v.k + '"><span>' + esc(v.t) + "</span><small>" + esc(v.d) + "</small></button></li>";
     }).join("") + "</ul>";
-    var idxPane = doc.querySelector('[data-pane="indice"]');
-    if (idxPane && list.length && !idxPane.querySelector(".x-estrip")) {
-      var s = doc.createElement("div");
-      s.className = "x-estrip";
-      s.innerHTML = "<small>Estudio</small><div>" + list.map(function (v) {
-        return '<button class="x-chip" type="button" data-study-open="' + v.k + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Por qué postribulación", "Por qué post-trib.").replace("Por qué post-trib.", "Por qué").replace("Las tres posturas", "Posturas")) + "</button>";
-      }).join("") + "</div>";
-      var hint = idxPane.querySelector(".x-menu__hint");
-      idxPane.insertBefore(s, hint);
-    }
     var menu = doc.getElementById("menu");
     if (menu && !menu._xstudy) {
       menu._xstudy = true;
