@@ -1,16 +1,18 @@
-/* ---------- Velad · funciones de estudio: Secuencia, Glosario, Paralelos, Por qué postribulación y miniatura de versículos ----------
-   Todo se carga aparte (secuencia.json, glosario.json, paralelos.json, porque.json, versos.json). Si algo falla, el sitio sigue igual. */
+/* ---------- Velad · funciones de estudio: Secuencia, Glosario, Paralelos, Las tres posturas, Por qué postribulación,
+   Un Dios en tres personas y miniatura de versículos ----------
+   Todo se carga aparte (secuencia.json, glosario.json, paralelos.json, posturas.json, porque.json, trinidad.json, versos.json). Si algo falla, el sitio sigue igual. */
 (function () {
   "use strict";
   var doc = document, R = window.VeladRefs;
-  var V = "10";
+  var V = "11";
   var DATA = {}, VERSOS = null, versosP = null, CH = {};
   var VIEWS = [
     { k: "secuencia", t: "Secuencia del fin", d: "La línea de los acontecimientos, paso a paso" },
     { k: "glosario", t: "Glosario", d: "Términos clave con sus textos" },
     { k: "paralelos", t: "Pasajes paralelos", d: "Mateo 24, Marcos 13 y Lucas 21, lado a lado" },
     { k: "posturas", t: "Las tres posturas", d: "Pre, mid y post: sus textos y cómo los leemos" },
-    { k: "porque", t: "Por qué postribulación", d: "Los textos clave, uno por uno" }
+    { k: "porque", t: "Por qué postribulación", d: "Los textos clave, uno por uno" },
+    { k: "trinidad", t: "Un Dios en tres personas", d: "Unicidad y Trinidad: sus textos y cómo los leemos", kw: "trinidad unicidad solo jesus padre hijo espiritu santo deidad" }
   ];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -90,10 +92,30 @@
     while (w.nextNode()) out.push(w.currentNode);
     return out;
   }
+  /* Recorre el texto en orden llevando el libro y el capítulo vigentes, para resolver referencias sin libro
+     ("(24: 5-14)", "v. 14"). El contexto inicial sale de data-ctx (lo pone app.js: la referencia del nodo o el título del capítulo).
+     Un capítulo entero ("Mateo 24", "Mt. 24-25") no se marca: queda como texto normal. */
+  var BLOCK = "p, li, h1, h2, h3, h4, h5, h6, blockquote, summary, td, th, dd, dt, figcaption";
+  function rootCtx(root) {
+    var host = root.closest ? root.closest("[data-ctx]") : null, c = {};
+    if (host) c = R.context(host.dataset.ctx);
+    return c.book ? c : {};
+  }
   function markRefs(root) {
     if (!root || !R) return;
-    textNodes(root).forEach(function (n) {
-      var t = n.nodeValue, found = R.find(t);
+    var base = rootCtx(root), ctx = {}, blk = null, docH = [], all = [], w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) all.push(w.currentNode);
+    all.forEach(function (n) {
+      var p = n.parentElement, t = n.nodeValue;
+      if (!p || !t || p.closest("script, style")) return;
+      /* cada párrafo arranca con el libro y capítulo del desglose; dentro del párrafo manda el último libro nombrado */
+      var b = p.closest(BLOCK) || root;
+      if (b !== blk) { blk = b; ctx = { book: base.book, c: base.c, base: base.base || [], hist: [], doc: docH }; }
+      var done = p.closest(".x-vref");
+      if (done) { if (done.dataset.ref) R.find(done.dataset.ref, ctx); return; }
+      var found = R.find(t, ctx);
+      if (!found.length || t.length < 2 || p.closest(SKIP)) return;
+      found = found.filter(function (f) { return !f.whole; });
       if (!found.length) return;
       var frag = doc.createDocumentFragment(), at = 0;
       found.forEach(function (f) {
@@ -101,7 +123,8 @@
         frag.appendChild(doc.createTextNode(t.slice(at, f.index)));
         var s = doc.createElement("span");
         s.className = "x-vref"; s.tabIndex = 0; s.setAttribute("role", "button");
-        s.dataset.ref = f.text; s.textContent = f.text;
+        s.dataset.ref = f.ref; s.textContent = f.text;
+        if (f.bookless) s.title = f.ref;
         frag.appendChild(s);
         at = f.index + f.length;
       });
@@ -209,9 +232,9 @@
   }
   function hidePop() { if (!pop || pop.hidden) return; pop.hidden = true; popFor = null; popPinned = false; popToken++; }
   function showRef(el, pinned) {
-    var f = R.find(el.dataset.ref || el.textContent)[0];
+    var f = R.find(el.dataset.ref || el.textContent).filter(function (x) { return !x.whole; })[0];
     if (!f) return;
-    var tok = ++popToken, kick = f.text.replace(/\s+/g, " ") + " · RVR1960";
+    var tok = ++popToken, kick = f.label + " · RVR1960";
     showPop(el, kick, '<p class="x-pop__none">Cargando…</p>', pinned);
     versesFor(f).then(function (res) {
       if (tok !== popToken) return;
@@ -295,7 +318,7 @@
     closeMenu(); hidePop();
     curView = k;
     sTabs.innerHTML = avail().map(function (v) {
-      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Por qué postribulación", "Por qué")) + "</button>";
+      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Por qué postribulación", "Por qué").replace("Un Dios en tres personas", "Trinidad")) + "</button>";
     }).join("");
     sBody.innerHTML = RENDER[k](DATA[k]);
     sBody.dataset.view = k;
@@ -312,7 +335,7 @@
     if (study.hidden) return;
     study.hidden = true; curView = null; hidePop();
     doc.body.classList.remove("x-studying");
-    try { if (/^#(secuencia|glosario|paralelos|posturas|porque)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
+    try { if (/^#(secuencia|glosario|paralelos|posturas|porque|trinidad)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
   }
   function onStudyClick(e) {
     var to = e.target.closest("[data-to]");
@@ -408,6 +431,21 @@
         (DATA.porque ? '<button class="btn" type="button" data-study-open="porque">Por qué postribulación →</button>' : "") +
         (DATA.secuencia ? '<button class="btn" type="button" data-study-open="secuencia">Ver la secuencia del fin →</button>' : "") + "</p></section></div>";
     },
+    trinidad: function (d) {
+      function sm(qs) { return (qs || []).map(function (q) { return quoteHTML(q, "x-q x-q--sm"); }).join(""); }
+      return '<div class="x-why x-pos x-tri">' + head("Autodebate · " + d.puntos.length + " textos", d) +
+        '<section class="x-pos__sec is-ours"><p class="x-skick">Punto de partida</p><h3 class="x-pos__name">' + esc(d.comun.titulo) + '</h3><p class="x-pos__sum">' + esc(d.comun.texto) + "</p>" + sm(d.comun.citas) + "</section>" +
+        '<section class="x-pos__sec"><p class="x-skick">Unicidad · sus mejores argumentos</p><h3 class="x-pos__name">Lo que dice la unicidad, y cómo lo leemos</h3><ol class="x-why__list">' +
+        d.puntos.map(function (p) {
+          return '<li class="x-why__item"><span class="x-why__n">' + String(p.n).padStart(2, "0") + "</span><div><h3>" + esc(p.titulo) + "</h3>" + quoteHTML(p.verso) + sm(p.apoyo) +
+            '<p><span class="x-pos__lab">Lo que sostiene la unicidad</span>' + esc(p.cree) + "</p>" +
+            '<div class="x-pos__resp"><p><span class="x-pos__lab">Cómo lo leemos</span>' + esc(p.resp) + "</p>" + (p.resp_verso ? quoteHTML(p.resp_verso, "x-q x-q--sm") : "") + sm(p.apoyo_resp) + "</div></div></li>";
+        }).join("") + "</ol></section>" +
+        '<section class="x-pos__end"><p class="x-skick">Veredicto · La postura de Velad</p><h3 class="x-pos__name">' + esc(d.veredicto.titulo) + '</h3><p class="x-pos__sum">' + esc(d.veredicto.texto) + "</p></section>" +
+        '<section class="x-pos__end"><h3 class="x-pos__name">' + esc(d.fin.titulo) + '</h3><p class="x-pos__sum">' + esc(d.fin.texto) + "</p>" + sm(d.fin.citas) + '<p class="x-pos__btns">' +
+        (DATA.secuencia ? '<button class="btn" type="button" data-study-open="secuencia">Ver la secuencia del fin →</button>' : "") +
+        (DATA.porque ? '<button class="btn" type="button" data-study-open="porque">Por qué postribulación →</button>' : "") + "</p></section></div>";
+    },
     porque: function (d) {
       return '<div class="x-why">' + head("Expediente · " + d.puntos.length + " textos", d) + '<ol class="x-why__list">' + d.puntos.map(function (p) {
         return '<li class="x-why__item"><span class="x-why__n">' + String(p.n).padStart(2, "0") + "</span><div><h3>" + esc(p.titulo) + "</h3>" + quoteHTML(p.verso) +
@@ -456,7 +494,7 @@
     search: function (t) {
       var out = [];
       avail().forEach(function (v) {
-        if (norm(v.t + " " + v.k).indexOf(t) >= 0) out.push({ title: v.t, sub: "Estudio · " + v.d, go: function () { openStudy(v.k); } });
+        if (norm(v.t + " " + v.k + " " + (v.kw || "")).indexOf(t) >= 0) out.push({ title: v.t, sub: "Estudio · " + v.d, go: function () { openStudy(v.k); } });
       });
       if (GL && DATA.glosario) {
         var a = [], b = [];
@@ -481,8 +519,8 @@
     watch(lec, function (el) { markGloss(el); markRefs(el); });
     watch(dos, markRefs);
     watch(set, function (el) { if (!mob()) el.querySelectorAll(".x-ref").forEach(markRefs); });
-    Promise.all(["secuencia", "glosario", "paralelos", "posturas", "porque"].map(load)).then(function (r) {
-      ["secuencia", "glosario", "paralelos", "posturas", "porque"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
+    Promise.all(["secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].map(load)).then(function (r) {
+      ["secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
       if (DATA.glosario) { try { buildGloss(DATA.glosario); if (lec) { markGloss(lec); } } catch (e) { GL = null; if (window.console) console.warn(e); } }
       menuEntries();
       var h = (location.hash || "").slice(1);

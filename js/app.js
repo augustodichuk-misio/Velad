@@ -219,6 +219,8 @@ function veladMain(DATA) {
           leerBtn.hidden = !has;
           if (!has) { setLectura(false); lecBody.innerHTML = ""; finStart(null); return; }
           lecKicker.textContent = owner.kicker || "Desglose";
+          /* contexto para las referencias sin libro del desglose, p. ej. "(24: 5-14)" en Mateo 24 */
+          lecBody.dataset.ctx = [owner.ref, owner.title].concat((owner.xref || []).map(function (x) { return x.label; }), [MAP && MAP.title]).filter(Boolean).join(" | ");
           lecBody.innerHTML = owner.body.replace(/<p class="x-lead">[\s\S]*?<\/p>\s*/, "");
           lecBody.scrollTop = 0;
           spotId = null;
@@ -1064,6 +1066,7 @@ function veladMain(DATA) {
           document.querySelectorAll(".x-mark").forEach(function (m) { m.classList.toggle("is-on", m.dataset.target === id); });
 
           var nd = nodeById(id) || {}, xrefs = nd.xref || [];
+          body.dataset.ctx = [nd.ref, nd.title].concat(xrefs.map(function (x) { return x.label; }), [MAP && MAP.title]).filter(Boolean).join(" | ");
           body.innerHTML = "";
           if (nd.body != null && nd.body !== "") {
             kicker.textContent = nd.kicker || "Dossier";
