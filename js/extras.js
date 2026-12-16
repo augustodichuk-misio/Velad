@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var doc = document, R = window.VeladRefs;
-  var V = "11";
+  var V = "12";
   var DATA = {}, VERSOS = null, versosP = null, CH = {};
   var VIEWS = [
     { k: "secuencia", t: "Secuencia del fin", d: "La línea de los acontecimientos, paso a paso" },
