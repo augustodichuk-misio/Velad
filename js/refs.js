@@ -29,6 +29,7 @@
   /* abreviaturas que también son palabras comunes: solo cuentan con capítulo y versículo ("Da 3:1", no "Da 3") */
   /* nombres de libro que suelen ser personas en la prosa: no dan contexto por sí solos */
   var PERSON = { Juan: 1, JUAN: 1, Pedro: 1, Santiago: 1, Judas: 1, Josué: 1, Josue: 1 };
+  var EVENT = { 2: 1 };
   var RISKY = { Da: 1, Ha: 1, Na: 1, Ga: 1, Gé: 1, Ne: 1, Je: 1, Fi: 1, St: 1, Hc: 1, Ct: 1, Sl: 1, Jc: 1, Ml: 1, Rm: 1, Jb: 1 };
   /* cantidad de capítulos por libro, para descartar falsos positivos */
   var CHN = [0, 50, 40, 27, 36, 34, 24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10, 42, 150, 31, 12, 8, 66, 52, 5, 48, 12, 14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4,
@@ -118,6 +119,8 @@
     r = rx(CV);
     while ((m = r.exec(text))) {
       if (!free(m.index, m[0].length) || isTime(text, m.index, m[0].length)) continue;
+      /* libros que no están en la Biblia que usamos ("1 Macabeos 1:54"): no se enlazan */
+      if (/Macabeos\s?$/.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
       extra.push({ i: m.index, raw: m[0], rest: m[1], kind: "cv" });
     }
     r = rx(VV);
@@ -174,6 +177,9 @@
     for (i = 0; i < strongH.length; i++) if (strongH[i].c === c) return strongH[i];
     for (i = 0; i < ctx.base.length; i++) if (ctx.base[i].c === c) return ctx.base[i];
     /* el libro del desglose manda; si el capítulo no le cabe, el último libro nombrado en el párrafo, y después en el texto */
+    /* un libro nombrado en la prosa del párrafo ("Zacarías profetizó… (12:10)") le gana al desglose; "Éxodo" no, porque suele ser el suceso */
+    var named = hs.filter(function (q) { return q.weak && !EVENT[q.book] && fits(q); })[0];
+    if (named && ctx.base.some(function (q) { return q.c; }) && !ctx.base.some(function (q) { return q.book === named.book; })) return { book: named.book, c: c };
     var pick = ctx.base.filter(fits)[0] || strongH.filter(fits)[0] || hs.filter(function (q) { return q.weak && fits(q); })[0] ||
       docs.filter(function (q) { return q.c === c; })[0] || docs.filter(function (q) { return !q.weak && fits(q); })[0];
     return pick ? { book: pick.book, c: c } : null;
