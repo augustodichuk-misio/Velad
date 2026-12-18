@@ -503,50 +503,73 @@ function veladMain(DATA) {
           bl.sort(function (a, b) { return a._a - b._a; });
           /* distancia entre centros para que dos tarjetas no se pisen en la dirección phi */
           function sep(phi) { var c = Math.abs(Math.cos(phi)), s = Math.abs(Math.sin(phi)); return Math.min(c > 1e-3 ? (CW + GAP) / c : 1e9, s > 1e-3 ? (CH + GAP) / s : 1e9); }
-          var wt = bl.map(function (b) { return 1 + despKids(b).length / 5; }), wsum = wt.reduce(function (a, v) { return a + v; }, 0);
-          var a0 = bl.length ? bl[0]._a - Math.PI * wt[0] / wsum : 0, sec = [], acc = a0;
-          bl.forEach(function (b, i) { var d = PI2 * wt[i] / wsum; sec.push([acc + d / 2, d]); acc += d; });
-          var C = {}, FL = [], f = 1;
-          function place() {
-            C = {}; FL = [];
-            /* radio de la ronda de bloques: que dos vecinos no se pisen */
-            var Rb = 0;
-            for (var i = 0; i < bl.length; i++) {
-              var j = (i + 1) % bl.length; if (j === i) break;
-              var t1 = sec[i][0], t2 = sec[j][0], dt = Math.abs(((t2 - t1) % PI2 + PI2) % PI2); if (dt > Math.PI) dt = PI2 - dt;
-              var need = sep((t1 + t2) / 2 + Math.PI / 2) * f, ch = 2 * Math.sin(Math.max(dt, 1e-3) / 2);
-              Rb = Math.max(Rb, need / ch);
+          /* FLOR (18/12): elipses concéntricas llenas, sin hueco. Los bloques en la elipse de adentro, en su orden;
+             sus capítulos en las elipses siguientes, cada bloque en su tramo, contiguos y alineados con él. */
+          var GX = CW + GAP, GY = CH + GAP, C = {}, FL = [];
+          function apart(p, q) { return Math.abs(p[0] - q[0]) >= GX || Math.abs(p[1] - q[1]) >= GY; }
+          function pt(rx, ry, t) { return [rx * Math.cos(t), ry * Math.sin(t)]; }
+          /* puntos de una elipse separados lo justo para que dos tarjetas no se pisen */
+          function slots(rx, ry, t0) {
+            var out = [t0], last = pt(rx, ry, t0), t = t0, end = t0 + PI2;
+            while (true) {
+              t += 0.004; if (t >= end) break;
+              var p = pt(rx, ry, t);
+              if (apart(p, last)) { if (!apart(p, pt(rx, ry, t0)) && t > t0 + Math.PI) break; out.push(t); last = p; }
             }
-            Rb = Math.max(Rb, 1.2 * (CW + CH) * f);
-            bl.forEach(function (b, i) {
-              var th = sec[i][0], du = sec[i][1] * 0.86;
-              C[b.id] = [cx + Rb * Math.cos(th), cy + Rb * Math.sin(th)];
-              var kids = despKids(b), n = kids.length, k = 0, ring = 0, prev = null, step = 0, ts = 0;
-              for (var z = -1; z <= 1; z += 0.25) { step = Math.max(step, sep(th + z * du / 2)); ts = Math.max(ts, sep(th + z * du / 2 + Math.PI / 2)); }
-              step *= f; ts *= f;
-              var r = Rb + step;
-              while (k < n) {
-                var cap = Math.max(1, Math.floor(r * sec[i][1] * 0.97 / ts)), m = Math.min(cap, n - k), d = ts / r, cur = [];
-                for (var q = 0; q < m; q++) {
-                  var a = th + (q - (m - 1) / 2) * d, id = kids[k++];
-                  C[id] = [cx + r * Math.cos(a), cy + r * Math.sin(a)]; cur.push([id, a]);
-                  var to = b.id;
-                  if (prev) { var best = 1e9; prev.forEach(function (pp) { var e = Math.abs(pp[1] - a); if (e < best) { best = e; to = pp[0]; } }); }
-                  FL.push([to, id, "fan"]);
-                }
-                prev = cur; ring++; r += step;
-              }
+            return out;
+          }
+          function angDiff(x, y) { var d = Math.abs(((x - y) % PI2 + PI2) % PI2); return d > Math.PI ? PI2 - d : d; }
+          var N = bl.length, t0 = N ? bl[0]._a : 0, rx0 = 0, ry0 = 0, TB = [];
+          function fits(rx, ry, T) {
+            for (var i = 0; i < T.length; i++) for (var j = i + 1; j < T.length; j++) if (!apart(pt(rx, ry, T[i]), pt(rx, ry, T[j]))) return false;
+            return true;
+          }
+          if (N > 1) {
+            /* elipse de bloques: la más chica en la que entran los N parejos, con un poco de aire */
+            var EV = [], sc;
+            for (var i = 0; i < N; i++) EV.push(t0 + i * PI2 / N);
+            for (sc = 0.5; sc < 40; sc += 0.05) if (fits(GX * sc, GY * sc, EV)) break;
+            sc *= 1.3; rx0 = GX * sc; ry0 = GY * sc;
+            /* cada bloque se corre hacia el centro de su tramo (proporcional a sus capítulos), lo más que se pueda sin pisarse */
+            var wts = bl.map(function (b) { return despKids(b).length; }), W = wts.reduce(function (x, v) { return x + v; }, 0);
+            var WT = [], acc = 0, base = 0;
+            wts.forEach(function (w, i) { WT.push(acc + w / 2); acc += w; });
+            if (W) { var sx = 0, sy = 0; WT.forEach(function (x, i) { var d = EV[i] - (t0 + PI2 * x / W); sx += Math.cos(d); sy += Math.sin(d); }); base = Math.atan2(sy, sx); }
+            TB = EV;
+            if (W) for (var al = 1; al > 0; al -= 0.1) {
+              var T = EV.map(function (e, i) { var w = t0 + base + PI2 * WT[i] / W, d = Math.atan2(Math.sin(w - e), Math.cos(w - e)); return e + al * d; });
+              if (fits(rx0, ry0, T)) { TB = T; break; }
+            }
+          } else TB = [t0];
+          bl.forEach(function (b, i) { var q = pt(rx0, ry0, TB[i]); C[b.id] = [cx + q[0], cy + q[1]]; });
+          /* tramos fijos: cada bloque tiene su porción del círculo (proporcional a sus capítulos; los plegados ocupan poco) */
+          var kc = bl.map(function (b) { return despKids(b).length; }), KT = kc.reduce(function (x, v) { return x + v; }, 0);
+          var nOpen = kc.filter(function (k) { return k; }).length, cpad = Math.max(1, KT / Math.max(N, 1) / 3), cshut = Math.max(cpad, KT / Math.max(nOpen, 1) / 3);
+          var ww = kc.map(function (k) { return k ? k + cpad : cshut; }), WW = ww.reduce(function (x, v) { return x + v; }, 0);
+          var WC = [], ac = 0; ww.forEach(function (w) { WC.push(ac + w / 2); ac += w; });
+          var rot0 = 0;
+          if (N) { var qx = 0, qy = 0; WC.forEach(function (x, i) { var d = TB[i] - (t0 + PI2 * x / WW); qx += Math.cos(d); qy += Math.sin(d); }); rot0 = Math.atan2(qy, qx); }
+          var WED = ww.map(function (w, i) { var c0 = t0 + rot0 + PI2 * WC[i] / WW; return [c0, PI2 * w / WW / 2]; });
+          var left = bl.map(function (b) { return despKids(b).slice(); }), lastIn = bl.map(function (b) { return [[b.id, null]]; });
+          for (var ring = 1; ring < 80 && left.some(function (l) { return l.length; }); ring++) {
+            var rx = rx0 + ring * GX, ry = ry0 + ring * GY, S = slots(rx, ry, t0);
+            bl.forEach(function (b, bi) {
+              if (!left[bi].length) return;
+              var wc = WED[bi][0], hw = WED[bi][1];
+              /* los lugares del anillo dentro del tramo, del más cercano al centro hacia afuera */
+              var mine = S.filter(function (t) { return angDiff(t, wc) <= hw; }).sort(function (x, y) { return angDiff(x, wc) - angDiff(y, wc); });
+              if (!mine.length) return;
+              var tk = Math.min(mine.length, left[bi].length), cur = [];
+              mine.slice(0, tk).sort(function (x, y) { return Math.atan2(Math.sin(x - wc), Math.cos(x - wc)) - Math.atan2(Math.sin(y - wc), Math.cos(y - wc)); }).forEach(function (t) {
+                var id = left[bi].shift(), P = pt(rx, ry, t);
+                C[id] = [cx + P[0], cy + P[1]];
+                var to = lastIn[bi][0][0], bd = Infinity;
+                lastIn[bi].forEach(function (pp) { if (pp[1] == null) return; var d2 = angDiff(pp[1], t); if (d2 < bd) { bd = d2; to = pp[0]; } });
+                FL.push([to, id, "fan"]); cur.push([id, t]);
+              });
+              if (cur.length) lastIn[bi] = cur;
             });
           }
-          function hit() {
-            var ks = Object.keys(C);
-            for (var i = 0; i < ks.length; i++) for (var j = i + 1; j < ks.length; j++) {
-              var A = C[ks[i]], B = C[ks[j]];
-              if (Math.abs(A[0] - B[0]) < CW + 46 && Math.abs(A[1] - B[1]) < CH + 46) return true;
-            }
-            return false;
-          }
-          for (var it = 0; it < 40; it++) { place(); if (!hit()) break; f *= 1.07; }
           LINKS = LINKS.filter(function (l) { return l[2] !== "fan"; }).concat(FL);
           POS = {}; minx = Infinity; miny = Infinity; maxx = -Infinity;
           Object.keys(C).forEach(function (k) { var el = items[k]; C[k] = [C[k][0] - el.offsetWidth / 2, C[k][1] - el.offsetHeight / 2]; minx = Math.min(minx, C[k][0]); miny = Math.min(miny, C[k][1]); maxx = Math.max(maxx, C[k][0] + el.offsetWidth); });
