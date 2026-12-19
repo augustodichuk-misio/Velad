@@ -529,7 +529,7 @@ function veladMain(DATA) {
             var EV = [], sc;
             for (var i = 0; i < N; i++) EV.push(t0 + i * PI2 / N);
             for (sc = 0.5; sc < 40; sc += 0.05) if (fits(GX * sc, GY * sc, EV)) break;
-            sc *= 1.3; rx0 = GX * sc; ry0 = GY * sc;
+            sc *= 1.08; rx0 = GX * sc; ry0 = GY * sc;
             /* cada bloque se corre hacia el centro de su tramo (proporcional a sus capítulos), lo más que se pueda sin pisarse */
             var wts = bl.map(function (b) { return despKids(b).length; }), W = wts.reduce(function (x, v) { return x + v; }, 0);
             var WT = [], acc = 0, base = 0;
@@ -1021,6 +1021,8 @@ function veladMain(DATA) {
             cam.s = 0.36;
             cam.x = 8;
             cam.y = Math.max(top, Math.min((vh - BH * 0.36) / 2, top + 20));
+            /* flor abierta: arrancar en el centro, donde están los bloques */
+            if (typeof despAny === "function" && despAny()) { cam.x = vw / 2 - BW * 0.36 / 2; cam.y = top + (vh - top) / 2 - BH * 0.36 / 2; }
             apply(anim);
             return;
           }
