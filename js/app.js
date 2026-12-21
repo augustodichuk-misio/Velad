@@ -750,7 +750,7 @@ function veladMain(DATA) {
             var a = Math.max(0, i - 50), b = Math.min(body.length, i + t.length + 70);
             return (a ? "…" : "") + esc(body.slice(a, i)) + "<mark>" + esc(body.slice(i, i + t.length)) + "</mark>" + esc(body.slice(i + t.length, b)) + (b < body.length ? "…" : "");
           }
-          var shown = [], extra = [];
+          var shown = [], extra = [], extraN = 0;
           function search() {
             var t = norm(q.value.trim());
             hint.hidden = !!t;
@@ -768,17 +768,25 @@ function veladMain(DATA) {
             var xh = extra.map(function (x, i) {
               return '<li><button type="button" class="x-res-x" data-x="' + i + '"><span>' + esc(x.title) + "</span><small>" + esc(x.sub) + "</small></button></li>";
             }).join("");
+            /* versículos RVR1960 de los capítulos del mapa, al final */
+            var vx = [];
+            try { if (window.VeladExtras && window.VeladExtras.versos) vx = window.VeladExtras.versos(t) || []; } catch (er) { vx = []; }
+            var vh = vx.length ? '<li class="blk">Versículos</li>' + vx.map(function (x, i) {
+              return '<li><button type="button" class="x-res-v" data-x="' + (extra.length + i) + '"><span>' + esc(x.title) + "</span><small>" + esc(x.sub) + "</small></button></li>";
+            }).join("") : "";
+            extraN = extra.length; extra = extra.concat(vx);
             res.innerHTML = xh + (shown.length ? shown.map(function (r, i) {
               var e = r.e;
               return '<li><button type="button" data-r="' + i + '"><span>' + esc(e.nd.title) + (e.nd.ref ? " · " + esc(e.nd.ref) : "") + "</span><small>" +
                 (r.deep ? snip(e.body, e.nbody, t) + "<br>" : "") + esc(e.where) + "</small></button></li>";
-            }).join("") : (xh ? "" : '<li class="x-menu__hint">Sin resultados.</li>'));
+            }).join("") : (xh || vh ? "" : '<li class="x-menu__hint">Sin resultados.</li>')) + vh;
           }
           var qt; q.addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(search, 140); });
           q.addEventListener("keydown", function (e) {
             if (e.key !== "Enter") return;
-            if (extra[0]) { setMenu(false); extra[0].go(); return; }
+            if (extraN) { setMenu(false); extra[0].go(); return; }
             if (shown[0]) go(shown[0].e, shown[0].deep ? q.value.trim() : null);
+            else if (extra[0]) { setMenu(false); extra[0].go(); }
           });
           res.addEventListener("click", function (e) {
             var xb = e.target.closest("[data-x]");
@@ -823,6 +831,14 @@ function veladMain(DATA) {
           var sueltos = ALL.filter(function (e) { return sc(e).length === 1 && /^(c\d|p-)/.test(e.nd.id) && !puesto[e.nd.id]; });
           sueltos.forEach(function (e) { puesto[e.nd.id] = true; caps.push({ e: e, nd: e.nd, sec: "Otros capítulos" }); });
           if (sueltos.length && window.console) console.warn("Índice: capítulos que no están en INDICE_BICKLE (van al final): " + sueltos.map(function (e) { return e.nd.id; }).join(", "));
+          /* para js/extras.js (plan de lectura, buscador de versículos): el orden del índice y cómo abrir un capítulo */
+          window.XNav.indice = caps.map(function (c) { return { id: c.nd.id, title: c.nd.title, ref: c.nd.ref || "", sec: c.sec, pend: !!c.pend }; });
+          window.XNav.abrirId = function (id, term) {
+            var c = caps.filter(function (x) { return x.nd.id === id; })[0];
+            if (!c || c.pend) return;
+            setMenu(false);
+            if (term && c.e && !/^b-/.test(id)) go(c.e, term); else abrir(c);
+          };
           function abrir(c) {
             if (c.pend) return;
             if (/^b-/.test(c.nd.id)) { setMenu(false); openPath(c.e.chain.concat([c.nd])); return; }

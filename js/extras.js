@@ -8,6 +8,7 @@
   var DATA = {}, VERSOS = null, versosP = null, CH = {};
   var VIEWS = [
     { k: "linea", t: "Línea de tiempo", d: "El fin de un vistazo: dolores, la semana setenta, la venida, el milenio", kw: "linea tiempo cronologia semana setenta 7 años milenio eternidad sellos trompetas copas" },
+    { k: "plan", t: "Plan de lectura", d: "Los capítulos del índice, semana por semana" },
     { k: "secuencia", t: "Secuencia del fin", d: "La línea de los acontecimientos, paso a paso" },
     { k: "glosario", t: "Glosario", d: "Términos clave con sus textos" },
     { k: "paralelos", t: "Pasajes paralelos", d: "Mateo 24, Marcos 13 y Lucas 21, lado a lado" },
@@ -239,7 +240,7 @@
     showPop(el, kick, '<p class="x-pop__none">Cargando…</p>', pinned);
     versesFor(f).then(function (res) {
       if (tok !== popToken) return;
-      popBody.innerHTML = versesHTML(res);
+      popBody.innerHTML = versesHTML(res) + parHTML(f);
       place(el);
     }).catch(function () {
       if (tok !== popToken) return;
@@ -264,6 +265,10 @@
         if (popFor === v && !pop.hidden && popPinned) hidePop(); else showRef(v, true);
         return;
       }
+      var pr = e.target.closest("[data-par-row]");
+      if (pr) { hidePop(); closeTeach(); goParRow(+pr.dataset.parRow); return; }
+      var sq = e.target.closest("[data-seq-step]");
+      if (sq) { hidePop(); closeTeach(); goSeqStep(sq.dataset.seqStep); return; }
       var go = e.target.closest("[data-gl-open]");
       if (go) { hidePop(); openStudy("glosario", go.getAttribute("data-gl-open")); return; }
       if (!pop.hidden && !e.target.closest(".x-pop")) hidePop();
@@ -319,7 +324,7 @@
     closeMenu(); hidePop();
     curView = k;
     sTabs.innerHTML = avail().map(function (v) {
-      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Línea de tiempo", "Línea").replace("Por qué postribulación", "Por qué").replace("Un Dios en tres personas", "Trinidad")) + "</button>";
+      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Línea de tiempo", "Línea").replace("Por qué postribulación", "Por qué").replace("Un Dios en tres personas", "Trinidad").replace("Plan de lectura", "Plan")) + "</button>";
     }).join("");
     sBody.innerHTML = RENDER[k](DATA[k]);
     sBody.dataset.view = k;
@@ -336,9 +341,10 @@
     if (study.hidden) return;
     study.hidden = true; curView = null; hidePop();
     doc.body.classList.remove("x-studying");
-    try { if (/^#(linea|secuencia|glosario|paralelos|posturas|porque|trinidad)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
+    try { if (/^#(linea|plan|secuencia|glosario|paralelos|posturas|porque|trinidad)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
   }
   function onStudyClick(e) {
+    if (planClick(e)) return;
     var to = e.target.closest("[data-to]");
     if (to) {
       var ids = to.dataset.to.split("/");
@@ -499,6 +505,239 @@
   }
   function parInit() { /* las pestañas solo se ven en el celu */ }
 
+  /* ---------- Plan de lectura: los capítulos del índice repartidos por semanas (solo en este navegador) ---------- */
+  var PLAN_KEY = "velad-plan", EST_KEY = "velad-estudiados";
+  function planGet() { try { var o = JSON.parse(localStorage.getItem(PLAN_KEY)); return o && o.sem ? o : null; } catch (e) { return null; } }
+  function planSet(o) { try { if (o) localStorage.setItem(PLAN_KEY, JSON.stringify(o)); else localStorage.removeItem(PLAN_KEY); } catch (e) { /* nada */ } }
+  function estGet() { try { var o = JSON.parse(localStorage.getItem(EST_KEY)); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+  function hoy() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function caps() { return ((window.XNav && window.XNav.indice) || []).filter(function (c) { return !c.pend; }); }
+  function planWeeks(n) {
+    var cs = caps(), out = [], per = cs.length / n;
+    for (var i = 0; i < n; i++) out.push(cs.slice(Math.round(i * per), Math.round((i + 1) * per)));
+    return out;
+  }
+  function planNow(p) {
+    var a = new Date(p.ini + "T00:00:00"), b = new Date(hoy() + "T00:00:00");
+    return Math.max(1, Math.min(p.sem, Math.floor((b - a) / 864e5 / 7) + 1));
+  }
+  function capRow(c, est) {
+    var on = !!est[c.id];
+    return '<li class="x-plan__cap' + (on ? " is-done" : "") + '"><button type="button" data-plan-open="' + esc(c.id) + '"><span class="x-plan__ok" aria-hidden="true">' + (on ? "✓" : "") + "</span><span>" + esc(c.title) + "</span><small>" + (on ? "Estudiado" : "Abrir") + "</small></button></li>";
+  }
+  RENDER.plan = function () {
+    var p = planGet(), n = caps().length;
+    if (!p) {
+      return '<div class="x-plan">' + head("Plan de lectura", { titulo: "Recorré los " + n + " capítulos", intro: "Elegí un ritmo. Cada semana te muestra sus capítulos; se marcan solos al terminar el desglose, igual que en el índice." }) +
+        '<div class="x-plan__pick">' + [[12, "Intenso"], [24, "Constante"], [52, "Un año"]].map(function (o) {
+          var por = Math.round(n / o[0] / 7 * 10) / 10;
+          return '<button type="button" data-plan-sem="' + o[0] + '"><b>' + o[0] + " semanas</b><span>" + o[1] + "</span><small>unos " + Math.round(n / o[0]) + " capítulos por semana" + (por >= 1 ? ", " + String(por).replace(".", ",") + " por día" : "") + "</small></button>";
+        }).join("") + "</div></div>";
+    }
+    var W = planWeeks(p.sem), now = planNow(p), est = estGet(), tot = 0, hechos = 0;
+    W.forEach(function (w) { w.forEach(function (c) { tot++; if (est[c.id]) hechos++; }); });
+    var cur = W[now - 1] || [], curDone = cur.filter(function (c) { return est[c.id]; }).length;
+    return '<div class="x-plan">' + head("Plan de lectura · " + p.sem + " semanas", { titulo: "Semana " + now + " de " + p.sem, intro: curDone === cur.length ? "Terminaste los capítulos de esta semana. Podés adelantar la próxima." : "Te quedan " + (cur.length - curDone) + " de " + cur.length + " capítulos esta semana." }) +
+      '<p class="x-plan__bar" style="--p:' + (tot ? (hechos / tot * 100).toFixed(1) : 0) + '%"><span></span><b>' + hechos + "</b> de " + tot + " estudiados</p>" +
+      '<ol class="x-plan__list">' + cur.map(function (c) { return capRow(c, est); }).join("") + "</ol>" +
+      '<h3 class="x-plan__h">Todas las semanas</h3><ol class="x-plan__weeks">' + W.map(function (w, i) {
+        var d = w.filter(function (c) { return est[c.id]; }).length;
+        return '<li class="' + (i + 1 === now ? "is-now" : "") + (d === w.length ? " is-done" : "") + '"><details' + (i + 1 === now + 1 ? "" : "") + '><summary><span class="x-plan__wn">' + String(i + 1).padStart(2, "0") + "</span><span>" + esc(w[0] ? w[0].title : "") + (w.length > 1 ? " → " + esc(w[w.length - 1].title) : "") + "</span><small>" + d + "/" + w.length + "</small></summary><ol>" + w.map(function (c) { return capRow(c, est); }).join("") + "</ol></details></li>";
+      }).join("") + "</ol>" +
+      '<p class="x-plan__end"><button class="x-chip" type="button" data-plan-reset="1">Cambiar el ritmo</button></p></div>';
+  };
+  doc.addEventListener("velad-estudiados", function () { if (curView === "plan" && study && !study.hidden) { var st = sBody.scrollTop; sBody.innerHTML = RENDER.plan(); sBody.scrollTop = st; } });
+  function planClick(e) {
+    var s = e.target.closest("[data-plan-sem]");
+    if (s) { planSet({ sem: +s.dataset.planSem, ini: hoy() }); openStudy("plan"); return true; }
+    if (e.target.closest("[data-plan-reset]")) { planSet(null); openStudy("plan"); return true; }
+    var o = e.target.closest("[data-plan-open]");
+    if (o) { closeStudy(); if (window.XNav && window.XNav.abrirId) window.XNav.abrirId(o.dataset.planOpen); return true; }
+    return false;
+  }
+
+  /* ---------- Paralelos: al tocar una cita, sus textos hermanos (paralelos.json y secuencia.json) ---------- */
+  var PAR = null;
+  function vkeys(ref) {
+    var f = typeof ref === "string" ? R.find(ref).filter(function (x) { return !x.whole; })[0] : ref;
+    if (!f) return [];
+    return R.verses(f, 200).list.map(function (p) { return f.book + ":" + p[0] + ":" + p[1]; });
+  }
+  function buildPar() {
+    if (PAR) return PAR;
+    PAR = { rows: [], steps: [] };
+    if (DATA.paralelos) DATA.paralelos.filas.forEach(function (r, i) {
+      var refs = [];
+      DATA.paralelos.columnas.forEach(function (c) { (r[c[0]] || []).forEach(function (q) { refs.push({ ref: q.ref, k: vkeys(q.ref) }); }); });
+      PAR.rows.push({ i: i, ev: r.evento, refs: refs });
+    });
+    if (DATA.secuencia) DATA.secuencia.pasos.forEach(function (p) {
+      var k = []; p.refs.forEach(function (r) { k = k.concat(vkeys(r)); });
+      PAR.steps.push({ id: p.id, n: p.n, t: p.titulo, k: k });
+    });
+    return PAR;
+  }
+  function parFor(f) {
+    var P = buildPar(), mine = {}, out = { rows: [], step: null };
+    vkeys(f).forEach(function (k) { mine[k] = 1; });
+    P.rows.forEach(function (r) {
+      var hit = r.refs.some(function (q) { return q.k.some(function (k) { return mine[k]; }); });
+      if (hit) out.rows.push({ i: r.i, ev: r.ev, otros: r.refs.filter(function (q) { return !q.k.some(function (k) { return mine[k]; }); }).map(function (q) { return q.ref; }) });
+    });
+    P.steps.forEach(function (s) { if (!out.step && s.k.some(function (k) { return mine[k]; })) out.step = s; });
+    return out;
+  }
+  function parHTML(f) {
+    var o; try { o = parFor(f); } catch (e) { return ""; }
+    if (!o.rows.length && !o.step) return "";
+    var h = '<div class="x-pop__par">';
+    o.rows.slice(0, 2).forEach(function (r) {
+      h += '<p class="x-pop__lab">Paralelos · ' + esc(r.ev) + "</p>" + (r.otros.length ? '<p class="x-pop__refs">' + r.otros.slice(0, 6).map(function (x) { return '<span class="x-vref" tabindex="0" role="button" data-ref="' + esc(x) + '">' + esc(x) + "</span>"; }).join(" · ") + "</p>" : "") +
+        '<button type="button" class="x-pop__go" data-par-row="' + r.i + '">Ver lado a lado →</button>';
+    });
+    if (o.step) h += '<button type="button" class="x-pop__go" data-seq-step="' + esc(o.step.id) + '">Paso ' + o.step.n + " de la secuencia: " + esc(o.step.t) + " →</button>";
+    return h + "</div>";
+  }
+  function goParRow(i) {
+    openStudy("paralelos");
+    setTimeout(function () {
+      var par = sBody.querySelector(".x-par"), row = sBody.querySelectorAll(".x-par__row:not(.x-par__head)")[i];
+      if (!row) return;
+      if (par && mob()) { par.dataset.show = "todo"; sBody.querySelectorAll("[data-pcol]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pcol === "todo" ? "true" : "false"); }); }
+      sBody.scrollTop += row.getBoundingClientRect().top - sBody.getBoundingClientRect().top - 12;
+      row.classList.add("x-hit");
+    }, 40);
+  }
+  function goSeqStep(id) {
+    openStudy("secuencia");
+    setTimeout(function () {
+      var st = sBody.querySelector("#seq-" + id), tr = sBody.querySelector(".x-seq"); if (!st) return;
+      if (tr && tr.scrollWidth > tr.clientWidth + 4) tr.scrollLeft += st.getBoundingClientRect().left - tr.getBoundingClientRect().left - 24;
+      else sBody.scrollTop += st.getBoundingClientRect().top - sBody.getBoundingClientRect().top - 12;
+      st.classList.add("x-hit");
+    }, 40);
+  }
+
+  /* ---------- Buscador de versículos: palabras dentro del texto RVR1960 de los capítulos del mapa ---------- */
+  var VIDX = null;
+  function verseIndex() {
+    if (VIDX || !VERSOS) return VIDX;
+    var byCh = {};
+    caps().forEach(function (c) {
+      var cx = R.context([c.ref, c.title].filter(Boolean).join(" | "));
+      if (cx && cx.book && cx.c && !byCh[cx.book + ":" + cx.c]) byCh[cx.book + ":" + cx.c] = c;
+    });
+    VIDX = [];
+    Object.keys(VERSOS).forEach(function (k) {
+      var bc = k.split(":"), ch = VERSOS[k];
+      Object.keys(ch).forEach(function (v) { VIDX.push({ b: +bc[0], c: +bc[1], v: +v, t: ch[v], n: norm(ch[v]), cap: byCh[k] || null }); });
+    });
+    VIDX.sort(function (a, b) { return a.b - b.b || a.c - b.c || a.v - b.v; });
+    return VIDX;
+  }
+  function searchVersos(t) {
+    if (!t || t.length < 3) return [];
+    var X = verseIndex(); if (!X) { getVersos(); return []; }
+    var re = new RegExp("(^|[^a-zñ])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    var out = [];
+    for (var i = 0; i < X.length && out.length < 15; i++) {
+      var x = X[i]; if (!x.cap || !re.test(x.n)) continue;
+      var j = x.n.search(re); j = j < 0 ? 0 : j + (x.n[j] === t[0] ? 0 : 1);
+      var a = j > 40 ? x.t.lastIndexOf(" ", j - 35) + 1 : 0, s = (a ? "…" : "") + x.t.slice(a, j + t.length + 60) + (j + t.length + 60 < x.t.length ? "…" : "");
+      (function (x) {
+        out.push({ title: R.names[x.b] + " " + x.c + ":" + x.v, sub: s, go: function () { if (x.cap && window.XNav && window.XNav.abrirId) window.XNav.abrirId(x.cap.id, x.t.slice(0, 24)); } });
+      })(x);
+    }
+    return out;
+  }
+
+  /* ---------- Modo enseñanza: el desglose abierto, un punto por pantalla, letra grande ---------- */
+  var teach = null, tIdx = 0, tSlides = [];
+  function teachSlides() {
+    var lec = doc.getElementById("lectura-body"); if (!lec) return [];
+    var out = [], cur = null, sec = "";
+    [].slice.call(lec.children).forEach(function (el) {
+      var tag = el.tagName, cls = el.className || "";
+      if (tag === "H2" || /x-lead/.test(cls)) return;
+      if (tag === "H3") { sec = el.textContent.trim(); cur = { sec: sec, els: [] }; out.push(cur); return; }
+      var lead = tag === "P" && !/x-sub|x-verse/.test(cls) && /^\s*[A-Z]\.\s/.test(el.textContent);
+      if (!cur || (lead && cur.els.length)) { cur = { sec: sec, els: [] }; out.push(cur); }
+      cur.els.push(el);
+    });
+    return out.filter(function (s) { return s.els.length; });
+  }
+  function makeTeach() {
+    teach = doc.createElement("section");
+    teach.className = "x-teach"; teach.hidden = true;
+    teach.setAttribute("aria-label", "Modo enseñanza");
+    teach.innerHTML = '<div class="x-teach__bar"><p class="x-teach__kick"></p><p class="x-teach__n" aria-live="polite"></p><button type="button" class="btn x-close" data-teach="x">Salir ✕</button></div>' +
+      '<div class="x-teach__body"><p class="x-teach__sec"></p><div class="x-teach__slide"></div></div>' +
+      '<div class="x-teach__nav"><button type="button" class="btn" data-teach="-1" aria-label="Anterior">←</button><span class="x-teach__prog"><span></span></span><button type="button" class="btn" data-teach="1" aria-label="Siguiente">→</button></div>';
+    doc.body.appendChild(teach);
+    teach.addEventListener("click", function (e) {
+      if (e.target.closest(".x-vref, .x-gl")) return;
+      var b = e.target.closest("[data-teach]"); if (!b) return;
+      if (b.dataset.teach === "x") closeTeach(); else teachGo(tIdx + (+b.dataset.teach));
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (!teach || teach.hidden || (pop && !pop.hidden && e.key === "Escape")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.target.closest(".x-vref"))) { e.preventDefault(); teachGo(tIdx + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); teachGo(tIdx - 1); }
+      else if (e.key === "Escape") closeTeach();
+    });
+    var x0 = null, y0 = null;
+    teach.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    teach.addEventListener("touchend", function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) teachGo(tIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+  function teachGo(i) {
+    if (!tSlides.length) return;
+    tIdx = Math.max(0, Math.min(tSlides.length - 1, i));
+    var s = tSlides[tIdx], box = teach.querySelector(".x-teach__slide");
+    teach.querySelector(".x-teach__sec").textContent = s.sec;
+    box.innerHTML = "";
+    s.els.forEach(function (el) {
+      var c = el.cloneNode(true);
+      c.removeAttribute("data-node"); c.classList.remove("is-current", "x-hit");
+      c.querySelectorAll(".x-anchor, .x-inline-info").forEach(function (a) { a.remove(); });
+      c.querySelectorAll("[data-node]").forEach(function (a) { a.removeAttribute("data-node"); });
+      box.appendChild(c);
+    });
+    teach.querySelector(".x-teach__n").textContent = (tIdx + 1) + " / " + tSlides.length;
+    teach.querySelector(".x-teach__prog span").style.width = ((tIdx + 1) / tSlides.length * 100) + "%";
+    teach.querySelector('[data-teach="-1"]').disabled = tIdx === 0;
+    teach.querySelector('[data-teach="1"]').disabled = tIdx === tSlides.length - 1;
+    teach.querySelector(".x-teach__body").scrollTop = 0;
+    hidePop();
+  }
+  function openTeach() {
+    tSlides = teachSlides(); if (!tSlides.length) return;
+    if (!teach) makeTeach();
+    var k = doc.getElementById("lectura-kicker"), h2 = doc.querySelector("#lectura-body h2");
+    teach.querySelector(".x-teach__kick").textContent = (h2 ? h2.textContent : (k ? k.textContent : "Desglose")) + " · Enseñanza";
+    teach.querySelector(".x-teach__body").dataset.ctx = (doc.getElementById("lectura-body").dataset.ctx || "");
+    teach.hidden = false; doc.body.classList.add("x-teaching");
+    teachGo(0);
+    try { if (teach.requestFullscreen && !mob()) teach.requestFullscreen().catch(function () {}); } catch (e) { /* nada */ }
+  }
+  function closeTeach() {
+    if (!teach || teach.hidden) return;
+    teach.hidden = true; doc.body.classList.remove("x-teaching"); hidePop();
+    try { if (doc.fullscreenElement) doc.exitFullscreen(); } catch (e) { /* nada */ }
+  }
+  function teachButton() {
+    var opts = doc.querySelector("#lectura .x-lec-opts");
+    if (!opts || doc.getElementById("opt-ensenar")) return;
+    var b = doc.createElement("button");
+    b.type = "button"; b.className = "x-chip x-chip--teach"; b.id = "opt-ensenar"; b.title = "Un punto por pantalla, letra grande, para dar el estudio";
+    b.textContent = "Enseñar";
+    b.addEventListener("click", openTeach);
+    opts.appendChild(b);
+  }
+
   /* ---------- menú: pestaña Estudio ---------- */
   function menuEntries() {
     var pane = doc.querySelector('[data-pane="estudio"]'), list = avail();
@@ -532,6 +771,7 @@
       }
       return out.slice(0, 6);
     },
+    versos: searchVersos,
     open: function (k) { openStudy(k); }
   };
 
@@ -542,10 +782,12 @@
     makePop(); makeStudy(); bindPop();
     var lec = doc.getElementById("lectura-body"), dos = doc.getElementById("dossier-body"), set = doc.getElementById("set-gen");
     watch(lec, function (el) { markGloss(el); markRefs(el); });
+    teachButton();
     watch(dos, markRefs);
     watch(set, function (el) { if (!mob()) el.querySelectorAll(".x-ref").forEach(markRefs); });
     Promise.all(["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].map(load)).then(function (r) {
       ["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
+      if (caps().length) DATA.plan = { titulo: "Plan de lectura" };
       if (DATA.glosario) { try { buildGloss(DATA.glosario); if (lec) { markGloss(lec); } } catch (e) { GL = null; if (window.console) console.warn(e); } }
       menuEntries();
       var h = (location.hash || "").slice(1);
