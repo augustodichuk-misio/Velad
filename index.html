@@ -2,7 +2,7 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Velad: Mapa de los Últimos Tiempos</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
-    <meta name="description" content="Mapa de investigación bíblica de los últimos tiempos: Mateo 24, Daniel, Zacarías y Apocalipsis, con lugares, fotos e hilos que los conectan."/>
+    <meta name="description" content="¿Cómo estudiar las profecías de los últimos tiempos? Daniel, Isaías, los 150 capítulos de los últimos tiempos y Apocalipsis versículo por versículo, en un solo lugar."/>
     <meta property="og:title" content="Velad: Mapa de los Últimos Tiempos"/>
     <meta property="og:description" content="Mapa de investigación bíblica de los últimos tiempos: Mateo 24, Daniel, Zacarías y Apocalipsis."/>
     <meta property="og:image" content="https://augustodichuk-misio.github.io/Velad/og3.jpg"/>
@@ -16,65 +16,65 @@
 <script>if(location.hash.length>1)location.replace("mapa.html"+location.hash);</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"/>
 <style>
-:root{--bg:#0e1116;--deep:#0a0c10;--text:#ece8df;--muted:#9aa1ab;--gold:#c9a75a;--line:rgb(201 167 90 / .28);--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-html,body{min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#161b23 0%,var(--bg) 45%,var(--deep) 100%);color:var(--text);font-family:var(--sans)}
-body{display:flex;flex-direction:column;min-height:100vh}
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 24px 40px;position:relative}
-.thread{position:absolute;left:50%;top:0;width:1px;height:96px;background:linear-gradient(var(--line),var(--gold));transform:translateX(-50%)}
-.seal{width:132px;height:132px;filter:drop-shadow(0 6px 18px rgb(0 0 0 / .55));margin-bottom:28px}
-.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
-h1{font:600 clamp(44px,8vw,84px)/1 var(--serif);letter-spacing:-.01em}
-.sub{font:400 clamp(20px,2.6vw,26px)/1.3 var(--serif);color:var(--text);opacity:.85;margin-top:12px}
-.what{max-width:560px;font:400 16px/1.6 var(--sans);color:var(--muted);margin-top:26px}
-.verse{max-width:540px;margin:36px auto 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.verse p{font:italic 400 clamp(19px,2.2vw,23px)/1.45 var(--serif)}
-.verse cite{display:block;margin-top:10px;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-style:normal}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(860px,100%);margin-top:44px}
-.door{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:10px;background:rgb(255 255 255 / .02);color:var(--text);text-decoration:none;transition:border-color .3s,background .3s}
-.door:hover{border-color:var(--gold);background:rgb(201 167 90 / .06)}
-.door b{font:600 19px/1.2 var(--serif)}
-.door span{font:400 14px/1.5 var(--sans);color:var(--muted)}
-.door i{font-style:normal;margin-top:auto;padding-top:6px;color:var(--gold);font:500 13px/1 var(--sans)}
-.door--main{border-color:var(--gold);background:rgb(201 167 90 / .08)}
-footer{padding:22px 24px 28px;text-align:center;font:400 12px/1.5 var(--sans);color:var(--muted);opacity:.8}
-@media (max-width:759px){.hero{padding-top:56px}.seal{width:104px;height:104px}.doors{grid-template-columns:1fr}.door{padding:16px 18px}}
-
-.hero{background:var(--deep) url("img/inicio-fondo.jpg") center 58%/cover no-repeat;isolation:isolate;overflow:hidden;min-height:100vh}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
- radial-gradient(60% 45% at 50% 32%,rgb(10 12 16 / .62) 0%,rgb(10 12 16 / .25) 70%,transparent 100%),
- linear-gradient(180deg,rgb(10 12 16 / .55) 0%,rgb(10 12 16 / .1) 38%,rgb(10 12 16 / .15) 58%,rgb(10 12 16 / .92) 88%,var(--deep) 100%)}
-.hero::after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.glow{position:absolute;left:0;right:0;top:57%;height:2px;z-index:-1;background:linear-gradient(90deg,transparent,rgb(201 167 90 / .0) 10%,rgb(232 200 120 / .55) 50%,rgb(201 167 90 / 0) 90%,transparent);filter:blur(1px);animation:dawn 7s ease-in-out infinite alternate}
-@keyframes dawn{from{opacity:.35}to{opacity:.9}}
-h1{text-shadow:0 2px 30px rgb(0 0 0 / .6)}
-.sub,.what{text-shadow:0 1px 12px rgb(0 0 0 / .7)}
-.what{color:#d6d2c8}
-.verse{background:rgb(10 12 16 / .35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:22px 28px;border:1px solid var(--line);border-left:0;border-right:0}
-.doors{margin-top:clamp(56px,14vh,150px)}
-.door{background:rgb(14 17 22 / .62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgb(0 0 0 / .35)}
-.door--main{background:rgb(40 32 18 / .7)}
-.thread{height:110px;box-shadow:0 0 6px rgb(201 167 90 / .5)}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}}
-@media (max-width:759px){.hero{background-position:47% top;background-size:auto 1100px;background-color:var(--deep)}.hero::before{background:linear-gradient(180deg,rgb(10 12 16 / .6) 0%,rgb(10 12 16 / .35) 25%,rgb(10 12 16 / .12) 40%,rgb(10 12 16 / .2) 52%,rgb(10 12 16 / .9) 64%,var(--deep) 72%)}.glow{display:none}.doors{margin-top:48px}}
+:root{--deep:#0a0c10;--text:#ece8df;--muted:#a3a9b2;--gold:#c9a75a;--line:rgb(201 167 90 / .35);--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit;text-decoration:none}
+html,body{background:var(--deep);color:var(--text);font-family:var(--sans)}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:96px clamp(24px,7vw,100px) 40px}
+.bg{position:absolute;inset:0;z-index:-2;background:var(--deep) url("img/inicio-centinela.jpg?v=1") center 70%/cover no-repeat}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(10 12 16 / .82) 0%,rgb(10 12 16 / .4) 45%,transparent 70%),linear-gradient(180deg,transparent 55%,rgb(10 12 16 / .88))}
+.thread{position:absolute;left:calc(clamp(24px,7vw,100px) + 42px);top:0;width:1.5px;height:96px;background:var(--gold);box-shadow:0 0 8px rgb(201 167 90 / .6)}
+.col{width:min(620px,100%);display:flex;flex-direction:column;gap:20px}
+.seal{width:84px;height:84px;filter:drop-shadow(0 6px 18px rgb(0 0 0 / .6))}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 clamp(72px,9vw,120px)/.9 var(--serif);letter-spacing:-.01em;text-shadow:0 4px 40px rgb(0 0 0 / .6)}
+.lead{font:400 clamp(24px,2.4vw,32px)/1.22 var(--serif);color:#f1ece1;text-shadow:0 2px 20px rgb(0 0 0 / .7)}
+.what{font:400 17px/1.65 var(--sans);color:#d2cec5;text-shadow:0 1px 12px rgb(0 0 0 / .8);max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{padding:17px 26px;border-radius:10px;font:600 16px/1 var(--sans);border:1px solid var(--gold);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgb(10 12 16 / .35);transition:background .3s}
+.btn:hover{background:rgb(201 167 90 / .14)}
+.btn.main{background:var(--gold);color:#16120a}
+.btn.main:hover{background:#d8b86c}
+.foot{margin-top:auto;padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.study{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:640px}
+.study span{font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-right:6px}
+.study a{padding:8px 13px;border:1px solid rgb(255 255 255 / .14);border-radius:99px;font:500 13px/1 var(--sans);color:#d8d4cb;background:rgb(10 12 16 / .45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .3s}
+.study a:hover{border-color:var(--gold)}
+.verse{max-width:420px;text-align:right}
+.verse p{font:italic 400 19px/1.45 var(--serif);color:#e6e1d6;text-shadow:0 1px 12px rgb(0 0 0 / .8)}
+.verse cite{display:block;margin-top:8px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-style:normal}
+footer{padding:18px clamp(24px,7vw,100px) 24px;font:400 12px/1.5 var(--sans);color:var(--muted);opacity:.8}
+@media (max-width:759px){
+.hero{padding:0 22px 28px}
+.bg{bottom:auto;height:66vh;background-position:80% 60%}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(10 12 16 / .5) 0%,rgb(10 12 16 / .05) 30%,rgb(10 12 16 / .25) 60%,var(--deep) 100%)}
+.shade{display:none}
+.thread{left:50%;height:64px}
+.col{align-items:center;text-align:center;padding-top:64px;gap:16px}
+.seal{width:76px;height:76px}
+.lead{margin-top:calc(34vh - 230px)}
+.btns{flex-direction:column;width:100%}
+.btn{text-align:center}
+.foot{flex-direction:column;align-items:stretch;gap:28px;padding-top:36px}
+.study{justify-content:center}
+.study span{width:100%;text-align:center;margin:0 0 4px}
+.verse{text-align:center;max-width:none;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{text-align:center}
+}
 </style></head><body>
 <main class="hero">
-  <div class="thread" aria-hidden="true"></div>
-  <div class="glow" aria-hidden="true"></div>
-  <img class="seal" src="img/sello-512.png" alt="Sello de Velad: reloj de arena"/>
-  <p class="eyebrow">Mapa escatológico bíblico</p>
-  <h1>Velad</h1>
-  <p class="what">Todo lo que la Escritura anuncia sobre el fin, de Génesis a Apocalipsis, en un solo tablero. Profecías, lugares y personajes, capítulo por capítulo y unidos por los hilos que los conectan.</p>
-  <blockquote class="verse">
-    <p>“Velad, pues, porque no sabéis a qué hora ha de venir vuestro Señor.”</p>
-    <cite>Mateo 24:42 · RVR1960</cite>
-  </blockquote>
-  <nav class="doors" aria-label="Entradas">
-    <a class="door door--main" href="mapa.html"><b>Entrar al mapa</b><span>El tablero completo, con tarjetas, hilos y mapas dentro de mapas.</span><i>Abrir →</i></a>
-    <a class="door" href="mapa.html#secuencia"><b>Empezar a estudiar</b><span>La secuencia del fin, el glosario y los paralelos, paso a paso.</span><i>Estudiar →</i></a>
-    <a class="door" href="mapa.html#porque"><b>Por qué postribulación</b><span>Lo que dice el texto sobre cuándo vuelve Cristo y nos reúne.</span><i>Leer →</i></a>
-  </nav>
+  <div class="bg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><i class="thread" aria-hidden="true"></i>
+  <div class="col">
+    <img class="seal" src="img/sello-512.png" alt="Sello de Velad: reloj de arena"/>
+    <p class="eyebrow">Mapa escatológico bíblico</p>
+    <h1>Velad</h1>
+    <p class="lead">¿Cómo estudiar las profecías de los últimos tiempos?</p>
+    <p class="what">Este mapa es la respuesta: Daniel, Isaías, los 150 capítulos de los últimos tiempos y Apocalipsis versículo por versículo. Todo lo que dice la Palabra, en un solo lugar.</p>
+    <nav class="btns" aria-label="Entradas"><a class="btn main" href="mapa.html">Entrar al mapa</a><a class="btn" href="mapa.html#secuencia">Empezar a estudiar</a></nav>
+  </div>
+  <div class="foot">
+    <nav class="study" aria-label="Estudio"><span>Estudio</span><a href="mapa.html#secuencia">Secuencia</a><a href="mapa.html#glosario">Glosario</a><a href="mapa.html#paralelos">Paralelos</a><a href="mapa.html#posturas">Las tres posturas</a><a href="mapa.html#porque">Por qué postribulación</a><a href="mapa.html#trinidad">Un Dios en tres personas</a></nav>
+    <blockquote class="verse"><p>“Velad, pues, porque no sabéis a qué hora ha de venir vuestro Señor.”</p><cite>Mateo 24:42 · RVR1960</cite></blockquote>
+  </div>
 </main>
-<footer>Pintura de fondo: Jerusalén antes del amanecer. Texto bíblico: Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960.</footer>
+<footer>Pintura de fondo: un centinela vela frente a Jerusalén antes del amanecer. Texto bíblico: Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960.</footer>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></body></html>
