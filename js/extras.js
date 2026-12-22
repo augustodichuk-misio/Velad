@@ -4,9 +4,10 @@
 (function () {
   "use strict";
   var doc = document, R = window.VeladRefs;
-  var V = "12";
+  var V = "13";
   var DATA = {}, VERSOS = null, versosP = null, CH = {};
   var VIEWS = [
+    { k: "linea", t: "Línea de tiempo", d: "El fin de un vistazo: dolores, la semana setenta, la venida, el milenio", kw: "linea tiempo cronologia semana setenta 7 años milenio eternidad sellos trompetas copas" },
     { k: "secuencia", t: "Secuencia del fin", d: "La línea de los acontecimientos, paso a paso" },
     { k: "glosario", t: "Glosario", d: "Términos clave con sus textos" },
     { k: "paralelos", t: "Pasajes paralelos", d: "Mateo 24, Marcos 13 y Lucas 21, lado a lado" },
@@ -318,7 +319,7 @@
     closeMenu(); hidePop();
     curView = k;
     sTabs.innerHTML = avail().map(function (v) {
-      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Por qué postribulación", "Por qué").replace("Un Dios en tres personas", "Trinidad")) + "</button>";
+      return '<button class="x-chip" type="button" role="tab" data-sv="' + v.k + '" aria-pressed="' + (v.k === k ? "true" : "false") + '">' + esc(v.t.replace("Pasajes paralelos", "Paralelos").replace("Secuencia del fin", "Secuencia").replace("Línea de tiempo", "Línea").replace("Por qué postribulación", "Por qué").replace("Un Dios en tres personas", "Trinidad")) + "</button>";
     }).join("");
     sBody.innerHTML = RENDER[k](DATA[k]);
     sBody.dataset.view = k;
@@ -335,7 +336,7 @@
     if (study.hidden) return;
     study.hidden = true; curView = null; hidePop();
     doc.body.classList.remove("x-studying");
-    try { if (/^#(secuencia|glosario|paralelos|posturas|porque|trinidad)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
+    try { if (/^#(linea|secuencia|glosario|paralelos|posturas|porque|trinidad)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nada */ }
   }
   function onStudyClick(e) {
     var to = e.target.closest("[data-to]");
@@ -370,7 +371,31 @@
   function head(kick, d) {
     return '<header class="x-shead"><p class="x-skick">' + esc(kick) + "</p><h2>" + esc(d.titulo) + '</h2><p class="x-sintro">' + esc(d.intro || "") + "</p></header>";
   }
+  function tlMarks(f) {
+    var o = ""; for (var i = 1; i <= 7; i++) o += '<i class="x-ltl__m x-ltl__m--' + f + '">' + i + "</i>";
+    return o;
+  }
   var RENDER = {
+    linea: function (d) {
+      var w = d.semana, h = '<div class="x-ltl">' + head("Línea postribulacional · de un vistazo", d) + '<div class="x-ltl__grid">' +
+        '<div class="x-ltl__week"><p><b>' + esc(w.titulo) + "</b> · " + esc(w.sub) + ' · <span class="x-ltl__refs">' + esc(w.refs) + '</span></p><span class="x-ltl__brace" aria-hidden="true"></span></div>';
+      d.tramos.forEach(function (t) {
+        if (t.venida) {
+          h += '<div class="x-ltl__seg x-ltl__seg--venida"><p class="x-ltl__kick">' + esc(t.kick) + '</p><span class="x-ltl__bar" aria-hidden="true"></span><div class="x-ltl__txt"><h3>' + esc(t.titulo) + "</h3><p>" + esc(t.sub) + '</p><p class="x-ltl__refs">' + esc(t.refs) + "</p></div></div>";
+          return;
+        }
+        h += '<div class="x-ltl__seg x-ltl__seg--' + t.id + '"><p class="x-ltl__kick">' + esc(t.kick) + '</p><span class="x-ltl__bar" aria-hidden="true"></span><div class="x-ltl__txt"><h3>' + esc(t.titulo) + "</h3><p>" + esc(t.sub) + '</p><p class="x-ltl__refs">' + esc(t.refs) + "</p>" +
+          (t.series ? '<div class="x-ltl__series">' + d.series.map(function (s, i) {
+            return '<div class="x-ltl__row" style="--i:' + i + '"><span class="x-ltl__ms">' + tlMarks(s.forma) + '</span><p><b>' + esc(s.t) + '</b> <span class="x-ltl__refs">' + esc(s.refs) + "</span></p></div>";
+          }).join("") + "</div>" : "") + "</div></div>";
+      });
+      h += "</div>";
+      var vn = d.tramos.filter(function (t) { return t.venida; })[0];
+      h += '<div class="x-ltl__quotes">' + quoteHTML(w.verso) + (vn && vn.verso ? quoteHTML(vn.verso) : "") + "</div>";
+      h += '<p class="x-why__end">' + (DATA.secuencia ? '<button class="btn" type="button" data-study-open="secuencia">Ver la secuencia paso a paso →</button>' : "") +
+        (DATA.posturas ? ' <button class="btn" type="button" data-study-open="posturas">Las tres posturas →</button>' : "") + "</p></div>";
+      return h;
+    },
     secuencia: function (d) {
       return '<div class="x-sw">' + head("Línea postribulacional · " + d.pasos.length + " pasos", d) +
         '<div class="x-seq__nav"><button class="btn" type="button" data-seq="-1" aria-label="Pasos anteriores">←</button><button class="btn" type="button" data-seq="1" aria-label="Pasos siguientes">→</button></div></div>' +
@@ -519,8 +544,8 @@
     watch(lec, function (el) { markGloss(el); markRefs(el); });
     watch(dos, markRefs);
     watch(set, function (el) { if (!mob()) el.querySelectorAll(".x-ref").forEach(markRefs); });
-    Promise.all(["secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].map(load)).then(function (r) {
-      ["secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
+    Promise.all(["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].map(load)).then(function (r) {
+      ["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
       if (DATA.glosario) { try { buildGloss(DATA.glosario); if (lec) { markGloss(lec); } } catch (e) { GL = null; if (window.console) console.warn(e); } }
       menuEntries();
       var h = (location.hash || "").slice(1);
