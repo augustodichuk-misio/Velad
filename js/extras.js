@@ -654,14 +654,13 @@
   /* ---------- Modo Enseñar: el mapa en movimiento. Cada punto del desglose vuela a su tarjeta,
      la ilumina con sus hilos y deja una sola línea grande abajo; las fotos ocupan la pantalla ---------- */
   var teach = null, tIdx = 0, tScenes = [], tPlay = null, tShown = {};
-  function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
-  function frase(t, max) {
-    t = t.replace(/^\s*([A-Z]|\d+)\.\s+/, "");
-    if (t.length <= max) return t;
-    var cut = t.slice(0, max + 1), m = cut.match(/^[\s\S]*[^\s.]{3,}[.!?»”](?=\s+[«“"¿¡(A-ZÁÉÍÓÚÑ0-9])/);
-    if (m && m[0].length > max * 0.45) return m[0];
-    cut = t.slice(0, max).replace(/\s+\S*$/, "").replace(/[,;:\s]+$/, "");
-    return /[.!?»”)]$/.test(cut) ? cut : cut + "…";
+  function txt(el) { var c = el.cloneNode(true); c.querySelectorAll(".x-anchor, .x-inline, figure").forEach(function (a) { a.remove(); }); return (c.textContent || "").replace(/\s+/g, " ").trim(); }
+  /* la primera oración completa del punto, nunca cortada; si no hay corte de oración claro, el párrafo entero */
+  function frase(t) {
+    t = t.replace(/^\s*([A-Z]|\d+)\.\s+/, "").trim();
+    var re = /^[\s\S]*?(?:[A-Za-zÁÉÍÓÚÑáéíóúñü]{3,}|[0-9]+)[)”»"’]*[.!?][)”»"’]*(?=\s+[«“"¿¡(*\-–A-ZÁÉÍÓÚÑ])/, out = "", rest = t, m;
+    while (out.length < 40 && (m = rest.match(re))) { out += m[0]; rest = rest.slice(m[0].length); }
+    return out.length >= 40 ? out.trim() : t;
   }
   function teachScenes() {
     var lec = doc.getElementById("lectura-body"); if (!lec) return [];
@@ -689,8 +688,9 @@
       });
       s.node = node || null; s.carry = !node && last; if (node) last = node;
       s.letter = head ? (head.match(/^\s*([A-Z])\.\s/) || [])[1] || "" : "";
-      s.head = head ? frase(head, mob() ? 150 : 210) : (verse ? frase(verse, 180) : "");
-      s.verse = verse && head ? frase(verse, 190) : null;
+      s.head = head ? frase(head) : (verse ? frase(verse) : "");
+      s.list = /:\s*$/.test(s.head);
+      s.verse = verse && head ? verse : null;
       if (!img && node && window.XNav && window.XNav.nodo) { var nd = window.XNav.nodo(node); if (nd && nd.photo && nd.photo.src) img = { src: nd.photo.src, cap: nd.photo.alt || "" }; }
       s.img = img;
     });
@@ -781,6 +781,8 @@
       var name = s.node && window.XNav && window.XNav.titulo ? window.XNav.titulo(s.node) : "";
       q(".x-teach__tag span").textContent = [mob() ? "" : s.sec, s.letter ? "Punto " + s.letter : ""].filter(Boolean).join(" · ") + (name ? "  —  " + name : "");
       words(q(".x-teach__head"), s.head || "");
+      var hl = (s.head || "").length + (s.verse ? s.verse.length * 0.8 : 0);
+      q(".x-teach__head").className = "x-teach__head" + (hl > 330 ? " is-xlong" : hl > 190 ? " is-long" : "");
       var v = q(".x-teach__verse"); v.hidden = !s.verse; v.textContent = s.verse ? "«" + s.verse.replace(/^[«“"]|[»”"]$/g, "") + "»" : "";
       var pc = q(".x-teach__phcap"); pc.hidden = !s.img || !s.img.cap; pc.textContent = s.img ? s.img.cap : "";
       var full = q(".x-teach__full"); full.hidden = true; full.innerHTML = "";
@@ -793,6 +795,7 @@
         full.appendChild(c);
       });
       markRefs(full);
+      if (s.list) { full.hidden = false; cap.classList.add("is-full"); } else cap.classList.remove("is-full");
       cap.classList.remove("is-in"); void cap.offsetWidth; cap.classList.add("is-in");
     }
     /* foto a pantalla completa, con un acercamiento lento */

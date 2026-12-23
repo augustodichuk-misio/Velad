@@ -442,3 +442,9 @@ body.x-teaching #board.is-focus .x-item.is-spot { box-shadow: 0 0 0 2px var(--x-
 @media (prefers-reduced-motion: reduce) {
   .x-teach *, .x-teach *::after { animation: none !important; }
 }
+.x-teach__head.is-long { font-size: clamp(21px, 2.3vw, 34px); }
+.x-teach__head.is-xlong { font-size: clamp(19px, 1.85vw, 28px); line-height: 1.34; }
+@media (max-width: 759px) {
+  .x-teach__head.is-long { font-size: 19px; }
+  .x-teach__head.is-xlong { font-size: 17px; }
+}
