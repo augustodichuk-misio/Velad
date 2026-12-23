@@ -325,6 +325,7 @@
   .x-ltl__seg--venida::before { width: 14px; height: 14px; left: -27px; box-shadow: 0 0 10px rgb(201 167 90 / .7); }
   .x-ltl__row { padding-left: 0; }
   .x-ltl__quotes { grid-template-columns: 1fr; }
+}
 /* ---------- Plan de lectura ---------- */
 .x-plan { max-width: 760px; }
 .x-plan__pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
