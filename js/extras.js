@@ -651,82 +651,201 @@
     return out;
   }
 
-  /* ---------- Modo enseñanza: el desglose abierto, un punto por pantalla, letra grande ---------- */
-  var teach = null, tIdx = 0, tSlides = [];
-  function teachSlides() {
+  /* ---------- Modo Enseñar: el mapa en movimiento. Cada punto del desglose vuela a su tarjeta,
+     la ilumina con sus hilos y deja una sola línea grande abajo; las fotos ocupan la pantalla ---------- */
+  var teach = null, tIdx = 0, tScenes = [], tPlay = null, tShown = {};
+  function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+  function frase(t, max) {
+    t = t.replace(/^\s*([A-Z]|\d+)\.\s+/, "");
+    if (t.length <= max) return t;
+    var cut = t.slice(0, max + 1), m = cut.match(/^[\s\S]*[^\s.]{3,}[.!?»”](?=\s+[«“"¿¡(A-ZÁÉÍÓÚÑ0-9])/);
+    if (m && m[0].length > max * 0.45) return m[0];
+    cut = t.slice(0, max).replace(/\s+\S*$/, "").replace(/[,;:\s]+$/, "");
+    return /[.!?»”)]$/.test(cut) ? cut : cut + "…";
+  }
+  function teachScenes() {
     var lec = doc.getElementById("lectura-body"); if (!lec) return [];
-    var out = [], cur = null, sec = "";
+    var h2 = lec.querySelector("h2"), kick = doc.getElementById("lectura-kicker");
+    var title = h2 ? txt(h2) : (kick ? txt(kick) : "Desglose");
+    var out = [{ kind: "intro", title: title, sub: kick ? txt(kick) : "" }], cur = null, sec = "";
     [].slice.call(lec.children).forEach(function (el) {
       var tag = el.tagName, cls = el.className || "";
-      if (tag === "H2" || /x-lead/.test(cls)) return;
-      if (tag === "H3") { sec = el.textContent.trim(); cur = { sec: sec, els: [] }; out.push(cur); return; }
+      if (tag === "H2" || /x-lead|x-inline/.test(cls)) return;
+      if (tag === "H3") { sec = txt(el).replace(/^[IVXLC]+\.\s*/, ""); cur = null; out.push({ kind: "sec", title: sec, num: (txt(el).match(/^[IVXLC]+/) || [""])[0] }); return; }
       var lead = tag === "P" && !/x-sub|x-verse/.test(cls) && /^\s*[A-Z]\.\s/.test(el.textContent);
-      if (!cur || (lead && cur.els.length)) { cur = { sec: sec, els: [] }; out.push(cur); }
+      if (!cur || (lead && cur.els.length)) { cur = { kind: "pt", sec: sec, els: [] }; out.push(cur); }
       cur.els.push(el);
     });
-    return out.filter(function (s) { return s.els.length; });
+    var last = null;
+    out.forEach(function (s) {
+      if (s.kind !== "pt") return;
+      var node = null, img = null, verse = null, head = null;
+      s.els.forEach(function (el) {
+        if (!node) { var n = el.matches("[data-node]") ? el : el.querySelector("[data-node]"); if (n) node = n.dataset.node; }
+        if (!img) { var f = el.matches("figure") ? el : el.querySelector("figure"); if (f && f.querySelector("img")) img = { src: f.querySelector("img").getAttribute("src"), cap: f.querySelector("figcaption") ? txt(f.querySelector("figcaption")) : "" }; }
+        if (!verse && el.matches("p.x-verse")) verse = txt(el);
+        if (!head && el.tagName === "P" && !el.matches(".x-verse")) head = txt(el);
+        if (!head && el.tagName === "UL") head = txt(el.querySelector("li") || el);
+      });
+      s.node = node || null; s.carry = !node && last; if (node) last = node;
+      s.letter = head ? (head.match(/^\s*([A-Z])\.\s/) || [])[1] || "" : "";
+      s.head = head ? frase(head, mob() ? 150 : 210) : (verse ? frase(verse, 180) : "");
+      s.verse = verse && head ? frase(verse, 190) : null;
+      if (!img && node && window.XNav && window.XNav.nodo) { var nd = window.XNav.nodo(node); if (nd && nd.photo && nd.photo.src) img = { src: nd.photo.src, cap: nd.photo.alt || "" }; }
+      s.img = img;
+    });
+    /* una sección sin puntos no merece pantalla propia; dos fotos iguales tampoco */
+    var seen = {};
+    out = out.filter(function (s, i) { return s.kind !== "sec" || (out[i + 1] && out[i + 1].kind === "pt"); });
+    out.forEach(function (s) { if (s.img) { if (seen[s.img.src]) s.img = null; else seen[s.img.src] = 1; } });
+    out = out.filter(function (s) { return s.kind !== "pt" || s.head || s.img; });
+    out.push({ kind: "end", title: title });
+    return out;
   }
   function makeTeach() {
     teach = doc.createElement("section");
     teach.className = "x-teach"; teach.hidden = true;
-    teach.setAttribute("aria-label", "Modo enseñanza");
-    teach.innerHTML = '<div class="x-teach__bar"><p class="x-teach__kick"></p><p class="x-teach__n" aria-live="polite"></p><button type="button" class="btn x-close" data-teach="x">Salir ✕</button></div>' +
-      '<div class="x-teach__body"><p class="x-teach__sec"></p><div class="x-teach__slide"></div></div>' +
-      '<div class="x-teach__nav"><button type="button" class="btn" data-teach="-1" aria-label="Anterior">←</button><span class="x-teach__prog"><span></span></span><button type="button" class="btn" data-teach="1" aria-label="Siguiente">→</button></div>';
+    teach.setAttribute("aria-label", "Modo Enseñar");
+    teach.innerHTML =
+      '<div class="x-teach__ph" aria-hidden="true"><img alt=""/></div>' +
+      '<div class="x-teach__shade" aria-hidden="true"></div>' +
+      '<div class="x-teach__bar"><p class="x-teach__kick"></p><p class="x-teach__n" aria-live="polite"></p><button type="button" class="btn x-close" data-teach="x">Salir</button></div>' +
+      '<div class="x-teach__title"></div>' +
+      '<div class="x-teach__cap"><p class="x-teach__tag"><span></span></p><p class="x-teach__head"></p><p class="x-teach__verse"></p><p class="x-teach__phcap"></p>' +
+      '<div class="x-teach__full" hidden></div></div>' +
+      '<div class="x-teach__nav"><button type="button" class="btn" data-teach="-1" aria-label="Anterior">←</button>' +
+      '<button type="button" class="btn x-teach__play" data-teach="p" aria-label="Reproducir">▶</button>' +
+      '<button type="button" class="btn" data-teach="t" aria-label="Texto completo del punto" title="Texto completo (T)">Texto</button>' +
+      '<button type="button" class="btn" data-teach="1" aria-label="Siguiente">→</button></div>' +
+      '<div class="x-teach__prog"><span></span></div>';
     doc.body.appendChild(teach);
     teach.addEventListener("click", function (e) {
       if (e.target.closest(".x-vref, .x-gl")) return;
       var b = e.target.closest("[data-teach]"); if (!b) return;
-      if (b.dataset.teach === "x") closeTeach(); else teachGo(tIdx + (+b.dataset.teach));
+      var a = b.dataset.teach;
+      if (a === "x") closeTeach(); else if (a === "p") teachToggle(); else if (a === "t") teachFull(); else { teachStop(); teachGo(tIdx + (+a)); }
     });
     doc.addEventListener("keydown", function (e) {
       if (!teach || teach.hidden || (pop && !pop.hidden && e.key === "Escape")) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.target.closest(".x-vref"))) { e.preventDefault(); teachGo(tIdx + 1); }
-      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); teachGo(tIdx - 1); }
-      else if (e.key === "Escape") closeTeach();
+      var k = e.key;
+      if (k === "ArrowRight" || k === "PageDown" || k === "Enter" || (k === " " && !e.target.closest(".x-vref"))) { e.preventDefault(); teachStop(); teachGo(tIdx + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); teachStop(); teachGo(tIdx - 1); }
+      else if (k === "p" || k === "P") teachToggle();
+      else if (k === "t" || k === "T") teachFull();
+      else if (k === "f" || k === "F") { try { if (doc.fullscreenElement) doc.exitFullscreen(); else doc.documentElement.requestFullscreen(); } catch (er) { /* nada */ } }
+      else if (k === "Escape") closeTeach();
     });
     var x0 = null, y0 = null;
     teach.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     teach.addEventListener("touchend", function (e) {
       if (x0 == null) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) teachGo(tIdx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { teachStop(); teachGo(tIdx + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
+    window.addEventListener("resize", function () { if (teach && !teach.hidden) { teachMeasure(); teachCam(tScenes[tIdx]); } });
+  }
+  function words(el, t) {
+    el.innerHTML = "";
+    t.split(/\s+/).forEach(function (w, i) {
+      var sp = doc.createElement("span"); sp.textContent = w; sp.style.animationDelay = Math.min(i * 32, 1400) + "ms";
+      el.appendChild(sp); el.appendChild(doc.createTextNode(" "));
+    });
+  }
+  function teachMeasure() {
+    var cap = teach.querySelector(".x-teach__cap"), nav = teach.querySelector(".x-teach__nav");
+    var h = cap.hidden || teach.dataset.kind !== "pt" ? (mob() ? nav.offsetHeight + 10 : 0) : cap.offsetHeight + (mob() ? nav.offsetHeight : 0) + 18;
+    doc.body.style.setProperty("--x-teach-cap", h + "px");
+  }
+  function teachCam(s) {
+    if (!window.XNav || !window.XNav.teachSpot || !s) return;
+    if (s.kind === "pt") window.XNav.teachSpot(s.node || s.carry || null);
+    else window.XNav.teachSpot(null);
   }
   function teachGo(i) {
-    if (!tSlides.length) return;
-    tIdx = Math.max(0, Math.min(tSlides.length - 1, i));
-    var s = tSlides[tIdx], box = teach.querySelector(".x-teach__slide");
-    teach.querySelector(".x-teach__sec").textContent = s.sec;
-    box.innerHTML = "";
-    s.els.forEach(function (el) {
-      var c = el.cloneNode(true);
-      c.removeAttribute("data-node"); c.classList.remove("is-current", "x-hit");
-      c.querySelectorAll(".x-anchor, .x-inline-info").forEach(function (a) { a.remove(); });
-      c.querySelectorAll("[data-node]").forEach(function (a) { a.removeAttribute("data-node"); });
-      box.appendChild(c);
-    });
-    teach.querySelector(".x-teach__n").textContent = (tIdx + 1) + " / " + tSlides.length;
-    teach.querySelector(".x-teach__prog span").style.width = ((tIdx + 1) / tSlides.length * 100) + "%";
-    teach.querySelector('[data-teach="-1"]').disabled = tIdx === 0;
-    teach.querySelector('[data-teach="1"]').disabled = tIdx === tSlides.length - 1;
-    teach.querySelector(".x-teach__body").scrollTop = 0;
+    if (!tScenes.length) return;
+    tIdx = Math.max(0, Math.min(tScenes.length - 1, i));
+    var s = tScenes[tIdx], q = function (c) { return teach.querySelector(c); };
+    teach.dataset.kind = s.kind;
     hidePop();
+    /* título grande: portada, sección o final */
+    var T = q(".x-teach__title");
+    if (s.kind === "intro") T.innerHTML = '<p class="x-teach__over">Enseñanza</p><h2></h2><p class="x-teach__hint">' + (mob() ? "Deslizá para avanzar" : "→ para avanzar · P reproduce solo · F pantalla completa") + "</p>";
+    else if (s.kind === "sec") T.innerHTML = '<p class="x-teach__over">' + esc(s.num ? "Parte " + s.num : "Parte") + "</p><h2></h2>";
+    else if (s.kind === "end") T.innerHTML = '<p class="x-teach__over">Fin del capítulo</p><h2></h2><p class="x-teach__hint">← para volver · Esc para salir</p>';
+    else T.innerHTML = "";
+    if (T.querySelector("h2")) words(T.querySelector("h2"), s.title);
+    /* franja de texto del punto */
+    var cap = q(".x-teach__cap");
+    cap.hidden = s.kind !== "pt";
+    if (s.kind === "pt") {
+      var name = s.node && window.XNav && window.XNav.titulo ? window.XNav.titulo(s.node) : "";
+      q(".x-teach__tag span").textContent = [mob() ? "" : s.sec, s.letter ? "Punto " + s.letter : ""].filter(Boolean).join(" · ") + (name ? "  —  " + name : "");
+      words(q(".x-teach__head"), s.head || "");
+      var v = q(".x-teach__verse"); v.hidden = !s.verse; v.textContent = s.verse ? "«" + s.verse.replace(/^[«“"]|[»”"]$/g, "") + "»" : "";
+      var pc = q(".x-teach__phcap"); pc.hidden = !s.img || !s.img.cap; pc.textContent = s.img ? s.img.cap : "";
+      var full = q(".x-teach__full"); full.hidden = true; full.innerHTML = "";
+      s.els.forEach(function (el) {
+        if (el.matches("figure")) return;
+        var c = el.cloneNode(true);
+        c.removeAttribute("data-node"); c.classList.remove("is-current", "x-hit");
+        c.querySelectorAll(".x-anchor, .x-inline-info, figure").forEach(function (a) { a.remove(); });
+        c.querySelectorAll("[data-node]").forEach(function (a) { a.removeAttribute("data-node"); });
+        full.appendChild(c);
+      });
+      markRefs(full);
+      cap.classList.remove("is-in"); void cap.offsetWidth; cap.classList.add("is-in");
+    }
+    /* foto a pantalla completa, con un acercamiento lento */
+    var ph = q(".x-teach__ph"), img = ph.querySelector("img");
+    if (s.kind === "pt" && s.img) {
+      if (img.getAttribute("src") !== s.img.src) img.setAttribute("src", s.img.src);
+      ph.classList.remove("is-on"); void ph.offsetWidth; ph.classList.add("is-on");
+    } else ph.classList.remove("is-on");
+    teach.classList.toggle("has-ph", !!(s.kind === "pt" && s.img));
+    q(".x-teach__n").textContent = String(tIdx + 1).padStart(2, "0") + " / " + String(tScenes.length).padStart(2, "0");
+    q(".x-teach__prog span").style.width = ((tIdx + 1) / tScenes.length * 100) + "%";
+    q('[data-teach="-1"]').disabled = tIdx === 0;
+    q('[data-teach="1"]').disabled = tIdx === tScenes.length - 1;
+    q('[data-teach="t"]').hidden = s.kind !== "pt";
+    teachMeasure();
+    teachCam(s);
+    if (tPlay) teachSchedule();
   }
+  function teachFull() {
+    var f = teach.querySelector(".x-teach__full"), cap = teach.querySelector(".x-teach__cap");
+    if (cap.hidden) return;
+    f.hidden = !f.hidden; cap.classList.toggle("is-full", !f.hidden);
+    teach.querySelector('[data-teach="t"]').setAttribute("aria-pressed", f.hidden ? "false" : "true");
+    if (!f.hidden) teachStop();
+    teachMeasure(); teachCam(tScenes[tIdx]);
+  }
+  function teachSchedule() {
+    clearTimeout(tPlay);
+    var s = tScenes[tIdx], n = ((s.head || s.title || "") + " " + (s.verse || "")).split(/\s+/).length;
+    var ms = s.kind === "pt" ? Math.max(6000, Math.min(18000, 2600 + n * 330)) : 4200;
+    if (tIdx >= tScenes.length - 1) { teachStop(); return; }
+    tPlay = setTimeout(function () { teachGo(tIdx + 1); }, ms);
+    var b = teach.querySelector(".x-teach__prog span"); b.parentNode.style.setProperty("--x-tick", ms + "ms");
+  }
+  function teachToggle() { if (tPlay) teachStop(); else { tPlay = 1; teachSchedule(); paintPlay(); } }
+  function teachStop() { clearTimeout(tPlay); tPlay = null; if (teach) paintPlay(); }
+  function paintPlay() { var b = teach.querySelector(".x-teach__play"); b.textContent = tPlay ? "❚❚" : "▶"; b.setAttribute("aria-label", tPlay ? "Pausa" : "Reproducir"); teach.classList.toggle("is-playing", !!tPlay); }
   function openTeach() {
-    tSlides = teachSlides(); if (!tSlides.length) return;
+    tScenes = teachScenes(); if (tScenes.length < 3) return;
     if (!teach) makeTeach();
     var k = doc.getElementById("lectura-kicker"), h2 = doc.querySelector("#lectura-body h2");
-    teach.querySelector(".x-teach__kick").textContent = (h2 ? h2.textContent : (k ? k.textContent : "Desglose")) + " · Enseñanza";
-    teach.querySelector(".x-teach__body").dataset.ctx = (doc.getElementById("lectura-body").dataset.ctx || "");
+    teach.querySelector(".x-teach__kick").textContent = (h2 ? h2.textContent : (k ? k.textContent : "Desglose"));
+    teach.querySelector(".x-teach__cap").dataset.ctx = (doc.getElementById("lectura-body").dataset.ctx || "");
     teach.hidden = false; doc.body.classList.add("x-teaching");
-    teachGo(0);
-    try { if (teach.requestFullscreen && !mob()) teach.requestFullscreen().catch(function () {}); } catch (e) { /* nada */ }
+    try { if (!mob() && doc.documentElement.requestFullscreen) doc.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* nada */ }
+    setTimeout(function () { teachGo(0); }, 60);
   }
   function closeTeach() {
     if (!teach || teach.hidden) return;
-    teach.hidden = true; doc.body.classList.remove("x-teaching"); hidePop();
+    teachStop();
+    teach.hidden = true; doc.body.classList.remove("x-teaching"); doc.body.style.removeProperty("--x-teach-cap"); hidePop();
     try { if (doc.fullscreenElement) doc.exitFullscreen(); } catch (e) { /* nada */ }
+    setTimeout(function () { if (window.XNav && window.XNav.teachEnd) window.XNav.teachEnd(); }, 80);
   }
   function teachButton() {
     var opts = doc.querySelector("#lectura .x-lec-opts");

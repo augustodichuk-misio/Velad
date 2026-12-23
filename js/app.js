@@ -206,7 +206,8 @@ function veladMain(DATA) {
         function wide() { return window.innerWidth >= 1000; }
         function mob() { return window.innerWidth < 760; }
         function lecOpen() { return lectura.classList.contains("is-open"); }
-        function readL() { return wide() && lecOpen() ? lectura.offsetWidth + 24 : 0; }
+        function teaching() { return document.body.classList.contains("x-teaching"); }
+        function readL() { return wide() && lecOpen() && !teaching() ? lectura.offsetWidth + 24 : 0; }
         function setLectura(open, remember) {
           lectura.classList.toggle("is-open", open);
           lectura.setAttribute("aria-hidden", open ? "false" : "true");
@@ -680,6 +681,30 @@ function veladMain(DATA) {
           if (focusId) setTimeout(function () { focusItem(focusId); }, 60);
         }
         window.XNav = {
+          /* modo Enseñar: ilumina una tarjeta con sus hilos, o muestra el mapa entero (id nulo) */
+          teachSpot: function (id) {
+            if (focused) closeFocusQuiet();
+            spotId = null;
+            if (!id || !items[id]) {
+              board.classList.remove("is-focus"); drawLinks(null);
+              Object.keys(items).forEach(function (k) { items[k].classList.remove("is-linked", "is-spot"); });
+              var g = teachBox(), s = Math.min(1.1, (g.r - g.l) / BW, (g.b - g.t) / BH);
+              cam.s = s; cam.x = (g.l + g.r) / 2 - BW * s / 2; cam.y = (g.t + g.b) / 2 - BH * s / 2; apply(true);
+              return;
+            }
+            Object.keys(items).forEach(function (k) { items[k].classList.toggle("is-spot", k === id); });
+            board.classList.add("is-focus");
+            var linked = markLinks(id);
+            drawLinks(id);
+            centerOn(items[id], linked, true);
+          },
+          teachEnd: function () {
+            spotId = null; board.classList.remove("is-focus"); drawLinks(null);
+            Object.keys(items).forEach(function (k) { items[k].classList.remove("is-linked", "is-spot"); });
+            fitView(true);
+          },
+          nodo: function (id) { return nodeById(id); },
+          titulo: function (id) { return items[id] ? titleOf(id) : ""; },
           open: function (ids) { var r = resolve(ids, false); openPath(r.path); },
           set: function () { return MAP.set || MAP.route || null; },
           /* ids desde la raíz: abre el capítulo/mapa, o el mapa que contiene la tarjeta y la enfoca */
@@ -1011,7 +1036,7 @@ function veladMain(DATA) {
           clearTimeout(animTimer);
           if (anim && !reduce) {
             board.classList.add("x-anim");
-            animTimer = setTimeout(function () { board.classList.remove("x-anim"); }, 750);
+            animTimer = setTimeout(function () { board.classList.remove("x-anim"); }, teaching() ? 1900 : 750);
           } else board.classList.remove("x-anim");
           board.style.transform = "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.s + ")";
           if (view.scrollLeft || view.scrollTop) { view.scrollLeft = 0; view.scrollTop = 0; }
@@ -1054,8 +1079,16 @@ function veladMain(DATA) {
           cam.s = s; cam.x = px - bx * s; cam.y = py - by * s;
           clampPos(); apply(false);
         }
+        /* modo Enseñar: el mapa ocupa la pantalla y deja libre la franja del texto (--x-teach-cap) */
+        function teachBox() {
+          var vw = window.innerWidth, vh = window.innerHeight;
+          var cap = parseFloat(getComputedStyle(document.body).getPropertyValue("--x-teach-cap")) || 0;
+          var side = parseFloat(getComputedStyle(document.body).getPropertyValue("--x-teach-side")) || 0;
+          return { l: 20 + side, t: 64, r: vw - 20, b: vh - cap - 12 };
+        }
         function region(spot) {
           var vw = window.innerWidth, vh = window.innerHeight;
+          if (teaching()) return teachBox();
           var top = hud.offsetHeight + 20;
           if (spot) return wide() ? { l: readL(), t: top, r: vw, b: vh } : { l: 0, t: top, r: vw, b: vh - (lecOpen() ? lectura.offsetHeight : 0) };
           if (vw >= 760) return { l: readL(), t: top, r: vw - dossier.offsetWidth - 24, b: vh };
