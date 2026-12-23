@@ -154,7 +154,7 @@
         return res.json();
       }).then(function (j) {
         var text = j.content ? b64ToUtf8(j.content) : null;
-        return { sha: j.sha, text: text };
+        return { sha: j.sha, text: text, size: j.size || 0 };
       }, function (e) {
         if (e instanceof TypeError) throw new Error("No pude conectar con GitHub. Revisá la conexión.");
         throw e;
@@ -201,6 +201,11 @@
       if (baseSha && r.sha !== baseSha &&
         !confirm("data.json cambió en GitHub desde que empezaste a editar (quizás desde otro dispositivo). ¿Querés sobrescribirlo con tu versión?")) {
         throw new Error("Guardado cancelado. Tus cambios siguen acá, sin guardar.");
+      }
+      var out = serialize();
+      if (r.size > 100000 && out.length < r.size * 0.5 &&
+        !confirm("Ojo: tu versión tiene mucho menos contenido que la de GitHub (" + Math.round(out.length / 1024) + " KB contra " + Math.round(r.size / 1024) + " KB). Puede borrar el mapa. ¿Guardar igual?")) {
+        throw new Error("Guardado cancelado: la versión local parecía incompleta.");
       }
       return put(r.sha);
     }).then(function (res) {
