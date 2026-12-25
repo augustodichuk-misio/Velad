@@ -451,13 +451,24 @@ function veladMain(DATA) {
         function despSave() {
           try { var all = JSON.parse(sessionStorage.getItem(DESP_KEY)) || {}; all[MAP.id] = Object.keys(OPEN); sessionStorage.setItem(DESP_KEY, JSON.stringify(all)); } catch (e) { /* nada */ }
         }
+        /* número de estudio (1..150): la posición del capítulo en el índice (orden de Bickle, XNav.indice) */
+        var NUMS = null;
+        function numEstudio(id) {
+          if (!NUMS) {
+            var ix = window.XNav && window.XNav.indice; if (!ix) return "";
+            NUMS = {}; ix.forEach(function (c, i) { NUMS[c.id] = i + 1; });
+          }
+          return NUMS[id] || "";
+        }
         function fanCardHTML(w, kind) {
+          var num = numEstudio(Object.getPrototypeOf(w).id);
+          if (num) kind = "Estudio <em>· " + pad2(num) + "</em>"; else kind = esc(kind);
           var sum = w.summary || w.note || "";
           /* sin cantidades visibles ("Expediente con 27 nodos", "6 tarjetas") */
           if (/\d+\s+(nodos?|tarjetas?|capítulos?|cap\.)\b|\bcon \d+\b/i.test(sum)) sum = "";
           if (sum.length > 110) sum = sum.slice(0, 104).replace(/\s+\S*$/, "") + "…";
           return '<article class="x-item x-dchild" data-id="' + esc(w.id) + '" tabindex="0" role="button" aria-label="' + esc(w.title) + ': entrar" style="--c:var(--' + (w._c || "x-gold") + ')">' +
-            '<p class="x-cat">' + esc(kind) + "</p><h3>" + esc(w.title) + "</h3>" + (w.ref ? '<p class="x-ref">' + esc(w.ref) + "</p>" : "") +
+            '<p class="x-cat">' + kind + "</p><h3>" + esc(w.title) + "</h3>" + (w.ref ? '<p class="x-ref">' + esc(w.ref) + "</p>" : "") +
             (sum ? '<p class="x-note">' + esc(sum) + "</p>" : "") + '<p class="x-go-in">Entrar →</p></article>';
         }
         /* agrega o quita las tarjetas hijas según OPEN; ids de hijos: bloque~capítulo */
