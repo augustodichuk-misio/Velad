@@ -428,6 +428,8 @@ function veladMain(DATA) {
               : '<button type="button" class="x-crumb" data-depth="' + i + '">' + esc(t) + "</button>";
           });
           crumbs.innerHTML = h;
+          /* en el celu la ruta va en una sola línea: queda a la vista el final (dónde estás) */
+          crumbs.scrollLeft = crumbs.scrollWidth;
         }
         var UPOS_KEY = "velad-posiciones";
         function userPos() { try { return JSON.parse(localStorage.getItem(UPOS_KEY)) || {}; } catch (e) { return {}; } }

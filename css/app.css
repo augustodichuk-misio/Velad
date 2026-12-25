@@ -1268,3 +1268,26 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 .x-inc span { padding: 5px 10px; border: 1px solid var(--x-line); border-radius: 999px; font: 400 13px/1.2 var(--x-sans); color: var(--x-text); }
 .x-inc .x-inc-more { border-style: dashed; color: var(--x-muted); }
 .x-key--bare .x-open { justify-self: start; margin-top: 4px; }
+
+/* encabezado compacto en el celu (24/12): la ruta en una sola línea que se desliza, el rótulo en una línea, «Volver» al costado */
+@media (max-width: 759px) {
+  .x-hud { flex-wrap: nowrap; align-items: center; gap: 10px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px; }
+  .x-hud__id { flex: 1; min-width: 0; gap: 2px; }
+  .x-hud__row { gap: 8px; }
+  .x-crumbs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; min-width: 0; flex: 1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px); mask-image: linear-gradient(90deg, transparent 0, #000 18px); }
+  .x-crumbs::-webkit-scrollbar { display: none; }
+  .x-crumbs > * { flex: none; }
+  .x-crumb { min-height: 40px; }
+  .x-crumb--brand svg, .x-crumb--brand img { width: 26px; height: 26px; }
+  .x-crumbs [aria-current] { font-size: 17px; }
+  .x-hud__label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 52px; }
+  .x-hud__act { width: auto; flex: none; gap: 8px; }
+  .x-hud__act .btn { min-height: 38px; padding: 0 12px; font-size: 14px; }
+}
+@media (max-width: 759px) {
+  /* con «Abrir todo» además de «Volver», los botones bajan a su propia fila para no apretar la ruta */
+  .x-hud:has(#desp-all:not([hidden])) { flex-wrap: wrap; row-gap: 6px; }
+  .x-hud:has(#desp-all:not([hidden])) .x-hud__id { flex-basis: 100%; }
+  .x-hud:has(#desp-all:not([hidden])) .x-hud__act { width: 100%; justify-content: space-between; }
+}
