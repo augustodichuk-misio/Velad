@@ -213,6 +213,7 @@ function veladMain(DATA) {
           lectura.setAttribute("aria-hidden", open ? "false" : "true");
           leerBtn.setAttribute("aria-pressed", open ? "true" : "false");
           document.body.classList.toggle("x-reading", open && wide());
+          paintBack(); paintBar();
           if (remember) { try { localStorage.setItem(LEC_KEY, open ? "on" : "off"); } catch (e) { /* nada */ } }
         }
         function syncLectura(owner) {
@@ -229,7 +230,9 @@ function veladMain(DATA) {
             var t = items[a.dataset.node]; if (!t) return;
             var b = document.createElement("button");
             b.type = "button"; b.className = "x-anchor"; b.dataset.spot = a.dataset.node;
-            b.textContent = "↗ " + t.querySelector("h3").textContent;
+            /* en compu se lee «↗ Nombre»; en el celu es un botón claro «Ver nodo · Nombre» */
+            b.innerHTML = '<span class="x-anchor__i" aria-hidden="true">↗ </span><span class="x-anchor__k">Ver nodo</span><span class="x-anchor__t">' + esc(t.querySelector("h3").textContent) + "</span>";
+            b.setAttribute("aria-label", "Ver nodo: " + t.querySelector("h3").textContent);
             a.appendChild(b);
           });
           var pref = null; try { pref = localStorage.getItem(LEC_KEY); } catch (e) { /* nada */ }
@@ -733,7 +736,7 @@ function veladMain(DATA) {
           if (!mbar) return;
           var has = !!(stack.length && stack[stack.length - 1].body);
           mbVista.hidden = !has;
-          mbVista.querySelector("span").textContent = lecOpen() ? "Tablero" : "Texto";
+          mbVista.querySelector("span").textContent = lecOpen() ? "Tablero" : "Desglose";
           mbVista.setAttribute("aria-pressed", lecOpen() ? "false" : "true");
         }
         if (mbVista) mbVista.addEventListener("click", function () {
@@ -747,6 +750,28 @@ function veladMain(DATA) {
           } else { if (focused) closeFocus(); setLectura(true); }
           paintBar();
         });
+        /* celular: desde el tablero o un nodo, un botón fijo y claro vuelve al desglose, al tramo de ese nodo */
+        var backLec = document.createElement("button");
+        backLec.type = "button"; backLec.className = "x-backlec"; backLec.hidden = true;
+        backLec.innerHTML = '<span aria-hidden="true">←</span> Volver al desglose';
+        document.body.appendChild(backLec);
+        function paintBack() {
+          if (!backLec) return;
+          backLec.hidden = !(mob() && !leerBtn.hidden && !lecOpen());
+        }
+        function backToLec() {
+          var id = focused || spotId;
+          if (focused) closeFocusQuiet();
+          Object.keys(items).forEach(function (k) { items[k].classList.remove("is-spot"); });
+          board.classList.remove("is-focus"); drawLinks(null);
+          setLectura(true);
+          var a = id && lecBody.querySelector('[data-node="' + id + '"]');
+          if (a) lecBody.scrollTop += a.getBoundingClientRect().top - lecBody.getBoundingClientRect().top - 16;
+          paintBar();
+        }
+        backLec.addEventListener("click", backToLec);
+        window.addEventListener("resize", paintBack);
+        paintBack();
         if (mbar) {
           document.getElementById("mb-tema").addEventListener("click", function () { document.getElementById("tema").click(); });
         }
