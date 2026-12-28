@@ -199,7 +199,7 @@
   }
 
   /* ---------- popover / hoja inferior ---------- */
-  var pop, popBody, popKick, popFor = null, popPinned = false, hoverT = 0, hideT = 0, popToken = 0;
+  var downXY = [0, 0], pop, popBody, popKick, popFor = null, popPinned = false, hoverT = 0, hideT = 0, popToken = 0;
   function makePop() {
     pop = doc.createElement("div");
     pop.className = "x-pop"; pop.id = "x-pop"; pop.hidden = true;
@@ -260,7 +260,9 @@
       var g = e.target.closest(".x-gl");
       if (g) { e.preventDefault(); e.stopPropagation(); if (popFor === g && !pop.hidden) hidePop(); else showTerm(g); return; }
       var v = e.target.closest(".x-vref");
-      if (v && !v.closest("#set-gen")) {
+      /* en el tablero, con mouse la cita se ve al pasar el cursor y el clic abre la tarjeta; en táctil un toque abre la cita (si no fue un arrastre) */
+      if (v && v.closest("#set-gen") && (hoverable() || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10)) v = null;
+      if (v) {
         e.preventDefault(); e.stopPropagation();
         if (popFor === v && !pop.hidden && popPinned) hidePop(); else showRef(v, true);
         return;
@@ -273,6 +275,7 @@
       if (go) { hidePop(); openStudy("glosario", go.getAttribute("data-gl-open")); return; }
       if (!pop.hidden && !e.target.closest(".x-pop")) hidePop();
     }, true);
+    doc.addEventListener("pointerdown", function (e) { downXY = [e.clientX, e.clientY]; }, true);
     doc.addEventListener("keydown", function (e) {
       var t = e.target;
       if ((e.key === "Enter" || e.key === " ") && t.classList && (t.classList.contains("x-vref") || t.classList.contains("x-gl"))) {
@@ -906,7 +909,7 @@
     watch(lec, function (el) { markGloss(el); markRefs(el); });
     teachButton();
     watch(dos, markRefs);
-    watch(set, function (el) { if (!mob()) el.querySelectorAll(".x-ref").forEach(markRefs); });
+    watch(set, function (el) { el.querySelectorAll(".x-ref").forEach(markRefs); });
     Promise.all(["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].map(load)).then(function (r) {
       ["linea", "secuencia", "glosario", "paralelos", "posturas", "porque", "trinidad"].forEach(function (k, i) { if (r[i]) DATA[k] = r[i]; });
       if (caps().length) DATA.plan = { titulo: "Plan de lectura" };

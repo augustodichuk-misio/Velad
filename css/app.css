@@ -1291,3 +1291,30 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
   .x-hud:has(#desp-all:not([hidden])) .x-hud__id { flex-basis: 100%; }
   .x-hud:has(#desp-all:not([hidden])) .x-hud__act { width: 100%; justify-content: space-between; }
 }
+
+/* desglose ↔ nodos en el celu (28/12): en compu el ancla sigue siendo «↗ Nombre» */
+.x-anchor__k { display: none; }
+.x-backlec { display: none; }
+@media (max-width: 759px) {
+  /* cada tramo con nodo lleva un filete dorado a la izquierda: «acá hay un nodo» */
+  .x-read [data-node] { box-shadow: inset 2px 0 0 rgb(var(--x-gold-rgb) / 0.28); padding-left: 14px; }
+  .x-read [data-node].is-current { box-shadow: inset 3px 0 0 var(--x-gold); padding-left: 14px; }
+  .x-anchor { display: flex; width: fit-content; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; margin: 10px 0 4px; padding: 0 14px;
+    border: 1px solid var(--x-gold-soft); border-radius: 999px; background: rgb(var(--x-gold-rgb) / 0.08); color: var(--x-text);
+    font: 500 14px/1.2 var(--x-sans); letter-spacing: 0; -webkit-tap-highlight-color: transparent; }
+  .x-anchor:active { background: rgb(var(--x-gold-rgb) / 0.18); }
+  .x-anchor__i { display: none; }
+  .x-anchor__k { display: inline; flex: none; font: 600 11px/1 var(--x-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--x-gold); }
+  .x-anchor__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .x-anchor__k::after { content: "·"; margin-left: 8px; color: var(--x-muted); }
+  /* volver al desglose: fijo arriba del tablero, no lo tapa la ficha del nodo */
+  .x-backlec { display: inline-flex; align-items: center; gap: 8px; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%);
+    top: calc(var(--x-hud-h, 84px) + 10px); min-height: 44px; padding: 0 18px; border: 1px solid var(--x-gold); border-radius: 999px;
+    background: rgb(var(--x-bg-rgb) / 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--x-gold);
+    font: 600 14px/1 var(--x-sans); white-space: nowrap; box-shadow: 0 6px 20px rgb(0 0 0 / .35); -webkit-tap-highlight-color: transparent; }
+  .x-backlec[hidden] { display: none; }
+  .x-backlec:active { background: rgb(var(--x-gold-rgb) / 0.16); }
+  body.x-teaching .x-backlec { display: none !important; }
+  /* la cita de una tarjeta del tablero se abre con un toque: área táctil más grande */
+  .x-item .x-ref .x-vref { padding: 10px 4px; margin: -10px -4px; }
+}
