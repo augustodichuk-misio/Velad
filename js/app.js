@@ -1865,6 +1865,8 @@ function veladTanda() {
       });
     })
     .then(function (d) {
+      /* fuentes (29/12): pie neutro y comentarios del material original rotulados (js/fuentes.js); en modo edición no, así data.json se guarda tal cual */
+      if (window.veladFuentes && !/[?&]edit/.test(location.search)) d = window.veladFuentes(d);
       veladMain(d);
       veladRoute();
       document.dispatchEvent(new CustomEvent("velad-ready"));
