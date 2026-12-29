@@ -897,13 +897,36 @@
     open: function (k) { openStudy(k); }
   };
 
+  /* ---------- preguntas para meditar (meditar.json): salen del texto y van como bloque aparte, con ítems ---------- */
+  function meditar(el) {
+    var M = DATA.meditar, cap = el.dataset.cap, m = M && cap && M[cap];
+    if (!m || el.querySelector(".x-meditar")) return;
+    var ps = [].slice.call(el.querySelectorAll("p")), at = null;
+    for (var i = 0; i < ps.length; i++) if ((ps[i].textContent || "").indexOf(m.corte) >= 0) { at = ps[i]; break; }
+    if (!at) return;
+    var nxt = at.nextElementSibling;
+    var k = at.innerHTML.indexOf(m.corte);
+    var antes = k >= 0 ? at.innerHTML.slice(0, k).replace(/\s*_{3,}\s*$/, "").replace(/\s+$/, "") : "";
+    var keep = [].slice.call(at.querySelectorAll(".x-anchor, .x-inline"));
+    if (antes.replace(/<[^>]+>/g, "").trim()) { at.innerHTML = antes; keep.forEach(function (a) { at.appendChild(a); }); } else at.remove();
+    /* lo que sigue y es solo preguntas también sale (p. ej. Lucas 21) */
+    while (nxt && nxt.tagName === "P" && !nxt.classList.contains("fineprint") && /^\s*¿/.test(nxt.textContent)) { var n2 = nxt.nextElementSibling; nxt.remove(); nxt = n2; }
+    var s = doc.createElement("section");
+    s.className = "x-meditar"; s.setAttribute("aria-label", "Para meditar");
+    s.innerHTML = '<p class="x-meditar__k">Para meditar</p>' + (m.titulo ? '<p class="x-meditar__t">' + esc(m.titulo) + "</p>" : "") +
+      "<ol>" + m.items.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol>";
+    var fp = el.querySelector(":scope > p.fineprint");
+    if (fp) el.insertBefore(s, fp); else el.appendChild(s);
+  }
+
   /* ---------- arranque ---------- */
   var started = false;
   function start() {
     if (started) return; started = true;
     makePop(); makeStudy(); bindPop();
     var lec = doc.getElementById("lectura-body"), dos = doc.getElementById("dossier-body"), set = doc.getElementById("set-gen");
-    watch(lec, function (el) { markGloss(el); markRefs(el); });
+    watch(lec, function (el) { meditar(el); markGloss(el); markRefs(el); });
+    load("meditar").then(function (d) { if (d) { DATA.meditar = d; meditar(lec); } });
     teachButton();
     watch(dos, markRefs);
     watch(set, function (el) { if (!mob()) el.querySelectorAll(".x-ref").forEach(markRefs); });

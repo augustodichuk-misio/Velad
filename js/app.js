@@ -221,6 +221,7 @@ function veladMain(DATA) {
           if (!has) { setLectura(false); lecBody.innerHTML = ""; finStart(null); return; }
           lecKicker.textContent = owner.kicker || "Desglose";
           /* contexto para las referencias sin libro del desglose, p. ej. "(24: 5-14)" en Mateo 24 */
+          lecBody.dataset.cap = owner.id || "";
           lecBody.dataset.ctx = [owner.ref, owner.title].concat((owner.xref || []).map(function (x) { return x.label; }), [MAP && MAP.title]).filter(Boolean).join(" | ");
           lecBody.innerHTML = owner.body.replace(/<p class="x-lead">[\s\S]*?<\/p>\s*/, "");
           lecBody.scrollTop = 0;

@@ -1,0 +1,21 @@
+{
+  "_nota": "Preguntas para meditar al final de un desglose. Clave = id del capítulo. «corte» es el texto del desglose desde donde se quitan (y lo que sigue, si son solo preguntas); en su lugar se muestra un bloque aparte con los ítems.",
+  "c01": {
+    "corte": "Preguntas para meditar",
+    "titulo": "Con el Espíritu, mientras leemos Mateo 24",
+    "items": [
+      "¿Cómo podemos preparar HOY nuestro corazón como Iglesia para estos tiempos?",
+      "¿Qué cosas discierno que son necesarias de trabajar en lo personal en mi corazón según las dinámicas que sucederán?",
+      "¿A qué me desafía Jesús durante la lectura de este capítulo?"
+    ]
+  },
+  "c02": {
+    "corte": "Preguntas para meditar",
+    "titulo": "Con el Espíritu, mientras leemos Lucas 21",
+    "items": [
+      "¿Qué me enseña Jesús en este pasaje particular?",
+      "¿Qué ocurre en mi corazón hoy con el pueblo de Israel?",
+      "¿De qué formas prácticas podemos prepararnos hoy como iglesia para nuestro rol protagónico en estos tiempos?"
+    ]
+  }
+}
