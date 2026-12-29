@@ -1867,6 +1867,12 @@ function veladTanda() {
     .then(function (d) {
       /* fuentes (29/12): pie neutro y comentarios del material original rotulados (js/fuentes.js); en modo edición no, así data.json se guarda tal cual */
       if (window.veladFuentes && !/[?&]edit/.test(location.search)) d = window.veladFuentes(d);
+      /* otras voces (29/12): citas de otros maestros en capítulos clave (voces.json, js/voces.js) */
+      if (!window.veladVoces || /[?&]edit/.test(location.search)) return d;
+      return fetch("voces.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (V) { try { window.veladVoces(d.tree, V); } catch (e) { if (window.console) console.warn("voces.json", e); } return d; });
+    })
+    .then(function (d) {
       veladMain(d);
       veladRoute();
       document.dispatchEvent(new CustomEvent("velad-ready"));
