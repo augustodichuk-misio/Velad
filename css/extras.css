@@ -464,13 +464,17 @@ mark.x-res--turquesa, .x-resbar .x-swc--turquesa, .x-resitem.x-resitem--turquesa
 mark.x-res--celeste, .x-resbar .x-swc--celeste, .x-resitem.x-resitem--celeste { --hl: 160 186 220; }
 mark.x-res--malva { --hl-a: 0.36; } mark.x-res--turquesa { --hl-a: 0.36; } mark.x-res--celeste { --hl-a: 0.34; }
 .x-resbar .x-swc--oro { --hl: var(--x-gold-rgb); }
-.x-resbar .x-swc { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; background: rgb(var(--hl)); border: 2px solid transparent; }
+.x-resbar .x-swc { width: 22px; min-height: 22px; height: 22px; padding: 0; border-radius: 50%; background: rgb(var(--hl)); border: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15) inset; transition: transform 0.12s; }
+.x-resbar .x-swc:hover { transform: scale(1.12); }
+.x-resbar .x-swc { position: relative; }
+.x-resbar .x-swc::before { content: ""; position: absolute; inset: -9px -3px; }
 .x-resbar .x-swc.x-swc--malva, .x-resbar .x-swc.x-swc--turquesa, .x-resbar .x-swc.x-swc--celeste { background: rgb(var(--hl)); }
-.x-resbar .x-swc.is-on { border-color: var(--x-text); }
-.x-resbar .x-swc--quitar { background: none; border-color: var(--x-line); color: var(--x-text); font-size: 16px; }
-.x-resbar { position: fixed; z-index: 80; display: flex; gap: 4px; padding: 4px; border: 1px solid rgb(var(--x-gold-rgb) / 0.6); border-radius: 10px; background: var(--x-bg, #0f1420); box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+.x-resbar .x-swc.is-on { box-shadow: 0 0 0 2px rgb(var(--x-bg-rgb)), 0 0 0 3.5px rgb(var(--hl)); }
+.x-resbar .x-swc--quitar { background: none; box-shadow: none; color: var(--x-muted); font-size: 12px; line-height: 22px; }
+.x-resbar { position: fixed; z-index: 80; display: flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid rgb(var(--x-gold-rgb) / 0.28); border-radius: 999px; background: rgb(var(--x-bg-rgb) / 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); animation: x-resin 0.16s ease-out; }
+@keyframes x-resin { from { opacity: 0; transform: translateY(4px) scale(0.97); } to { opacity: 1; transform: none; } }
 .x-resbar[hidden] { display: none; }
-.x-resbar button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--x-text); font: 600 14px/1 var(--x-sans); cursor: pointer; }
+.x-resbar button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--x-text); font: 500 13px/1 var(--x-sans); cursor: pointer; }
 .x-login { display: grid; gap: 8px; margin: 10px 0; }
 .x-login[hidden] { display: none; }
 .x-login__btn { justify-content: center; min-height: 44px; }
@@ -486,12 +490,13 @@ mark.x-res--malva { --hl-a: 0.36; } mark.x-res--turquesa { --hl-a: 0.36; } mark.
 /* Notas */
 mark.x-res--nota { text-decoration: underline dotted rgb(var(--hl)); text-underline-offset: 4px; }
 mark.x-res--nota::after { content: "✎"; font-size: 0.7em; margin-left: 2px; color: rgb(var(--hl)); vertical-align: super; }
-.x-resbar__nota { border: 1px solid var(--x-line) !important; }
-.x-resbar.is-nota { width: min(360px, calc(100vw - 16px)); padding: 10px; }
+.x-resbar__nota { margin-left: 2px; border-left: 1px solid var(--x-line) !important; border-radius: 0 999px 999px 0 !important; color: var(--x-gold) !important; }
+.x-resbar.is-nota { width: min(360px, calc(100vw - 16px)); padding: 10px; border-radius: 12px; }
 .x-notaed { display: grid; gap: 8px; width: 100%; }
 .x-notaed p { margin: 0; font: italic 400 13px/1.4 var(--x-serif, var(--x-sans)); color: var(--x-muted); border-left: 2px solid var(--x-gold); padding-left: 8px; }
 .x-notaed textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--x-line); border-radius: 8px; background: rgb(var(--x-bg-rgb) / 0.6); color: var(--x-text); font: 400 16px/1.45 var(--x-sans); resize: vertical; }
 .x-notaed div { display: flex; justify-content: flex-end; gap: 6px; }
+.x-notaed button { min-height: 34px !important; padding: 0 14px !important; }
 .x-notaed .is-main { background: var(--x-gold); color: var(--x-on-gold, #111); }
 .x-resnota { display: block; margin-top: 6px; font: 400 13px/1.45 var(--x-sans); color: var(--x-muted); }
 .x-notaitem { display: grid; gap: 6px; font: 400 14px/1.5 var(--x-sans); }
