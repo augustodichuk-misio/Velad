@@ -207,9 +207,18 @@ function veladMain(DATA) {
         function mob() { return window.innerWidth < 760; }
         function lecOpen() { return lectura.classList.contains("is-open"); }
         function teaching() { return document.body.classList.contains("x-teaching"); }
-        function readL() { return wide() && lecOpen() && !teaching() ? lectura.offsetWidth + 24 : 0; }
+        function readL() { return wide() && lecOpen() && !teaching() && !lecFull() ? lectura.offsetWidth + 24 : 0; }
+        /* 01/01/2027: en la compu, la flecha del costado agranda el desglose a toda la pantalla; la info de cada tarjeta se abre dentro del texto, como en el celu */
+        var wideBtn = document.getElementById("lectura-wide");
+        function lecFull() { return document.body.classList.contains("x-lec-full"); }
+        function setFull(on) {
+          on = !!on && !mob();
+          document.body.classList.toggle("x-lec-full", on);
+          if (wideBtn) { wideBtn.setAttribute("aria-pressed", on ? "true" : "false"); wideBtn.setAttribute("aria-label", on ? "Volver al desglose con el mapa" : "Desglose a pantalla completa"); wideBtn.title = on ? "Volver al mapa" : "Desglose a pantalla completa"; }
+        }
         function setLectura(open, remember) {
           lectura.classList.toggle("is-open", open);
+          if (!open) setFull(false);
           lectura.setAttribute("aria-hidden", open ? "false" : "true");
           leerBtn.setAttribute("aria-pressed", open ? "true" : "false");
           document.body.classList.toggle("x-reading", open && wide());
@@ -279,7 +288,7 @@ function veladMain(DATA) {
           var cur = lecBody.querySelectorAll('[data-node="' + id + '"]');
           cur.forEach(function (a) { a.classList.add("is-current"); });
           var fol = optOn("seguir"), inf = optOn("info");
-          if (mob() && lecOpen()) { if (inf) inlineInfo(id, lecAnchor()); return; }
+          if ((mob() || lecFull()) && lecOpen()) { if (inf) inlineInfo(id, lecAnchor()); return; }
           if (inf && wide()) { focusItem(id, { spot: true, noCenter: !fol }); items[id].classList.add("is-spot"); return; }
           if (inf) inlineInfo(id, lecAnchor());
           if (!fol) return;
@@ -323,6 +332,7 @@ function veladMain(DATA) {
         }, { passive: true });
         lecBody.addEventListener("click", function (e) {
           var b = e.target.closest("[data-spot]");
+          if (b && lecFull()) { inlineInfo(b.dataset.spot, b.closest("[data-node]")); return; }
           if (b) { spotId = null; focusItem(b.dataset.spot); }
         });
         /* ---------- one data tree: maps inside maps, all drawn by the same renderer ---------- */
@@ -422,12 +432,9 @@ function veladMain(DATA) {
         }
         function renderCrumbs() {
           var h = '<button type="button" class="x-crumb x-crumb--brand" data-depth="0" aria-label="Velad: volver al mapa general" title="Volver al mapa general">' + BRAND + "</button>";
-          var trail = [TREE.title].concat(stack.map(function (n) { return n.title; }));
-          trail.forEach(function (t, i) {
-            h += '<span class="x-sep" aria-hidden="true">›</span>';
-            h += i === trail.length - 1 ? '<span aria-current="page">' + esc(t) + "</span>"
-              : '<button type="button" class="x-crumb" data-depth="' + i + '">' + esc(t) + "</button>";
-          });
+          /* 01/01/2027: arriba va solo la sección que está en pantalla (la ruta completa distraía); para volver, el logo y el botón de subir */
+          var cur = stack.length ? stack[stack.length - 1].title : TREE.title;
+          h += '<span class="x-sep" aria-hidden="true">›</span><span aria-current="page">' + esc(cur) + "</span>";
           crumbs.innerHTML = h;
           /* en el celu la ruta va en una sola línea: queda a la vista el final (dónde estás) */
           crumbs.scrollLeft = crumbs.scrollWidth;
@@ -1380,6 +1387,12 @@ function veladMain(DATA) {
           setLectura(open, true);
           if (wide()) { if (focused && items[focused]) centerOn(items[focused], linksOf(focused)); else fitView(true); }
         });
+        if (wideBtn) wideBtn.addEventListener("click", function () {
+          var on = !lecFull(); setFull(on);
+          if (on) { var a = lecAnchor(); if (a && optOn("info")) inlineInfo(a.dataset.node, a); }
+          else if (wide()) { if (focused && items[focused]) centerOn(items[focused], linksOf(focused)); else fitView(true); }
+        });
+        window.addEventListener("keydown", function (e) { if (e.key === "Escape" && lecFull()) { setFull(false); if (wide()) fitView(true); } });
         document.getElementById("lectura-close").addEventListener("click", function () {
           setLectura(false, true);
           if (wide()) { if (focused && items[focused]) centerOn(items[focused], linksOf(focused)); else fitView(true); }
