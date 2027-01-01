@@ -7,10 +7,12 @@
       KEY_SB = "sb_publishable_H8lWUqdZFDdtApgmeml2Lw_LbaWNItj",
       LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
       SYNC = ["velad-estudiados", "velad-plan"],
+      COLORES = [["oro", "Dorado"], ["malva", "Malva"], ["turquesa", "Verde azulado"], ["celeste", "Azul pastel"]],
       doc = document, sb = null, user = null, lista = [], cargando = false;
 
   function $(s, r) { return (r || doc).querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function chips(act) { return COLORES.map(function (c) { return '<button type="button" class="x-swc x-swc--' + c[0] + (c[0] === act ? ' is-on' : '') + '" data-acc="color" data-color="' + c[0] + '" aria-label="' + c[1] + '"></button>'; }).join(""); }
   function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 
   /* ---------- cliente ---------- */
@@ -80,7 +82,7 @@
   function traerResaltados() {
     if (!user || cargando) return;
     cargando = true;
-    sb.from("resaltados").select("id,cap,titulo,texto,antes,creado").order("creado", { ascending: false }).then(function (r) {
+    sb.from("resaltados").select("id,cap,titulo,texto,antes,color,creado").order("creado", { ascending: false }).then(function (r) {
       cargando = false;
       if (!r.error) { lista = r.data || []; pintarMarcas(); pintarPanel(); }
     });
@@ -93,14 +95,14 @@
     while ((n = w.nextNode())) { nodos.push({ n: n, i: txt.length }); txt += n.nodeValue; }
     return { txt: txt, nodos: nodos };
   }
-  function envolver(m, ini, fin, id) {
+  function envolver(m, ini, fin, id, color) {
     m.nodos.forEach(function (o) {
       var a = o.i, b = o.i + o.n.nodeValue.length;
       if (b <= ini || a >= fin) return;
       var s = Math.max(ini, a) - a, e = Math.min(fin, b) - a, t = o.n;
       if (!norm(t.nodeValue.slice(s, e))) return;
       var r = doc.createRange(); r.setStart(t, s); r.setEnd(t, e);
-      var mk = doc.createElement("mark"); mk.className = "x-res"; mk.dataset.res = id;
+      var mk = doc.createElement("mark"); mk.className = "x-res x-res--" + (color || "oro"); mk.dataset.res = id;
       try { r.surroundContents(mk); } catch (x) { /* nada */ }
     });
   }
@@ -115,7 +117,7 @@
     var cap = el.dataset.cap; if (!cap || !lista.length) return;
     lista.filter(function (h) { return h.cap === cap; }).forEach(function (h) {
       var m = mapa(el), i = buscar(m.txt, h.texto, h.antes);
-      if (i >= 0) envolver(m, i, i + h.texto.length, h.id);
+      if (i >= 0) envolver(m, i, i + h.texto.length, h.id, h.color);
     });
   }
 
@@ -123,7 +125,7 @@
   var barra = doc.createElement("div"); barra.className = "x-resbar"; barra.hidden = true; barra.setAttribute("role", "toolbar");
   doc.body.appendChild(barra);
   var selGuardada = null;
-  function ocultar() { barra.hidden = true; selGuardada = null; }
+  function ocultar() { barra.hidden = true; selGuardada = null; delete barra.dataset.id; }
   function mostrar(rect, html) {
     barra.innerHTML = html; barra.hidden = false;
     var w = barra.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)),
@@ -134,7 +136,7 @@
   }
   function revisarSel() {
     var el = lec(), s = window.getSelection();
-    if (!el || !s || s.isCollapsed || !s.rangeCount) { if (!barra.contains(doc.activeElement)) ocultar(); return; }
+    if (!el || !s || s.isCollapsed || !s.rangeCount) { if (selGuardada && !barra.contains(doc.activeElement)) ocultar(); return; }
     var r = s.getRangeAt(0);
     if (!el.contains(r.commonAncestorContainer)) return;
     var t = r.toString(); if (norm(t).length < 3) return;
@@ -146,7 +148,8 @@
     while (ini < fin && /\s/.test(m.txt[ini])) ini++;
     while (fin > ini && /\s/.test(m.txt[fin - 1])) fin--;
     selGuardada = { cap: el.dataset.cap, ini: ini, texto: m.txt.slice(ini, fin), antes: m.txt.slice(Math.max(0, ini - 40), ini) };
-    mostrar(r.getBoundingClientRect(), '<button type="button" data-acc="res">Resaltar</button>');
+    delete barra.dataset.id;
+    mostrar(r.getBoundingClientRect(), chips(null));
   }
   var tSel = 0;
   doc.addEventListener("selectionchange", function () { clearTimeout(tSel); tSel = setTimeout(revisarSel, 250); });
@@ -156,17 +159,19 @@
       var s = window.getSelection(); if (s && !s.isCollapsed) return;
       e.preventDefault(); e.stopPropagation();
       barra.dataset.id = mk.dataset.res;
-      mostrar(mk.getBoundingClientRect(), '<button type="button" data-acc="quitar">Quitar resaltado</button><button type="button" data-acc="mis">Mis resaltados</button>');
+      var hh = lista.filter(function (x) { return x.id === mk.dataset.res; })[0];
+      mostrar(mk.getBoundingClientRect(), chips(hh && hh.color || "oro") + '<button type="button" class="x-swc x-swc--quitar" data-acc="quitar" aria-label="Quitar resaltado">✕</button><button type="button" data-acc="mis">Mis resaltados</button>');
       return;
     }
-    if (!barra.contains(e.target)) { if (!selGuardada) ocultar(); }
+    if (!barra.contains(e.target) && !barra.hidden && !selGuardada) ocultar();
   }, true);
   barra.addEventListener("mousedown", function (e) { e.preventDefault(); });
   barra.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var acc = b.dataset.acc;
-    if (acc === "res") {
-      var h = selGuardada; ocultar(); if (!h) return;
+    if (acc === "color" && !selGuardada && barra.dataset.id) { recolorear(barra.dataset.id, b.dataset.color); ocultar(); return; }
+    if (acc === "color") {
+      var h = selGuardada; ocultar(); if (!h) return; h.color = b.dataset.color;
       if (!user) { abrirPanel("Entrá con tu mail para guardar tus resaltados."); pendRes = h; return; }
       guardar(h);
     } else if (acc === "quitar") { quitar(barra.dataset.id); ocultar(); }
@@ -179,12 +184,16 @@
     var k = $("#lectura-kicker"); return k ? k.textContent : "";
   }
   function guardar(h) {
-    var fila = { user_id: user.id, cap: h.cap, titulo: tituloCap(h.cap), texto: h.texto.slice(0, 2000), antes: h.antes };
+    var fila = { user_id: user.id, cap: h.cap, titulo: tituloCap(h.cap), texto: h.texto.slice(0, 2000), antes: h.antes, color: h.color || "oro" };
     try { window.getSelection().removeAllRanges(); } catch (e) { /* nada */ }
-    sb.from("resaltados").insert(fila).select("id,cap,titulo,texto,antes,creado").then(function (r) {
+    sb.from("resaltados").insert(fila).select("id,cap,titulo,texto,antes,color,creado").then(function (r) {
       if (r.error) { if (window.console) console.warn("resaltado", r.error); aviso("No se pudo guardar. Probá de nuevo."); return; }
       lista.unshift(r.data[0]); pintarMarcas(); pintarPanel();
     });
+  }
+  function recolorear(id, color) {
+    lista.forEach(function (h) { if (h.id === id) h.color = color; }); pintarMarcas(); pintarPanel();
+    if (sb && user) sb.from("resaltados").update({ color: color }).eq("id", id).then(function () {});
   }
   function quitar(id) {
     lista = lista.filter(function (h) { return h.id !== id; }); pintarMarcas(); pintarPanel();
@@ -231,11 +240,11 @@
     lista.forEach(function (h) { if (!grupos[h.cap]) { grupos[h.cap] = []; orden.push(h.cap); } grupos[h.cap].push(h); });
     pane.innerHTML =
       '<div class="x-cuenta"><span>' + esc(user.email) + '</span><button class="x-chip" type="button" id="res-salir">Salir</button></div>' +
-      (lista.length ? "" : '<p class="x-menu__hint">Todavía no resaltaste nada. En cualquier desglose, seleccioná un texto y tocá «Resaltar».</p>') +
+      (lista.length ? "" : '<p class="x-menu__hint">Todavía no resaltaste nada. En cualquier desglose, seleccioná un texto y elegí un color.</p>') +
       orden.map(function (cap) {
         var g = grupos[cap];
         return '<section class="x-resgrp"><button class="x-resgrp__t" type="button" data-abrir="' + esc(cap) + '">' + esc(g[0].titulo || tituloCap(cap)) + '</button><ul>' +
-          g.map(function (h) { return '<li><button type="button" class="x-resitem" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '">' + esc(h.texto) + '</button><button type="button" class="x-resdel" data-del="' + esc(h.id) + '" aria-label="Quitar resaltado">✕</button></li>'; }).join("") +
+          g.map(function (h) { return '<li><button type="button" class="x-resitem x-resitem--' + esc(h.color || "oro") + '" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '">' + esc(h.texto) + '</button><button type="button" class="x-resdel" data-del="' + esc(h.id) + '" aria-label="Quitar resaltado">✕</button></li>'; }).join("") +
           "</ul></section>";
       }).join("") + '<p class="x-menu__hint" id="res-msg" role="status" aria-live="polite"></p>';
   }
