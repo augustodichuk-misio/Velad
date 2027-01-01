@@ -115,7 +115,7 @@
     var el = lec(); if (!el) return;
     el.querySelectorAll("mark.x-res").forEach(function (mk) { var p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); p.normalize(); });
     var cap = el.dataset.cap;
-    if (cap && !el.querySelector(".x-sugcap")) { var d = doc.createElement("div"); d.className = "x-sugcap"; d.innerHTML = '<button type="button" data-sug="error">¿Viste un error en este desglose? Avisanos</button>'; el.appendChild(d); }
+    if (cap && !el.querySelector(".x-sugcap")) { var d = doc.createElement("div"); d.className = "x-sugcap"; d.innerHTML = '<button type="button" data-sug="error">¿Viste un error en este desglose? Enviar sugerencia</button>'; el.appendChild(d); }
     if (!cap || !lista.length) return;
     lista.filter(function (h) { return h.cap === cap; }).forEach(function (h) {
       var m = mapa(el), i = buscar(m.txt, h.texto, h.antes);
