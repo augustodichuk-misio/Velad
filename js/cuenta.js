@@ -91,7 +91,7 @@
 
   // Texto plano del desglose con el mapa de nodos de texto, para ubicar y envolver un fragmento.
   function mapa(el) {
-    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest(".x-resbar,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n, txt = "", nodos = [];
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest(".x-resbar,.x-sugcap,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n, txt = "", nodos = [];
     while ((n = w.nextNode())) { nodos.push({ n: n, i: txt.length }); txt += n.nodeValue; }
     return { txt: txt, nodos: nodos };
   }
@@ -114,7 +114,9 @@
   function pintarMarcas() {
     var el = lec(); if (!el) return;
     el.querySelectorAll("mark.x-res").forEach(function (mk) { var p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); p.normalize(); });
-    var cap = el.dataset.cap; if (!cap || !lista.length) return;
+    var cap = el.dataset.cap;
+    if (cap && !el.querySelector(".x-sugcap")) { var d = doc.createElement("div"); d.className = "x-sugcap"; d.innerHTML = '<button type="button" data-sug="error">¿Viste un error en este desglose? Avisanos</button>'; el.appendChild(d); }
+    if (!cap || !lista.length) return;
     lista.filter(function (h) { return h.cap === cap; }).forEach(function (h) {
       var m = mapa(el), i = buscar(m.txt, h.texto, h.antes);
       if (i >= 0) envolver(m, i, i + h.texto.length, h.id, h.color + (h.nota ? " x-res--nota" : ""));
@@ -277,7 +279,7 @@
       f1.addEventListener("submit", function (e) {
         e.preventDefault(); mail = norm(f1.mail.value).toLowerCase(); aviso("Enviando…");
         lib().then(function (c) { return c.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }); })
-          .then(function (r) { if (r.error) throw r.error; f2.hidden = false; f2.code.focus(); aviso("Te mandamos un mail a " + mail + ": tocá el enlace o escribí el código. Revisá también spam."); })
+          .then(function (r) { if (r.error) throw r.error; f2.hidden = false; f2.code.focus(); aviso("Te mandamos un código de 6 números a " + mail + ". Si no llega en un minuto, revisá spam."); })
           .catch(function (er) { aviso(/rate|seconds/i.test(er && er.message) ? "Esperá un minuto antes de pedir otro código." : "No se pudo enviar el código. Revisá el mail y probá de nuevo."); });
       });
       f2.addEventListener("submit", function (e) {
@@ -344,5 +346,66 @@
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", vigilar); else vigilar();
 
-  window.VeladCuenta = { abrir: abrirPanel, usuario: function () { return user; } };
+  /* ---------- Comentarios y sugerencias ---------- */
+  var TIPOS = [
+    ["error", "Error en un desglose", "Ej.: en el punto 3 dice Mt 24:21 pero la cita que corresponde es Mt 24:29."],
+    ["sugerencia", "Sugerencia de cambio", "Ej.: sumaría una conexión entre Daniel 7 y Apocalipsis 13."],
+    ["uso", "Uso de la plataforma", "Ej.: en el celu, el botón de resaltar tapa el texto."],
+    ["otro", "Otra observación", "Contanos lo que quieras."]
+  ];
+  var dlg = null;
+  function capActual() { var el = lec(); var cap = el && el.dataset.cap; return cap ? { cap: cap, titulo: tituloCap(cap) } : null; }
+  function abrirSug(tipo) {
+    if (!dlg) {
+      dlg = doc.createElement("dialog"); dlg.className = "x-sug"; doc.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    var c = capActual(), t = tipo || "sugerencia";
+    dlg.innerHTML =
+      '<form method="dialog" class="x-sug__f">' +
+      '<div class="x-sug__top"><p class="x-sug__k">Comentarios y sugerencias</p><button type="button" class="x-sug__x" data-cerrar aria-label="Cerrar">✕</button></div>' +
+      '<h2>Ayudanos a que Velad sea más fiel y más claro</h2>' +
+      '<p class="x-sug__p">Leemos cada mensaje. Nos sirve especialmente:</p>' +
+      '<ul class="x-sug__l"><li><b>Errores en los desgloses:</b> una cita que no corresponde, un versículo mal transcripto, una idea confusa o una falta de ortografía.</li>' +
+      '<li><b>Sugerencias de cambios:</b> un capítulo, un tema o una conexión entre pasajes que te gustaría ver, o algo que explicarías distinto.</li>' +
+      '<li><b>Observaciones del uso:</b> algo que no funciona, que cuesta encontrar o que se ve mal en tu celu o tu compu.</li></ul>' +
+      '<fieldset class="x-sug__tipos"><legend>¿Sobre qué es?</legend>' + TIPOS.map(function (x) { return '<label><input type="radio" name="tipo" value="' + x[0] + '"' + (x[0] === t ? " checked" : "") + '/><span>' + x[1] + '</span></label>'; }).join("") + '</fieldset>' +
+      (c ? '<label class="x-sug__cap"><input type="checkbox" name="encap" checked/> Es sobre <b>' + esc(c.titulo) + '</b></label>' : "") +
+      '<textarea name="msg" required minlength="5" maxlength="4000" rows="5"></textarea>' +
+      '<input class="x-search" type="email" name="mail" placeholder="Tu mail (opcional, si querés que te respondamos)" autocomplete="email" value="' + esc(user && user.email || "") + '"/>' +
+      '<p class="x-sug__fine">Si encontrás un error, citá el capítulo y el punto para que lo ubiquemos rápido. Tu mail solo se usa para responderte.</p>' +
+      '<div class="x-sug__acc"><span class="x-sug__msg" role="status" aria-live="polite"></span><button type="submit" class="x-sug__send">Enviar</button></div></form>';
+    var f = dlg.querySelector("form"), ta = f.msg;
+    function ph() { var v = (f.querySelector("input[name=tipo]:checked") || {}).value; TIPOS.forEach(function (x) { if (x[0] === v) ta.placeholder = x[2]; }); }
+    ph(); f.addEventListener("change", ph);
+    f.querySelector("[data-cerrar]").addEventListener("click", function () { dlg.close(); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = dlg.querySelector(".x-sug__msg"), btn = f.querySelector(".x-sug__send");
+      var ult = 0; try { ult = +localStorage.getItem("velad-sug-t") || 0; } catch (x) { /* nada */ }
+      if (Date.now() - ult < 30000) { msg.textContent = "Esperá unos segundos antes de mandar otro."; return; }
+      var texto = ta.value.trim(); if (texto.length < 5) { msg.textContent = "Escribí un poco más."; return; }
+      var fila = { tipo: (f.querySelector("input[name=tipo]:checked") || {}).value || "otro", mensaje: texto.slice(0, 4000),
+        contacto: f.mail.value.trim().slice(0, 200) || null, pagina: (location.pathname + location.search).slice(0, 300), dispositivo: navigator.userAgent.slice(0, 300) };
+      if (c && f.encap && f.encap.checked) { fila.cap = c.cap; fila.capitulo = c.titulo.slice(0, 200); }
+      btn.disabled = true; msg.textContent = "Enviando…";
+      lib().then(function (cl) { return cl.from("sugerencias").insert(fila); }).then(function (r) {
+        if (r.error) throw r.error;
+        try { localStorage.setItem("velad-sug-t", String(Date.now())); } catch (x) { /* nada */ }
+        f.innerHTML = '<div class="x-sug__top"><p class="x-sug__k">Comentarios y sugerencias</p><button type="button" class="x-sug__x" aria-label="Cerrar">✕</button></div><h2>¡Gracias!</h2><p class="x-sug__p">Lo recibimos. Cada aporte nos ayuda a que el mapa sea más fiel a la Escritura y más fácil de usar.</p><div class="x-sug__acc"><span></span><button type="button" class="x-sug__send">Cerrar</button></div>';
+        f.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+      }).catch(function () { btn.disabled = false; msg.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo."; });
+    });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { ta.focus(); }, 50);
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sug], #vl-sug");
+    if (!b) return;
+    e.preventDefault();
+    var mb = $("#menu-close"); if (b.id === "vl-sug" && mb) mb.click();
+    abrirSug(b.dataset.sug);
+  });
+
+  window.VeladCuenta = { sugerir: abrirSug, abrir: abrirPanel, usuario: function () { return user; } };
 })();

@@ -501,3 +501,32 @@ mark.x-res--nota::after { content: "✎"; font-size: 0.7em; margin-left: 2px; co
 .x-resnota { display: block; margin-top: 6px; font: 400 13px/1.45 var(--x-sans); color: var(--x-muted); }
 .x-notaitem { display: grid; gap: 6px; font: 400 14px/1.5 var(--x-sans); }
 .x-notaitem__q { font: italic 400 13px/1.45 var(--x-serif, var(--x-sans)); color: var(--x-muted); }
+
+/* Comentarios y sugerencias */
+.x-sugcap { margin: 28px 0 8px; padding-top: 14px; border-top: 1px solid var(--x-line); }
+.x-sugcap button { border: 0; background: none; padding: 6px 0; color: var(--x-muted); font: 400 13px/1.4 var(--x-sans); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.x-sugcap button:hover { color: var(--x-gold); }
+dialog.x-sug { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid rgb(var(--x-gold-rgb) / 0.35); border-radius: 14px; background: var(--x-bg, #0e1116); color: var(--x-text); box-shadow: 0 20px 60px rgb(0 0 0 / 0.5); }
+dialog.x-sug::backdrop { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(3px); }
+.x-sug__f { display: grid; gap: 12px; padding: 20px 22px 22px; overflow: auto; }
+.x-sug__top { display: flex; justify-content: space-between; align-items: center; }
+.x-sug__k { margin: 0; font: 600 11px/1 var(--x-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); }
+.x-sug__x { border: 0; background: none; color: var(--x-muted); font-size: 16px; cursor: pointer; min-width: 36px; min-height: 36px; }
+.x-sug h2 { margin: 0; font: 400 22px/1.25 var(--x-serif, serif); }
+.x-sug__p { margin: 0; font: 400 14px/1.5 var(--x-sans); color: var(--x-muted); }
+.x-sug__l { margin: 0; padding-left: 18px; display: grid; gap: 6px; font: 400 13.5px/1.5 var(--x-sans); color: var(--x-text); }
+.x-sug__l b { color: var(--x-gold); font-weight: 600; }
+.x-sug__tipos { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.x-sug__tipos legend { margin-bottom: 6px; font: 600 12px/1 var(--x-sans); color: var(--x-muted); }
+.x-sug__tipos label { cursor: pointer; }
+.x-sug__tipos input { position: absolute; opacity: 0; pointer-events: none; }
+.x-sug__tipos span { display: inline-block; padding: 7px 12px; border: 1px solid var(--x-line); border-radius: 999px; font: 500 13px/1 var(--x-sans); }
+.x-sug__tipos input:checked + span { border-color: var(--x-gold); background: rgb(var(--x-gold-rgb) / 0.14); color: var(--x-gold); }
+.x-sug__tipos input:focus-visible + span { outline: 2px solid var(--x-gold); }
+.x-sug__cap { font: 400 13px/1.4 var(--x-sans); color: var(--x-muted); display: flex; gap: 8px; align-items: center; }
+.x-sug textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--x-line); border-radius: 8px; background: rgb(var(--x-bg-rgb) / 0.5); color: var(--x-text); font: 400 16px/1.45 var(--x-sans); resize: vertical; }
+.x-sug__fine { margin: 0; font: 400 12px/1.45 var(--x-sans); color: var(--x-muted); }
+.x-sug__acc { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.x-sug__msg { font: 400 13px/1.4 var(--x-sans); color: var(--x-muted); }
+.x-sug__send { min-height: 42px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--x-gold); color: var(--x-on-gold, #111); font: 600 14px/1 var(--x-sans); cursor: pointer; }
+.x-sug__send:disabled { opacity: 0.6; }
