@@ -1,6 +1,6 @@
 // Velad: service worker mínimo. Siempre pide a la red (así cada cambio del sitio llega igual),
 // y solo si no hay conexión usa la última copia guardada.
-const C='velad-v24';
+const C='velad-v25';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

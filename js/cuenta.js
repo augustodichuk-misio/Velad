@@ -350,7 +350,7 @@
   var TIPOS = [
     ["error", "Error en un desglose", "Ej.: en el punto 3 dice Mt 24:21 pero la cita que corresponde es Mt 24:29."],
     ["sugerencia", "Sugerencia de cambio", "Ej.: sumaría una conexión entre Daniel 7 y Apocalipsis 13."],
-    ["uso", "Uso de la plataforma", "Ej.: en el celu, el botón de resaltar tapa el texto."],
+    ["uso", "Uso de la plataforma", "Ej.: en mi dispositivo (Celular, Tablet o Computadora), el botón de resaltar tapa el texto."],
     ["otro", "Otra observación", "Contanos lo que quieras."]
   ];
   var dlg = null;
@@ -368,7 +368,7 @@
       '<p class="x-sug__p">Leemos cada mensaje. Nos sirve especialmente:</p>' +
       '<ul class="x-sug__l"><li><b>Errores en los desgloses:</b> una cita que no corresponde, un versículo mal transcripto, una idea confusa o una falta de ortografía.</li>' +
       '<li><b>Sugerencias de cambios:</b> un capítulo, un tema o una conexión entre pasajes que te gustaría ver, o algo que explicarías distinto.</li>' +
-      '<li><b>Observaciones del uso:</b> algo que no funciona, que cuesta encontrar o que se ve mal en tu celu o tu compu.</li></ul>' +
+      '<li><b>Observaciones del uso:</b> algo que no funciona, que cuesta encontrar o que se ve mal en tu dispositivo (Celular, Tablet o Computadora).</li></ul>' +
       '<fieldset class="x-sug__tipos"><legend>¿Sobre qué es?</legend>' + TIPOS.map(function (x) { return '<label><input type="radio" name="tipo" value="' + x[0] + '"' + (x[0] === t ? " checked" : "") + '/><span>' + x[1] + '</span></label>'; }).join("") + '</fieldset>' +
       (c ? '<label class="x-sug__cap"><input type="checkbox" name="encap" checked/> Es sobre <b>' + esc(c.titulo) + '</b></label>' : "") +
       '<textarea name="msg" required minlength="5" maxlength="4000" rows="5"></textarea>' +
