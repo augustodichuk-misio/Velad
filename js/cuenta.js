@@ -82,7 +82,7 @@
   function traerResaltados() {
     if (!user || cargando) return;
     cargando = true;
-    sb.from("resaltados").select("id,cap,titulo,texto,antes,color,creado").order("creado", { ascending: false }).then(function (r) {
+    sb.from("resaltados").select("id,cap,titulo,texto,antes,color,nota,creado").order("creado", { ascending: false }).then(function (r) {
       cargando = false;
       if (!r.error) { lista = r.data || []; pintarMarcas(); pintarPanel(); }
     });
@@ -117,7 +117,7 @@
     var cap = el.dataset.cap; if (!cap || !lista.length) return;
     lista.filter(function (h) { return h.cap === cap; }).forEach(function (h) {
       var m = mapa(el), i = buscar(m.txt, h.texto, h.antes);
-      if (i >= 0) envolver(m, i, i + h.texto.length, h.id, h.color);
+      if (i >= 0) envolver(m, i, i + h.texto.length, h.id, h.color + (h.nota ? " x-res--nota" : ""));
     });
   }
 
@@ -125,7 +125,7 @@
   var barra = doc.createElement("div"); barra.className = "x-resbar"; barra.hidden = true; barra.setAttribute("role", "toolbar");
   doc.body.appendChild(barra);
   var selGuardada = null;
-  function ocultar() { barra.hidden = true; selGuardada = null; delete barra.dataset.id; }
+  function ocultar() { barra.hidden = true; selGuardada = null; delete barra.dataset.id; barra.classList.remove("is-nota"); }
   function mostrar(rect, html) {
     barra.innerHTML = html; barra.hidden = false;
     var w = barra.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)),
@@ -149,7 +149,38 @@
     while (fin > ini && /\s/.test(m.txt[fin - 1])) fin--;
     selGuardada = { cap: el.dataset.cap, ini: ini, texto: m.txt.slice(ini, fin), antes: m.txt.slice(Math.max(0, ini - 40), ini) };
     delete barra.dataset.id;
-    mostrar(r.getBoundingClientRect(), chips(null));
+    mostrar(donde || r.getBoundingClientRect(), chips(null) + BTN_NOTA);
+    donde = null;
+  }
+  var BTN_NOTA = '<button type="button" class="x-resbar__nota" data-acc="nota">Nota</button>', donde = null, notaCtx = null;
+  function menuMarca(mk, rect) {
+    barra.dataset.id = mk.dataset.res; selGuardada = null;
+    var hh = lista.filter(function (x) { return x.id === mk.dataset.res; })[0];
+    mostrar(rect || mk.getBoundingClientRect(), chips(hh && hh.color || "oro") + '<button type="button" class="x-resbar__nota" data-acc="nota">' + (hh && hh.nota ? "Ver nota" : "Nota") + '</button><button type="button" class="x-swc x-swc--quitar" data-acc="quitar" aria-label="Quitar resaltado">✕</button>');
+  }
+  function editorNota() {
+    var id = barra.dataset.id, h = id ? lista.filter(function (x) { return x.id === id; })[0] : null;
+    notaCtx = id ? { id: id } : (selGuardada ? { sel: selGuardada } : null);
+    if (!notaCtx) { ocultar(); return; }
+    var r = barra.getBoundingClientRect();
+    selGuardada = null;
+    barra.innerHTML = '<div class="x-notaed"><p>' + esc((h ? h.texto : notaCtx.sel.texto).slice(0, 120)) + '</p><textarea maxlength="2000" rows="4" placeholder="Tu nota…">' + esc(h && h.nota || "") + '</textarea><div><button type="button" data-acc="ncancelar">Cancelar</button><button type="button" class="is-main" data-acc="nguardar">Guardar nota</button></div></div>';
+    barra.classList.add("is-nota");
+    var w = barra.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, r.left)), y = Math.max(8, Math.min(innerHeight - barra.offsetHeight - 8, r.top));
+    barra.style.left = x + "px"; barra.style.top = y + "px";
+    var ta = barra.querySelector("textarea"); ta.focus();
+  }
+  function guardarNota() {
+    var ta = barra.querySelector("textarea"), txt = ta ? ta.value.trim().slice(0, 2000) : "", c = notaCtx;
+    notaCtx = null; ocultar(); if (!c) return;
+    if (c.id) {
+      lista.forEach(function (h) { if (h.id === c.id) h.nota = txt || null; }); pintarMarcas(); pintarPanel();
+      if (sb && user) sb.from("resaltados").update({ nota: txt || null }).eq("id", c.id).then(function () {});
+    } else {
+      var h = c.sel; h.color = "oro"; h.nota = txt || null;
+      if (!user) { abrirPanel("Entrá con tu mail para guardar tus notas."); pendRes = h; return; }
+      guardar(h);
+    }
   }
   var tSel = 0;
   doc.addEventListener("selectionchange", function () { clearTimeout(tSel); tSel = setTimeout(revisarSel, 250); });
@@ -158,17 +189,26 @@
     if (mk && lec() && lec().contains(mk)) {
       var s = window.getSelection(); if (s && !s.isCollapsed) return;
       e.preventDefault(); e.stopPropagation();
-      barra.dataset.id = mk.dataset.res;
-      var hh = lista.filter(function (x) { return x.id === mk.dataset.res; })[0];
-      mostrar(mk.getBoundingClientRect(), chips(hh && hh.color || "oro") + '<button type="button" class="x-swc x-swc--quitar" data-acc="quitar" aria-label="Quitar resaltado">✕</button><button type="button" data-acc="mis">Mis resaltados</button>');
+      menuMarca(mk);
       return;
     }
     if (!barra.contains(e.target) && !barra.hidden && !selGuardada) ocultar();
   }, true);
-  barra.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  barra.addEventListener("mousedown", function (e) { if (!e.target.closest("textarea")) e.preventDefault(); });
+  /* Clic derecho (compu): sobre un texto seleccionado o un resaltado abre las mismas opciones. */
+  doc.addEventListener("contextmenu", function (e) {
+    var el = lec(); if (!el || !el.contains(e.target)) return;
+    var rect = { left: e.clientX, width: 0, top: e.clientY - 4, bottom: e.clientY + 4 };
+    var mk = e.target.closest("mark.x-res"), s = window.getSelection();
+    if (s && !s.isCollapsed && el.contains(s.anchorNode)) { e.preventDefault(); clearTimeout(tSel); donde = rect; revisarSel(); return; }
+    if (mk) { e.preventDefault(); menuMarca(mk, rect); }
+  });
   barra.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var acc = b.dataset.acc;
+    if (acc === "nota") { editorNota(); return; }
+    if (acc === "nguardar") { guardarNota(); return; }
+    if (acc === "ncancelar") { notaCtx = null; ocultar(); return; }
     if (acc === "color" && !selGuardada && barra.dataset.id) { recolorear(barra.dataset.id, b.dataset.color); ocultar(); return; }
     if (acc === "color") {
       var h = selGuardada; ocultar(); if (!h) return; h.color = b.dataset.color;
@@ -184,9 +224,9 @@
     var k = $("#lectura-kicker"); return k ? k.textContent : "";
   }
   function guardar(h) {
-    var fila = { user_id: user.id, cap: h.cap, titulo: tituloCap(h.cap), texto: h.texto.slice(0, 2000), antes: h.antes, color: h.color || "oro" };
+    var fila = { user_id: user.id, cap: h.cap, titulo: tituloCap(h.cap), texto: h.texto.slice(0, 2000), antes: h.antes, color: h.color || "oro", nota: h.nota || null };
     try { window.getSelection().removeAllRanges(); } catch (e) { /* nada */ }
-    sb.from("resaltados").insert(fila).select("id,cap,titulo,texto,antes,color,creado").then(function (r) {
+    sb.from("resaltados").insert(fila).select("id,cap,titulo,texto,antes,color,nota,creado").then(function (r) {
       if (r.error) { if (window.console) console.warn("resaltado", r.error); aviso("No se pudo guardar. Probá de nuevo."); return; }
       lista.unshift(r.data[0]); pintarMarcas(); pintarPanel();
     });
@@ -202,14 +242,28 @@
   function aviso(t) { var p = $("#res-msg"); if (p) p.textContent = t; }
 
   /* ---------- pestaña del menú: Mis resaltados ---------- */
-  var pane = null;
+  var pane = null, paneN = null;
   function abrirPanel(msg) {
     var btn = $('#menu [data-tab="resaltados"]'), mb = $("#menu-btn");
     if (mb && mb.getAttribute("aria-expanded") !== "true") mb.click();
     if (btn) btn.click();
     pintarPanel(); if (msg) aviso(msg);
   }
-  function pintarPanel() {
+  function pintarPanel() { pintarRes(); pintarNotas(); }
+  function pintarNotas() {
+    if (!paneN) return;
+    if (!user) { paneN.innerHTML = '<p class="x-menu__hint">Seleccioná un texto del desglose y tocá «Nota» para escribir lo que Dios te muestra. Para guardarlas, entrá con tu mail.</p><button class="x-chip x-login__btn" type="button" data-ir="resaltados">Entrar con mi mail</button>'; return; }
+    var con = lista.filter(function (h) { return h.nota; }), grupos = {}, orden = [];
+    con.forEach(function (h) { if (!grupos[h.cap]) { grupos[h.cap] = []; orden.push(h.cap); } grupos[h.cap].push(h); });
+    paneN.innerHTML = (con.length ? "" : '<p class="x-menu__hint">Todavía no tenés notas. En cualquier desglose, seleccioná un texto y tocá «Nota» (en la compu también con clic derecho).</p>') +
+      orden.map(function (cap) {
+        var g = grupos[cap];
+        return '<section class="x-resgrp"><button class="x-resgrp__t" type="button" data-abrir="' + esc(cap) + '">' + esc(g[0].titulo || tituloCap(cap)) + '</button><ul>' +
+          g.map(function (h) { return '<li><button type="button" class="x-resitem x-resitem--' + esc(h.color || "oro") + ' x-notaitem" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '"><span class="x-notaitem__q">«' + esc(h.texto.length > 140 ? h.texto.slice(0, 140) + "…" : h.texto) + '»</span>' + esc(h.nota) + '</button><button type="button" class="x-resdel" data-delnota="' + esc(h.id) + '" aria-label="Borrar nota">✕</button></li>'; }).join("") +
+          "</ul></section>";
+      }).join("");
+  }
+  function pintarRes() {
     if (!pane) return;
     if (!user) {
       pane.innerHTML =
@@ -244,7 +298,7 @@
       orden.map(function (cap) {
         var g = grupos[cap];
         return '<section class="x-resgrp"><button class="x-resgrp__t" type="button" data-abrir="' + esc(cap) + '">' + esc(g[0].titulo || tituloCap(cap)) + '</button><ul>' +
-          g.map(function (h) { return '<li><button type="button" class="x-resitem x-resitem--' + esc(h.color || "oro") + '" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '">' + esc(h.texto) + '</button><button type="button" class="x-resdel" data-del="' + esc(h.id) + '" aria-label="Quitar resaltado">✕</button></li>'; }).join("") +
+          g.map(function (h) { return '<li><button type="button" class="x-resitem x-resitem--' + esc(h.color || "oro") + '" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '">' + esc(h.texto) + (h.nota ? '<small class="x-resnota">' + esc(h.nota) + '</small>' : "") + '</button><button type="button" class="x-resdel" data-del="' + esc(h.id) + '" aria-label="Quitar resaltado">✕</button></li>'; }).join("") +
           "</ul></section>";
       }).join("") + '<p class="x-menu__hint" id="res-msg" role="status" aria-live="polite"></p>';
   }
@@ -253,17 +307,27 @@
     if (!tabs || !body || pane) return;
     pane = doc.createElement("section"); pane.className = "x-menu__pane"; pane.dataset.pane = "resaltados"; pane.hidden = true;
     body.appendChild(pane);
+    paneN = doc.createElement("section"); paneN.className = "x-menu__pane"; paneN.dataset.pane = "notas"; paneN.hidden = true;
+    body.appendChild(paneN);
+    paneN.addEventListener("click", function (e) {
+      var d = e.target.closest("[data-delnota]");
+      if (d) { var id = d.dataset.delnota; lista.forEach(function (h) { if (h.id === id) h.nota = null; }); pintarMarcas(); pintarPanel(); if (sb && user) sb.from("resaltados").update({ nota: null }).eq("id", id).then(function () {}); return; }
+      if (e.target.closest("[data-ir]")) { abrirPanel(); return; }
+      irA(e.target.closest("[data-abrir]"));
+    });
     pane.addEventListener("click", function (e) {
       var d = e.target.closest("[data-del]"); if (d) { quitar(d.dataset.del); return; }
       if (e.target.closest("#res-salir")) { sb.auth.signOut().then(function () { user = null; lista = []; pintarMarcas(); pintarPanel(); }); return; }
-      var a = e.target.closest("[data-abrir]");
+      irA(e.target.closest("[data-abrir]"));
+    });
+    pintarPanel();
+  }
+  function irA(a) {
       if (a && window.XNav && XNav.abrirId) {
         XNav.abrirId(a.dataset.abrir);
         var term = a.dataset.term;
         if (term) setTimeout(function () { var mk = lec() && lec().querySelector("mark.x-res"); var all = lec() ? lec().querySelectorAll("mark.x-res") : []; for (var i = 0; i < all.length; i++) if (norm(all[i].textContent) && term.indexOf(norm(all[i].textContent).slice(0, 20)) === 0) { mk = all[i]; break; } if (mk) mk.scrollIntoView({ block: "center" }); }, 700);
       }
-    });
-    pintarPanel();
   }
   // La pestaña va en el HTML (así el menú la maneja como las demás); acá solo se arma su contenido.
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", montar); else montar();

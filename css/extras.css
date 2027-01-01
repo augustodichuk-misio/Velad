@@ -482,3 +482,17 @@ mark.x-res--malva { --hl-a: 0.36; } mark.x-res--turquesa { --hl-a: 0.36; } mark.
 .x-resitem { --hl: var(--x-gold-rgb); padding: 8px 10px; border: 0; border-left: 3px solid rgb(var(--hl)); border-radius: 0 6px 6px 0; background: rgb(var(--hl) / 0.1); text-align: left; color: var(--x-text); font: 400 14px/1.45 var(--x-serif, var(--x-sans)); cursor: pointer; }
 .x-resdel { min-height: 36px; border: 0; border-radius: 6px; background: none; color: var(--x-muted); cursor: pointer; }
 .x-resdel:hover, .x-resitem:hover { background: rgb(var(--x-gold-rgb) / 0.14); }
+
+/* Notas */
+mark.x-res--nota { text-decoration: underline dotted rgb(var(--hl)); text-underline-offset: 4px; }
+mark.x-res--nota::after { content: "✎"; font-size: 0.7em; margin-left: 2px; color: rgb(var(--hl)); vertical-align: super; }
+.x-resbar__nota { border: 1px solid var(--x-line) !important; }
+.x-resbar.is-nota { width: min(360px, calc(100vw - 16px)); padding: 10px; }
+.x-notaed { display: grid; gap: 8px; width: 100%; }
+.x-notaed p { margin: 0; font: italic 400 13px/1.4 var(--x-serif, var(--x-sans)); color: var(--x-muted); border-left: 2px solid var(--x-gold); padding-left: 8px; }
+.x-notaed textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--x-line); border-radius: 8px; background: rgb(var(--x-bg-rgb) / 0.6); color: var(--x-text); font: 400 16px/1.45 var(--x-sans); resize: vertical; }
+.x-notaed div { display: flex; justify-content: flex-end; gap: 6px; }
+.x-notaed .is-main { background: var(--x-gold); color: var(--x-on-gold, #111); }
+.x-resnota { display: block; margin-top: 6px; font: 400 13px/1.45 var(--x-sans); color: var(--x-muted); }
+.x-notaitem { display: grid; gap: 6px; font: 400 14px/1.5 var(--x-sans); }
+.x-notaitem__q { font: italic 400 13px/1.45 var(--x-serif, var(--x-sans)); color: var(--x-muted); }
