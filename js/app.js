@@ -301,19 +301,21 @@ function veladMain(DATA) {
         }
         var OPT = { seguir: "velad-seguir", info: "velad-info" };
         function optOn(k) { try { return localStorage.getItem(OPT[k]) !== "off"; } catch (e) { return true; } }
+        /* 01/01/2027: Seguir e Info son un solo botón, «Seg. de Nodos», que prende o apaga las dos cosas juntas */
         function paintOpts() {
-          ["seguir", "info"].forEach(function (k) { var b = document.getElementById("opt-" + k); if (b) b.setAttribute("aria-pressed", optOn(k) ? "true" : "false"); });
+          var b = document.getElementById("opt-nodos"); if (b) b.setAttribute("aria-pressed", optOn("seguir") || optOn("info") ? "true" : "false");
         }
-        ["seguir", "info"].forEach(function (k) {
-          var b = document.getElementById("opt-" + k); if (!b) return;
+        (function () {
+          var b = document.getElementById("opt-nodos"); if (!b) return;
           b.addEventListener("click", function () {
-            try { localStorage.setItem(OPT[k], optOn(k) ? "off" : "on"); } catch (e) { /* nada */ }
+            var v = optOn("seguir") || optOn("info") ? "off" : "on";
+            try { localStorage.setItem(OPT.seguir, v); localStorage.setItem(OPT.info, v); } catch (e) { /* nada */ }
             paintOpts();
             var keep = spotId; spotId = null;
-            if (!optOn("seguir") && !optOn("info")) { if (focused) closeFocus(); else spotlight(null); }
+            if (v === "off") { if (focused) closeFocus(); else spotlight(null); }
             else if (keep) spotlight(keep);
           });
-        });
+        })();
         paintOpts();
         /* en pantallas chicas la info de la tarjeta se abre dentro del desglose, debajo del tramo */
         function inlineInfo(id, at) {
