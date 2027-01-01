@@ -1,0 +1,275 @@
+/* Velad: cuenta con mail (código por correo), resaltados y seguimiento sincronizado.
+   Usa Supabase (proyecto "velad"). La clave publicable es pública por diseño:
+   cada usuario solo puede leer y escribir sus propias filas (Row Level Security). */
+(function () {
+  "use strict";
+  var URL_SB = "https://bfjrpsgsqyfmcijyehnu.supabase.co",
+      KEY_SB = "sb_publishable_H8lWUqdZFDdtApgmeml2Lw_LbaWNItj",
+      LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+      SYNC = ["velad-estudiados", "velad-plan"],
+      doc = document, sb = null, user = null, lista = [], cargando = false;
+
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+
+  /* ---------- cliente ---------- */
+  var libP = null;
+  function lib() {
+    if (libP) return libP;
+    libP = new Promise(function (ok, no) {
+      if (window.supabase && window.supabase.createClient) return ok();
+      var s = doc.createElement("script"); s.src = LIB; s.async = true;
+      s.onload = function () { ok(); }; s.onerror = function () { libP = null; no(new Error("sin conexión")); };
+      doc.head.appendChild(s);
+    }).then(function () {
+      if (!sb) {
+        sb = window.supabase.createClient(URL_SB, KEY_SB, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "velad-sesion" } });
+        sb.auth.onAuthStateChange(function (ev, ses) {
+          var u = ses && ses.user || null, antes = user && user.id;
+          user = u;
+          if (u && u.id !== antes) alEntrar();
+          if (!u && antes) { lista = []; pintarMarcas(); pintarPanel(); }
+        });
+      }
+      return sb;
+    });
+    return libP;
+  }
+  /* Carga la librería solo si ya hay sesión guardada (o vuelve de un enlace de acceso). */
+  var haySesion = false;
+  try { haySesion = !!localStorage.getItem("velad-sesion") || /access_token|code=/.test(location.hash + location.search); } catch (e) { /* nada */ }
+  if (haySesion) lib().then(function (c) { return c.auth.getSession(); }).then(function (r) { var u = r && r.data && r.data.session && r.data.session.user; if (u && !user) { user = u; alEntrar(); } }).catch(function () {});
+
+  function alEntrar() { pintarPanel(); traerResaltados(); sincronizar(); }
+
+  /* ---------- seguimiento (índice y plan) ---------- */
+  var setItem = Storage.prototype.setItem, removeItem = Storage.prototype.removeItem, pend = {}, tEnvio = 0, trayendo = false;
+  Storage.prototype.setItem = function (k, v) { setItem.apply(this, arguments); if (this === window.localStorage && SYNC.indexOf(k) >= 0 && !trayendo) encolar(k, v); };
+  Storage.prototype.removeItem = function (k) { removeItem.apply(this, arguments); if (this === window.localStorage && SYNC.indexOf(k) >= 0 && !trayendo) encolar(k, null); };
+  function encolar(k, v) { if (!user) return; pend[k] = v; clearTimeout(tEnvio); tEnvio = setTimeout(enviar, 800); }
+  function enviar() {
+    if (!user || !sb) return;
+    var filas = Object.keys(pend).map(function (k) { var v = null; try { v = JSON.parse(pend[k]); } catch (e) { v = null; } return { user_id: user.id, clave: k, valor: v === null ? {} : v, actualizado: new Date().toISOString() }; });
+    pend = {};
+    if (filas.length) sb.from("progreso").upsert(filas).then(function () {});
+  }
+  function sincronizar() {
+    sb.from("progreso").select("clave,valor").then(function (r) {
+      if (r.error) return;
+      var rem = {}; (r.data || []).forEach(function (f) { rem[f.clave] = f.valor; });
+      var loc = {}; SYNC.forEach(function (k) { try { loc[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { loc[k] = null; } });
+      // Estudiados: unión (gana la fecha más vieja). Plan: el de la cuenta, si no hay uno local.
+      var est = {}, a = loc["velad-estudiados"] || {}, b = rem["velad-estudiados"] || {};
+      Object.keys(b).concat(Object.keys(a)).forEach(function (id) { var x = a[id], y = b[id]; est[id] = x && y ? (x < y ? x : y) : (x || y); });
+      var plan = (rem["velad-plan"] && rem["velad-plan"].sem) ? rem["velad-plan"] : (loc["velad-plan"] && loc["velad-plan"].sem ? loc["velad-plan"] : null);
+      trayendo = true;
+      try {
+        setItem.call(localStorage, "velad-estudiados", JSON.stringify(est));
+        if (plan) setItem.call(localStorage, "velad-plan", JSON.stringify(plan));
+      } catch (e) { /* nada */ }
+      trayendo = false;
+      var sube = [{ user_id: user.id, clave: "velad-estudiados", valor: est, actualizado: new Date().toISOString() }];
+      if (plan) sube.push({ user_id: user.id, clave: "velad-plan", valor: plan, actualizado: new Date().toISOString() });
+      sb.from("progreso").upsert(sube).then(function () {});
+      doc.dispatchEvent(new CustomEvent("velad-estudiados"));
+    });
+  }
+
+  /* ---------- resaltados ---------- */
+  function traerResaltados() {
+    if (!user || cargando) return;
+    cargando = true;
+    sb.from("resaltados").select("id,cap,titulo,texto,antes,creado").order("creado", { ascending: false }).then(function (r) {
+      cargando = false;
+      if (!r.error) { lista = r.data || []; pintarMarcas(); pintarPanel(); }
+    });
+  }
+  function lec() { return $("#lectura-body"); }
+
+  // Texto plano del desglose con el mapa de nodos de texto, para ubicar y envolver un fragmento.
+  function mapa(el) {
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest(".x-resbar,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n, txt = "", nodos = [];
+    while ((n = w.nextNode())) { nodos.push({ n: n, i: txt.length }); txt += n.nodeValue; }
+    return { txt: txt, nodos: nodos };
+  }
+  function envolver(m, ini, fin, id) {
+    m.nodos.forEach(function (o) {
+      var a = o.i, b = o.i + o.n.nodeValue.length;
+      if (b <= ini || a >= fin) return;
+      var s = Math.max(ini, a) - a, e = Math.min(fin, b) - a, t = o.n;
+      if (!norm(t.nodeValue.slice(s, e))) return;
+      var r = doc.createRange(); r.setStart(t, s); r.setEnd(t, e);
+      var mk = doc.createElement("mark"); mk.className = "x-res"; mk.dataset.res = id;
+      try { r.surroundContents(mk); } catch (x) { /* nada */ }
+    });
+  }
+  function buscar(txt, frag, antes) {
+    if (!frag) return -1;
+    if (antes) { var j = txt.indexOf(antes + frag); if (j >= 0) return j + antes.length; }
+    return txt.indexOf(frag);
+  }
+  function pintarMarcas() {
+    var el = lec(); if (!el) return;
+    el.querySelectorAll("mark.x-res").forEach(function (mk) { var p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); p.normalize(); });
+    var cap = el.dataset.cap; if (!cap || !lista.length) return;
+    lista.filter(function (h) { return h.cap === cap; }).forEach(function (h) {
+      var m = mapa(el), i = buscar(m.txt, h.texto, h.antes);
+      if (i >= 0) envolver(m, i, i + h.texto.length, h.id);
+    });
+  }
+
+  /* Barra flotante: aparece al seleccionar texto del desglose, o al tocar un resaltado. */
+  var barra = doc.createElement("div"); barra.className = "x-resbar"; barra.hidden = true; barra.setAttribute("role", "toolbar");
+  doc.body.appendChild(barra);
+  var selGuardada = null;
+  function ocultar() { barra.hidden = true; selGuardada = null; }
+  function mostrar(rect, html) {
+    barra.innerHTML = html; barra.hidden = false;
+    var w = barra.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)),
+        tactil = window.matchMedia && matchMedia("(pointer: coarse)").matches,
+        y = tactil ? rect.bottom + 14 : rect.top - barra.offsetHeight - 10;
+    if (y < 8 || y + barra.offsetHeight > innerHeight - 8) y = tactil ? rect.top - barra.offsetHeight - 10 : rect.bottom + 10;
+    barra.style.left = x + "px"; barra.style.top = y + "px";
+  }
+  function revisarSel() {
+    var el = lec(), s = window.getSelection();
+    if (!el || !s || s.isCollapsed || !s.rangeCount) { if (!barra.contains(doc.activeElement)) ocultar(); return; }
+    var r = s.getRangeAt(0);
+    if (!el.contains(r.commonAncestorContainer)) return;
+    var t = r.toString(); if (norm(t).length < 3) return;
+    var m = mapa(el), pre = doc.createRange(); pre.selectNodeContents(el); pre.setEnd(r.startContainer, r.startOffset);
+    var ini = pre.toString().length;
+    var fin = ini + t.length, W = /[0-9A-Za-zÀ-ÿ]/;
+    while (ini > 0 && W.test(m.txt[ini - 1]) && W.test(m.txt[ini])) ini--;   // palabras enteras
+    while (fin < m.txt.length && W.test(m.txt[fin]) && W.test(m.txt[fin - 1])) fin++;
+    while (ini < fin && /\s/.test(m.txt[ini])) ini++;
+    while (fin > ini && /\s/.test(m.txt[fin - 1])) fin--;
+    selGuardada = { cap: el.dataset.cap, ini: ini, texto: m.txt.slice(ini, fin), antes: m.txt.slice(Math.max(0, ini - 40), ini) };
+    mostrar(r.getBoundingClientRect(), '<button type="button" data-acc="res">Resaltar</button>');
+  }
+  var tSel = 0;
+  doc.addEventListener("selectionchange", function () { clearTimeout(tSel); tSel = setTimeout(revisarSel, 250); });
+  doc.addEventListener("click", function (e) {
+    var mk = e.target.closest && e.target.closest("mark.x-res");
+    if (mk && lec() && lec().contains(mk)) {
+      var s = window.getSelection(); if (s && !s.isCollapsed) return;
+      e.preventDefault(); e.stopPropagation();
+      barra.dataset.id = mk.dataset.res;
+      mostrar(mk.getBoundingClientRect(), '<button type="button" data-acc="quitar">Quitar resaltado</button><button type="button" data-acc="mis">Mis resaltados</button>');
+      return;
+    }
+    if (!barra.contains(e.target)) { if (!selGuardada) ocultar(); }
+  }, true);
+  barra.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  barra.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var acc = b.dataset.acc;
+    if (acc === "res") {
+      var h = selGuardada; ocultar(); if (!h) return;
+      if (!user) { abrirPanel("Entrá con tu mail para guardar tus resaltados."); pendRes = h; return; }
+      guardar(h);
+    } else if (acc === "quitar") { quitar(barra.dataset.id); ocultar(); }
+    else if (acc === "mis") { ocultar(); abrirPanel(); }
+  });
+  var pendRes = null;
+  function tituloCap(cap) {
+    var i = (window.XNav && XNav.indice || []).filter(function (x) { return x.id === cap; })[0];
+    if (i) return (i.ref ? i.ref + " · " : "") + i.title;
+    var k = $("#lectura-kicker"); return k ? k.textContent : "";
+  }
+  function guardar(h) {
+    var fila = { user_id: user.id, cap: h.cap, titulo: tituloCap(h.cap), texto: h.texto.slice(0, 2000), antes: h.antes };
+    try { window.getSelection().removeAllRanges(); } catch (e) { /* nada */ }
+    sb.from("resaltados").insert(fila).select("id,cap,titulo,texto,antes,creado").then(function (r) {
+      if (r.error) { if (window.console) console.warn("resaltado", r.error); aviso("No se pudo guardar. Probá de nuevo."); return; }
+      lista.unshift(r.data[0]); pintarMarcas(); pintarPanel();
+    });
+  }
+  function quitar(id) {
+    lista = lista.filter(function (h) { return h.id !== id; }); pintarMarcas(); pintarPanel();
+    if (sb && user) sb.from("resaltados").delete().eq("id", id).then(function () {});
+  }
+  function aviso(t) { var p = $("#res-msg"); if (p) p.textContent = t; }
+
+  /* ---------- pestaña del menú: Mis resaltados ---------- */
+  var pane = null;
+  function abrirPanel(msg) {
+    var btn = $('#menu [data-tab="resaltados"]'), mb = $("#menu-btn");
+    if (mb && mb.getAttribute("aria-expanded") !== "true") mb.click();
+    if (btn) btn.click();
+    pintarPanel(); if (msg) aviso(msg);
+  }
+  function pintarPanel() {
+    if (!pane) return;
+    if (!user) {
+      pane.innerHTML =
+        '<p class="x-menu__hint">Entrá con tu mail para guardar tus resaltados y tu avance del índice y del plan de lectura, en el celu y en la compu.</p>' +
+        '<form class="x-login" id="res-login"><input class="x-search" type="email" name="mail" required placeholder="Tu mail" autocomplete="email" inputmode="email"/>' +
+        '<button class="x-chip x-login__btn" type="submit">Enviarme el código</button></form>' +
+        '<form class="x-login" id="res-code" hidden><input class="x-search" name="code" required placeholder="Código de 6 números" inputmode="numeric" autocomplete="one-time-code" maxlength="8"/>' +
+        '<button class="x-chip x-login__btn" type="submit">Entrar</button></form>' +
+        '<p class="x-menu__hint" id="res-msg" role="status" aria-live="polite"></p>';
+      var f1 = $("#res-login", pane), f2 = $("#res-code", pane), mail = "";
+      f1.addEventListener("submit", function (e) {
+        e.preventDefault(); mail = norm(f1.mail.value).toLowerCase(); aviso("Enviando…");
+        lib().then(function (c) { return c.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }); })
+          .then(function (r) { if (r.error) throw r.error; f2.hidden = false; f2.code.focus(); aviso("Te mandamos un mail a " + mail + ": tocá el enlace o escribí el código. Revisá también spam."); })
+          .catch(function (er) { aviso(/rate|seconds/i.test(er && er.message) ? "Esperá un minuto antes de pedir otro código." : "No se pudo enviar el código. Revisá el mail y probá de nuevo."); });
+      });
+      f2.addEventListener("submit", function (e) {
+        e.preventDefault(); aviso("Verificando…");
+        sb.auth.verifyOtp({ email: mail, token: norm(f2.code.value), type: "email" }).then(function (r) {
+          if (r.error) { aviso("El código no es válido o venció."); return; }
+          user = r.data.user; alEntrar();
+          if (pendRes) { guardar(pendRes); pendRes = null; }
+        });
+      });
+      return;
+    }
+    var grupos = {}, orden = [];
+    lista.forEach(function (h) { if (!grupos[h.cap]) { grupos[h.cap] = []; orden.push(h.cap); } grupos[h.cap].push(h); });
+    pane.innerHTML =
+      '<div class="x-cuenta"><span>' + esc(user.email) + '</span><button class="x-chip" type="button" id="res-salir">Salir</button></div>' +
+      (lista.length ? "" : '<p class="x-menu__hint">Todavía no resaltaste nada. En cualquier desglose, seleccioná un texto y tocá «Resaltar».</p>') +
+      orden.map(function (cap) {
+        var g = grupos[cap];
+        return '<section class="x-resgrp"><button class="x-resgrp__t" type="button" data-abrir="' + esc(cap) + '">' + esc(g[0].titulo || tituloCap(cap)) + '</button><ul>' +
+          g.map(function (h) { return '<li><button type="button" class="x-resitem" data-abrir="' + esc(cap) + '" data-term="' + esc(h.texto.slice(0, 60)) + '">' + esc(h.texto) + '</button><button type="button" class="x-resdel" data-del="' + esc(h.id) + '" aria-label="Quitar resaltado">✕</button></li>'; }).join("") +
+          "</ul></section>";
+      }).join("") + '<p class="x-menu__hint" id="res-msg" role="status" aria-live="polite"></p>';
+  }
+  function montar() {
+    var tabs = $("#menu .x-menu__tabs"), body = $("#menu-body");
+    if (!tabs || !body || pane) return;
+    pane = doc.createElement("section"); pane.className = "x-menu__pane"; pane.dataset.pane = "resaltados"; pane.hidden = true;
+    body.appendChild(pane);
+    pane.addEventListener("click", function (e) {
+      var d = e.target.closest("[data-del]"); if (d) { quitar(d.dataset.del); return; }
+      if (e.target.closest("#res-salir")) { sb.auth.signOut().then(function () { user = null; lista = []; pintarMarcas(); pintarPanel(); }); return; }
+      var a = e.target.closest("[data-abrir]");
+      if (a && window.XNav && XNav.abrirId) {
+        XNav.abrirId(a.dataset.abrir);
+        var term = a.dataset.term;
+        if (term) setTimeout(function () { var mk = lec() && lec().querySelector("mark.x-res"); var all = lec() ? lec().querySelectorAll("mark.x-res") : []; for (var i = 0; i < all.length; i++) if (norm(all[i].textContent) && term.indexOf(norm(all[i].textContent).slice(0, 20)) === 0) { mk = all[i]; break; } if (mk) mk.scrollIntoView({ block: "center" }); }, 700);
+      }
+    });
+    pintarPanel();
+  }
+  // La pestaña va en el HTML (así el menú la maneja como las demás); acá solo se arma su contenido.
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", montar); else montar();
+
+  /* Volver a marcar cuando cambia el desglose. */
+  function vigilar() {
+    var el = lec(); if (!el || !window.MutationObserver) return;
+    var ocupado = false, t = 0;
+    var mo = new MutationObserver(function () {
+      if (ocupado) return; clearTimeout(t);
+      t = setTimeout(function () { ocupado = true; pintarMarcas(); mo.takeRecords(); ocupado = false; }, 120);
+    });
+    mo.observe(el, { childList: true, subtree: true });
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", vigilar); else vigilar();
+
+  window.VeladCuenta = { abrir: abrirPanel, usuario: function () { return user; } };
+})();
